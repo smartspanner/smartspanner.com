@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.meta_title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
+  {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | absolute_url }}" title="LLMs.txt">
   <link rel="alternate" type="text/plain" href="{{ '/llms-full.txt' | absolute_url }}" title="LLMs Full Context">
@@ -21,23 +22,35 @@
   <meta name="twitter:description" content="{{ page.description | escape }}">
   <meta name="twitter:image" content="{{ page.image | absolute_url }}">
   <meta name="twitter:image:alt" content="Smartspanner maintenance dashboard">
-  {% include assessment-structured-data.html %}
+  {% unless page.audit_assessment %}{% include assessment-structured-data.html %}{% endunless %}
   <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
   {% assign assessment_asset_version = site.time | date: '%s' %}
   <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/maintenance-assessment.css?v={{ assessment_asset_version }}">
+  {% if page.audit_assessment %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/audit-assessment.css?v={{ assessment_asset_version }}">
+  {% else %}
   <noscript><style>#ma-load-status{display:none}</style></noscript>
+  {% endif %}
 </head>
 <body>
   <a class="ma-skip" href="#main">Skip to assessment</a>
   <header class="ma-header">
     <a href="{{ '/' | relative_url }}" aria-label="Smartspanner home"><img src="{{ site.baseurl }}/assets/img/logo.png" alt="Smartspanner" width="176"></a>
+    {% if page.audit_assessment %}
+    <span class="ma-header-label">AUDIT READINESS SELF-ASSESSMENT</span>
+    {% else %}
     <span class="ma-header-label">THE MAINTENANCE ASSESSMENT</span>
+    {% endif %}
     <a class="ma-exit" href="{{ '/' | relative_url }}">Back to Smartspanner <span aria-hidden="true">↗</span></a>
   </header>
   {{ content }}
   <footer class="ma-footer"><span>Made by Smartspanner · A practical next step for maintenance teams</span><a href="{{ '/privacy-policy/' | relative_url }}">Privacy</a><a href="{{ '/cookie-policy/' | relative_url }}">Cookies</a><a href="{{ '/terms-of-service/' | relative_url }}">Terms</a></footer>
+  {% if page.audit_assessment %}
+  <script src="{{ site.baseurl }}/assets/js/audit-assessment.js?v={{ assessment_asset_version }}" defer></script>
+  {% else %}
   <script src="{{ site.baseurl }}/assets/js/maintenance-assessment-model.js?v={{ assessment_asset_version }}" defer></script>
   <script src="{{ site.baseurl }}/assets/js/maintenance-assessment.js?v={{ assessment_asset_version }}" defer></script>
   <script src="{{ site.baseurl }}/assets/js/maintenance-assessment-print.js?v={{ assessment_asset_version }}" defer></script>
+  {% endif %}
 </body>
 </html>

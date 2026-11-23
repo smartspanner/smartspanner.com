@@ -1,0 +1,250 @@
+.aa-main {
+  max-width: 1160px;
+}
+
+.aa-heading {
+  padding: 42px 0 26px;
+}
+
+.aa-return {
+  display: inline-block;
+  margin: 0 0 22px;
+  font-size: .83rem;
+}
+
+.aa-heading h1 {
+  font-size: clamp(2.3rem, 5.4vw, 4.5rem);
+  font-weight: 650;
+  margin-bottom: 18px;
+}
+
+.aa-heading em {
+  font-style: normal;
+  text-decoration: underline .1em var(--amber);
+  text-underline-offset: .12em;
+  text-decoration-skip-ink: none;
+}
+
+.aa-heading .ma-lead {
+  margin-bottom: 12px;
+}
+
+.aa-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 216px) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 46px);
+  align-items: start;
+}
+
+.aa-sidebar {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 0;
+}
+
+.aa-progress-text, .aa-step {
+  color: var(--muted);
+  font-size: .81rem;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+
+.aa-chapters {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+}
+
+.aa-chapters li {
+  border-left: 2px solid var(--line);
+  font-size: .83rem;
+  color: var(--muted);
+  padding: 8px 12px;
+}
+
+.aa-chapters li[aria-current="step"] {
+  border-color: var(--amber);
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.aa-panel, .aa-breakdown {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.aa-stage h2, .aa-report h2 {
+  scroll-margin-top: 24px;
+}
+
+.aa-check {
+  border: 0;
+  padding: 0;
+  margin: 0 0 26px;
+  min-width: 0;
+}
+
+.aa-check legend {
+  padding: 0;
+  margin: 0 0 12px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.aa-options, .aa-totals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.aa-options .ma-option {
+  min-height: 52px;
+  gap: 8px;
+  padding: 9px;
+  font-size: .8rem;
+}
+
+.aa-options input {
+  width: 16px;
+  height: 16px;
+}
+
+.aa-report h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+.aa-report .ma-lead {
+  max-width: 740px;
+}
+
+.aa-totals div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 16px;
+}
+
+.aa-totals dt {
+  font-size: .83rem;
+}
+
+.aa-totals dd {
+  margin: 4px 0 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.aa-action-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 24px;
+  margin-bottom: 32px;
+}
+
+.aa-action-list li {
+  padding: 16px;
+  border-left: 2px solid var(--amber);
+  background: var(--white);
+}
+
+.aa-report h4 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+
+.aa-action-list p {
+  margin: 0;
+}
+
+.aa-action-list .aa-gap-status {
+  margin-bottom: 5px;
+  font-size: .82rem;
+  color: var(--muted);
+}
+
+.aa-breakdown section + section {
+  margin-top: 20px;
+}
+
+.aa-breakdown ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aa-breakdown li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+  font-size: .91rem;
+}
+
+.aa-status {
+  flex-shrink: 0;
+  border-radius: 4px;
+  padding: 2px 8px;
+  background: var(--soft);
+  font-size: .77rem;
+  font-weight: 650;
+}
+
+.aa-status[data-status="ready"] { background: #e2f0e5; color: #235331; }
+.aa-status[data-status="needs-work"] { background: #fff1c7; color: #644400; }
+.aa-status[data-status="missing"] { background: #f9e4e1; color: #822c24; }
+
+.aa-scope, .aa-contact {
+  margin: 20px 0 0;
+}
+
+.aa-contact p {
+  margin: 0;
+}
+
+@media (max-width: 840px) {
+  .aa-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .aa-heading {
+    padding-top: 26px;
+  }
+
+  .aa-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .aa-chapters {
+    display: none;
+  }
+
+  .aa-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .aa-heading, .aa-contact, .aa-main form {
+    display: none !important;
+  }
+
+  .aa-report {
+    padding-top: 18px;
+  }
+
+  .aa-totals, .aa-action-list li, .aa-breakdown section {
+    break-inside: avoid;
+  }
+
+  .aa-breakdown {
+    padding: 16px;
+  }
+}

@@ -1,0 +1,96 @@
+---
+layout: assessment
+audit_assessment: true
+title: "Audit Readiness Self-Assessment"
+meta_title: "Maintenance Audit Readiness Self-Assessment | Smartspanner"
+description: "Check which maintenance records you can produce for an audit. Get a printable report with practical next steps for any evidence gaps."
+image: /assets/img/features/dashboard-thumb.webp
+permalink: /audit-readiness-assessment/
+robots: noindex
+sitemap: false
+---
+{% assign sections = site.data.audit_assessment %}
+{% assign check_count = 0 %}
+{% for section in sections %}{% assign check_count = check_count | plus: section.checks.size %}{% endfor %}
+{% assign options = 'Ready|Needs work|Missing|Not applicable' | split: '|' %}
+
+<main id="main" class="ma-main aa-main">
+  <header class="aa-heading">
+    <a class="aa-return" href="{{ '/maintenance-compliance-software/' | relative_url }}#audit-checklist">← Back to the maintenance checklist</a>
+    <h1>Audit readiness <em>self-assessment</em></h1>
+    <p class="ma-lead">If someone asked for your maintenance records today, what could you show? Work through {{ check_count }} checks to find gaps and get a printable action list.</p>
+    <p class="ma-small">Your answers stay on this page. Print or save the report to keep a copy.</p>
+  </header>
+
+  <noscript><p>Enable JavaScript to use the assessment or <a href="{{ '/maintenance-compliance-software/' | relative_url }}#audit-checklist">get the downloadable checklist</a>.</p></noscript>
+
+  <form id="aa-form" hidden novalidate>
+    <div class="aa-workspace">
+      <aside class="aa-sidebar" aria-label="Assessment progress">
+        <p id="aa-progress-text" class="aa-progress-text" aria-live="polite"></p>
+        <progress id="aa-progress" max="{{ check_count }}" value="0" aria-labelledby="aa-progress-text"></progress>
+        <ol class="aa-chapters">
+          {% for section in sections %}
+          <li>{{ section.title | escape }}</li>
+          {% endfor %}
+        </ol>
+      </aside>
+
+      <div class="aa-panel">
+        {% for section in sections %}
+        {% assign section_index = forloop.index %}
+        <section class="aa-stage" aria-labelledby="aa-stage-{{ section_index }}" hidden>
+          <p class="aa-step">Section {{ section_index }} of {{ sections.size }}</p>
+          <h2 id="aa-stage-{{ section_index }}" tabindex="-1">{{ section.title | escape }}</h2>
+          {% for check in section.checks %}
+          {% capture check_id %}aa-check-{{ section_index }}-{{ forloop.index }}{% endcapture %}
+          <fieldset class="aa-check" data-title="{{ check.title | escape }}" data-action="{{ check.action | escape }}">
+            <legend>{{ check.question | escape }}</legend>
+            <div class="aa-options">
+              {% for option in options %}
+              <label class="ma-option"><input type="radio" name="{{ check_id }}" value="{{ option | slugify }}" required> {{ option }}</label>
+              {% endfor %}
+            </div>
+          </fieldset>
+          {% endfor %}
+        </section>
+        {% endfor %}
+        <p id="aa-error" class="ma-error" role="alert" hidden></p>
+        <div class="ma-controls aa-controls">
+          <button id="aa-back" class="ma-text-button" type="button" disabled>← Back</button>
+          <button id="aa-next" class="ma-button" type="submit">Continue →</button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <section id="aa-report" class="aa-report" aria-labelledby="aa-report-title" hidden>
+    <h2 id="aa-report-title" tabindex="-1">Your audit evidence report</h2>
+    <p id="aa-summary" class="ma-lead"></p>
+    <dl class="aa-totals">
+      {% for option in options %}
+      <div data-status="{{ option | slugify }}">
+        <dt>{{ option }}</dt>
+        <dd id="aa-total-{{ option | slugify }}">0</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    <div class="ma-result-controls">
+      <button id="aa-print" class="ma-button" type="button">Print or save report</button>
+      <button id="aa-review" class="ma-text-button" type="button">Review your answers</button>
+    </div>
+    <section id="aa-actions" aria-labelledby="aa-actions-title" hidden>
+      <h3 id="aa-actions-title">Actions to close your evidence gaps</h3>
+      <ol id="aa-action-list" class="aa-action-list"></ol>
+    </section>
+    <section class="aa-breakdown" aria-labelledby="aa-breakdown-title">
+      <h3 id="aa-breakdown-title">Answers by evidence area</h3>
+      <div id="aa-answer-list"></div>
+    </section>
+    <p class="ma-small aa-scope">Use this report to plan your evidence review. It reflects the answers you gave.</p>
+    <aside class="aa-contact">
+      <p>See how Smartspanner brings work records, inspection evidence and follow-up actions together.</p>
+      <a class="ma-text-button" href="{{ '/book-a-demo/' | relative_url }}">Book a demo →</a>
+    </aside>
+  </section>
+</main>

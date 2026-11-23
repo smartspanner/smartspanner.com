@@ -1,0 +1,56 @@
+- title: Asset and site records
+  checks:
+    - title: Asset register
+      question: Can you show a current asset register with locations and responsible teams?
+      action: Check the register against a sample of equipment on site and fill in missing locations and owners.
+    - title: Critical assets and documents
+      question: Can you identify critical assets and retrieve their relevant manuals, certificates or service instructions?
+      action: Mark critical assets in the register and link the current supporting documents to each record.
+- title: Planned maintenance
+  checks:
+    - title: Maintenance schedule
+      question: Can you show what recurring maintenance is due, how often it is required and who owns it?
+      action: Bring recurring jobs into a schedule with an owner, frequency and next due date for each job.
+    - title: Overdue work
+      question: Can you show which planned jobs are overdue and how your team is managing them?
+      action: Produce an overdue work list and record an owner and next action for each outstanding job.
+- title: Completed work
+  checks:
+    - title: Work order history
+      question: Can you retrieve the last completed job for a named asset, including who did it, when and what they found?
+      action: Sample completed jobs and link the dates, technicians, notes and supporting evidence to their asset records.
+    - title: Status and evidence
+      question: Can you distinguish completed work from work that was cancelled or deferred, with the reason on record?
+      action: Review closed and deferred jobs and record their status, reason and any follow-up required.
+- title: Checklists and inspections
+  checks:
+    - title: Inspection records
+      question: Can you show when a safety or equipment check was carried out, by whom and what the results were?
+      action: Keep a dated record of each check with the person responsible, the result and any supporting readings or photos.
+    - title: Failed checks
+      question: Can you trace a failed inspection item through to an assigned action and its current status?
+      action: Link failed checks to corrective actions with owners, due dates and closure evidence where available.
+- title: Fire risk assessment records
+  checks:
+    - title: Assessment records and reviews
+      question: Can you locate the current fire risk assessment and review details for each relevant site?
+      action: Link the current assessment to each relevant site and record who owns the next review.
+    - title: Fire safety actions
+      question: Can you show which actions from those assessments are open, who owns them and which have been closed?
+      action: Record each finding, owner and target date and retain evidence of completed actions with the assessment.
+- title: Permit-to-work records
+  checks:
+    - title: Permit authorisation
+      question: Can you produce a completed permit that shows what work was authorised, who signed off and when?
+      action: Collect permit records with their scope, dates, authorisations and signatures and link them to the related work or site.
+    - title: Permit closure and retrieval
+      question: Can you find a closed permit and its supporting documents by job, asset or site?
+      action: Index completed permits against the relevant job or site and check that you can retrieve their close-out records.
+- title: Reporting and retrieval
+  checks:
+    - title: Audit evidence pack
+      question: Can you pull together completed work, overdue work and inspection evidence for a requested period?
+      action: Save a repeatable report or export for each type of evidence and test it for one site and date range.
+    - title: Evidence retrieval
+      question: Could another person find the same evidence promptly if the usual record owner were away?
+      action: Ask a colleague to find a named asset’s last service and a recent inspection, then document how to retrieve any hard-to-find records.
