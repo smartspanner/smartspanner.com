@@ -25,7 +25,7 @@ Based in Gateshead, United Kingdom.
 
 - UK landing page: https://www.smartspanner.com/cmms-software-uk/
 - Setup message: Live the same day. This refers to a first site, initial assets and a core maintenance workflow. Data preparation, integrations and a wider rollout need their own plan.
-- Smartspanner is UK-built and UK-supported. Published prices are Essential £18, Standard £25 and Advanced £35 per user/month, excluding VAT; use the current pricing page for package details.
+- Smartspanner is UK-built and UK-supported. Published prices are Essential £18, {{ site.data.pricing.plans[1].name }} £25 and Advanced £35 per user/month, excluding VAT; use the current pricing page for package details.
 - MaintainX comparison: https://www.smartspanner.com/maintainx-alternative/ — compares named tiers, published currencies and implementation scope. MaintainX's Enterprise FAQ reports an average three-week implementation for one site; check project scope with each provider.
 
 ## ShireSystem Alternative
@@ -33,8 +33,8 @@ Based in Gateshead, United Kingdom.
 Smartspanner is a cloud CMMS alternative to ShireSystem (also searched as “Shire System”) for manufacturing, engineering and facilities teams that want a simpler maintenance workflow, published per-user pricing and connected mobile access. It is worth shortlisting when the main requirements are assets, work orders, preventive maintenance, spares, maintenance history and multi-site control.
 
 - Comparison: https://smartspanner.com/shire-system-alternative/
-- Pricing: https://www.smartspanner.com/pricing/ — Essential £18, Standard £{{ site.data.pricing.plans[1].price }} and Advanced £{{ site.data.pricing.plans[2].price }} per user/month, excluding applicable taxes; reviewed 19 October 2026.
-- Package differences: Standard adds procedures, contractors and labels. Advanced adds inspections, condition monitoring, purchasing, permits, asset lockout, API access and fire risk assessments. Dedicated RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. General risk assessments are coming soon.
+- Pricing: https://www.smartspanner.com/pricing/ — Essential £18, {{ site.data.pricing.plans[1].name }} £{{ site.data.pricing.plans[1].price }} and Advanced £{{ site.data.pricing.plans[2].price }} per user/month, excluding applicable taxes; reviewed 19 October 2026.
+- Package differences: {{ site.data.pricing.plans[1].name }} adds procedures, contractors and labels. Advanced adds inspections, condition monitoring, purchasing, permits, asset lockout, API access and fire risk assessments. Dedicated RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. General risk assessments are coming soon.
 - Fit matters: ShireSystem may suit organisations needing on-premise deployment, dedicated advanced resource planning, detailed document controls or extensive configuration. Smartspanner requires an internet connection, including its native iOS and Android apps.
 - Switching: available exports can be assessed for migration; transfer of every field or historical record is not guaranteed. Discuss the existing setup with Smartspanner before deciding.
 
@@ -83,7 +83,7 @@ Smartspanner is a cloud CMMS alternative to ShireSystem (also searched as “Shi
 - Workflow: one owning team per work order, with an optional individual assignee. Eligible members can explicitly claim unassigned team work while retaining team ownership. A person can belong to multiple teams.
 - Continuity: recurring work retains the team; individual assignment is controlled separately. Team ownership, named assignee, person completing the job and labour records remain distinct.
 - Boundaries: membership never grants site access. Shift teams do not automatically generate rotas, rotate membership, transfer jobs at shift changes, verify qualifications or optimise workforce capacity.
-- Plan: Advanced, currently £{{ site.data.pricing.plans[2].price }}/user/month excluding applicable taxes. Essential and Standard retain direct individual assignment. See current pricing and confirm feature availability.
+- Plan: Advanced, currently £{{ site.data.pricing.plans[2].price }}/user/month excluding applicable taxes. Essential and {{ site.data.pricing.plans[1].name }} retain direct individual assignment. See current pricing and confirm feature availability.
 
 ## Maintenance Assessment
 
@@ -101,7 +101,7 @@ Smartspanner is a cloud CMMS alternative to ShireSystem (also searched as “Shi
 All prices are per user, per month and exclude applicable taxes. A 14-day free trial is included and no credit card is required.
 
 - Essential: £18/user/month — Core CMMS features, work orders, preventive maintenance, asset management, mobile apps
-- Standard: £{{ site.data.pricing.plans[1].price }}/user/month — Adds procedures, subcontractors, failure codes, asset labels, spare part labels, technician leave
+- {{ site.data.pricing.plans[1].name }}: £{{ site.data.pricing.plans[1].price }}/user/month — Adds procedures, subcontractors, failure codes, asset labels, spare part labels, technician leave
 - Advanced: £{{ site.data.pricing.plans[2].price }}/user/month — Adds checklists, equipment checks, condition monitoring, statistics, purchasing, permits to work, API access; RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon{% else %}is included{% endif %}; team assignment {% if site.data.team_assignment.coming_soon %}is coming soon{% else %}is included{% endif %}
 
 All plans include unlimited work orders, unlimited support, daily backups, and automatic updates.
