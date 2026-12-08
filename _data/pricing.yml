@@ -25,6 +25,7 @@ plans:
     description: Standardise how your team works.
     differentiators:
       - Procedures
+      - Checklists
       - Subcontractors
       - Failure Codes
       - Asset Labels
@@ -38,7 +39,6 @@ plans:
     description: Manage maintenance at scale.
     differentiators:
       - Team Assignment
-      - Checklists
       - Equipment Checks
       - Root Cause Analysis
       - Condition Monitoring

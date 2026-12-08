@@ -19,7 +19,7 @@ rows:
   - {capability: Multi-site, smart: "Yes", shire: "Yes"}
   - {capability: Spare parts / inventory, smart: "Yes", shire: "Yes"}
   - {capability: Procedures / instructions, smart: "Yes", shire: "Yes"}
-  - {capability: Inspections, smart: 'Yes — Advanced', shire: "Yes"}
+  - {capability: Inspections, smart: 'Yes — Professional and Advanced', shire: "Yes"}
   - {capability: Condition monitoring, smart: 'Yes — Advanced', shire: "Yes"}
   - {capability: Purchasing, smart: 'Yes — Advanced', shire: "Yes"}
   - {capability: Permits to work, smart: 'Yes — Advanced', shire: "Yes"}

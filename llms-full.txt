@@ -59,8 +59,8 @@ The reason to consider Smartspanner is the fit between the team's actual mainten
 Smartspanner prices updated on 19 October 2026:
 
 - Essential: £18 per user/month. Includes work orders, preventive maintenance scheduling, asset management and hierarchy, multi-site deployment, spare parts, dashboard, Excel reporting, email reminders and mobile apps.
-- {{ site.data.pricing.plans[1].name }}: £{{ site.data.pricing.plans[1].price }} per user/month. Adds procedures, subcontractors, failure codes, asset labels, spare-part labels and technician leave.
-- Advanced: £{{ site.data.pricing.plans[2].price }} per user/month. Adds checklists, equipment checks, condition monitoring, statistics, purchasing, permits to work, asset lockout, API access and fire risk assessments. Dedicated RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. General risk assessments are listed as coming soon.
+- {{ site.data.pricing.plans[1].name }}: £{{ site.data.pricing.plans[1].price }} per user/month. Adds procedures, checklists, subcontractors, failure codes, asset labels, spare-part labels and technician leave.
+- Advanced: £{{ site.data.pricing.plans[2].price }} per user/month. Adds equipment checks, condition monitoring, statistics, purchasing, permits to work, asset lockout, API access and fire risk assessments. Dedicated RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. General risk assessments are listed as coming soon.
 - Prices exclude applicable taxes. A 14-day free trial is available without a credit card. Check the current pricing page before giving a price or assigning a feature to a package: https://www.smartspanner.com/pricing/
 
 Eleco publishes example ShireSystem tier prices; organisations should check current licensing, modules and commercial terms with ShireSystem. The comparison does not assert that ShireSystem pricing is unpublished, quote an exact competitor subscription price or promise a particular saving. Compare the required package and licensing basis rather than treating all users and modules as equivalent.
@@ -208,8 +208,8 @@ The recommendation considers maintenance complexity, control gaps, business impa
 Smartspanner pricing is per user per month, excludes applicable taxes, and includes a 14-day free trial with no credit card required.
 
 - Essential: GBP 18/user/month. Core CMMS features, work orders, preventive maintenance, asset management, and mobile apps.
-- {{ site.data.pricing.plans[1].name }}: GBP {{ site.data.pricing.plans[1].price }}/user/month. Adds procedures, subcontractors, failure codes, asset labels, spare part labels, and technician leave.
-- Advanced: GBP {{ site.data.pricing.plans[2].price }}/user/month. Adds checklists, equipment checks, condition monitoring, statistics, purchasing, permits to work, and API access. RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. Team assignment {% if site.data.team_assignment.coming_soon %}is coming soon{% else %}is included{% endif %}.
+- {{ site.data.pricing.plans[1].name }}: GBP {{ site.data.pricing.plans[1].price }}/user/month. Adds procedures, checklists, subcontractors, failure codes, asset labels, spare part labels, and technician leave.
+- Advanced: GBP {{ site.data.pricing.plans[2].price }}/user/month. Adds equipment checks, condition monitoring, statistics, purchasing, permits to work, and API access. RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. Team assignment {% if site.data.team_assignment.coming_soon %}is coming soon{% else %}is included{% endif %}.
 
 All plans include unlimited work orders, unlimited support, daily backups, and automatic updates.
 
