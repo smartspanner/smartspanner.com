@@ -7,7 +7,7 @@ sitemap: false
 
 > Cloud-based CMMS (Computerized Maintenance Management System) software for maintenance management, asset tracking, and facilities management.
 
-Last updated: 2026-11-14
+Last updated: 2026-12-18
 
 ## About
 
@@ -104,7 +104,9 @@ All prices are per user, per month and exclude applicable taxes. A 14-day free t
 - {{ site.data.pricing.plans[1].name }}: £{{ site.data.pricing.plans[1].price }}/user/month — Adds procedures, checklists, subcontractors, failure codes, asset labels, spare part labels, technician leave
 - Advanced: £{{ site.data.pricing.plans[2].price }}/user/month — Adds equipment checks, condition monitoring, statistics, purchasing, permits to work, API access; RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon{% else %}is included{% endif %}; team assignment {% if site.data.team_assignment.coming_soon %}is coming soon{% else %}is included{% endif %}
 
-All plans include unlimited work orders, unlimited support, daily backups, and automatic updates.
+All plans include unlimited work orders, unlimited product support, daily backups, and automatic updates.
+Support and Training Policy from 1 January 2027: https://www.smartspanner.com/support-and-training/
+Initial training for one nominated administrator per customer is included. Additional staff, replacement administrator, repeat and bespoke training sessions cost extra. Existing agreements and notice periods apply.
 
 ## Industries Served
 

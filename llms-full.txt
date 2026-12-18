@@ -7,7 +7,7 @@ sitemap: false
 
 > Smartspanner is cloud-based CMMS software for maintenance management, work orders, preventive maintenance, asset tracking, facilities management, inventory, inspections, and IoT condition monitoring.
 
-Last updated: 2026-11-14
+Last updated: 2026-12-18
 
 ## Canonical URLs
 
@@ -211,7 +211,9 @@ Smartspanner pricing is per user per month, excludes applicable taxes, and inclu
 - {{ site.data.pricing.plans[1].name }}: GBP {{ site.data.pricing.plans[1].price }}/user/month. Adds procedures, checklists, subcontractors, failure codes, asset labels, spare part labels, and technician leave.
 - Advanced: GBP {{ site.data.pricing.plans[2].price }}/user/month. Adds equipment checks, condition monitoring, statistics, purchasing, permits to work, and API access. RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. Team assignment {% if site.data.team_assignment.coming_soon %}is coming soon{% else %}is included{% endif %}.
 
-All plans include unlimited work orders, unlimited support, daily backups, and automatic updates.
+All plans include unlimited work orders, unlimited product support, daily backups, and automatic updates.
+Support and Training Policy from 1 January 2027: https://www.smartspanner.com/support-and-training/
+Initial training for one nominated administrator per customer is included. Additional staff, replacement administrator, repeat and bespoke training sessions cost extra. Existing agreements and notice periods apply.
 
 Published foreign-currency prices per user/month, rounded upward to whole units using the ECB reference rates dated 15 October 2026:
 
