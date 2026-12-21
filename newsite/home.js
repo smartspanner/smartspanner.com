@@ -58,3 +58,13 @@ overview.addEventListener('click', event => {
   player.src = overview.href.replace('/play/', '/embed/') + '?autoplay=true'
 })
 dialog.addEventListener('close', () => player.removeAttribute('src'))
+
+const practicePhotos = document.querySelectorAll('.practice-photos img')
+for (const question of document.querySelectorAll('.practice details')) {
+  question.addEventListener('toggle', () => {
+    if (!question.open) return
+    for (const photo of practicePhotos) {
+      photo.setAttribute('aria-hidden', String(photo.id !== question.dataset.photo))
+    }
+  })
+}
