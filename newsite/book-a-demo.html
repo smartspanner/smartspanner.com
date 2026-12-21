@@ -1,0 +1,82 @@
+---
+layout: newsite
+demo_preview: true
+permalink: /newsite/book-a-demo/
+canonical_url: https://www.smartspanner.com/book-a-demo/
+sitemap: false
+title: Book a CMMS demo
+description: See how Smartspanner works in a 45-minute demo with our UK team. Choose a maintenance task you’d like to see and suggest a time that suits you.
+image: /assets/img/features/asset-record.png
+topics:
+  - Work orders
+  - Preventive maintenance
+  - Asset history
+  - Inspections and audits
+  - Spare parts
+  - Reports
+---
+<section class="demo-page">
+  <div class="demo-intro">
+    <h1>See Smartspanner<br> at work.</h1>
+    <p>Spend 45 minutes with our UK team. Pick a job you do every week and we’ll show you how to do it in Smartspanner.</p>
+    <p>For example, we can start with a fault on a machine, assign the repair and check the service history from a phone.</p>
+    <a href="https://www.smartspanner.com/cmms-demo-video/">Watch the recorded demo →</a>
+  </div>
+  <div class="demo-panel" id="book">
+    <form id="demo-request" method="dialog" data-ss-form-type="demo_request">
+      <h2>Book a demo</h2>
+      <p>We’ll email you to agree a time.</p>
+      <label>First name<input name="FirstName" autocomplete="given-name" required pattern=".*\S.*" maxlength="80"></label>
+      <label>Email address<input name="Email" type="email" autocomplete="email" required maxlength="254"></label>
+      <details>
+        <summary>Help us plan your demo <small>Optional</small></summary>
+        <p>Choose what you’d like to see and we’ll start there.</p>
+        <fieldset>
+          <legend>What should we focus on?</legend>
+          <div class="demo-topics">
+            {% for topic in page.topics %}
+            <label><input type="checkbox" name="Focus" value="{{ topic }}">{{ topic }}</label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <label>How do you manage maintenance today?
+          <select name="Current">
+            <option value="">Select an option</option>
+            <option>Spreadsheets</option>
+            <option>Paper records</option>
+            <option>Another CMMS</option>
+            <option>Emails or messages</option>
+            <option>A mix of systems</option>
+            <option>We’re starting from scratch</option>
+          </select>
+        </label>
+        <label>How many people would use Smartspanner?
+          <select name="ExpectedUsers">
+            <option value="">Select a range</option>
+            <option>1–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>51+</option>
+          </select>
+        </label>
+        <label>Who will join the demo?
+          <input name="Audience" placeholder="e.g. Two engineers and our site manager" maxlength="150">
+        </label>
+        <label>What would you like to work through?
+          <textarea name="Scenario" rows="3" placeholder="e.g. How can we plan weekly checks across three sites?" maxlength="1000"></textarea>
+        </label>
+        <label>Which days and times suit you?
+          <input name="Availability" placeholder="e.g. Tuesday or Thursday mornings, UK time" maxlength="200">
+        </label>
+      </details>
+      <input type="hidden" name="Message">
+      <button class="demo-submit" type="submit" disabled>Request a demo</button>
+      <p class="demo-note">Test form · Nothing is sent or saved.</p>
+      <noscript>Enable JavaScript to try the form.</noscript>
+    </form>
+    <div id="demo-result" hidden>
+      <h2 tabindex="-1">Demo request preview</h2>
+      <p>Nothing has been sent. On the live site, our team would email you to confirm a time.</p>
+      <dl></dl>
+      <button type="button" class="demo-submit">Edit request</button>
+    </div>
+  </div>
+</section>
+<script src="{{ site.baseurl }}/newsite/demo.js" defer></script>

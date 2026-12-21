@@ -22,6 +22,7 @@
   {% else %}
   <link rel="stylesheet" href="{{ site.baseurl }}/newsite/pages.css">
   {% if page.pricing_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/pricing.css">{% endif %}
+  {% if page.demo_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/demo.css">{% endif %}
   {% endif %}
 </head>
 <body>
@@ -29,12 +30,14 @@
   {% include newsite/header.html %}
   <main id="main">
     {{ content }}
+    {% unless page.demo_preview %}
     <section class="split start">
       <h2>Get your maintenance system running today.</h2>
       <div><p>Book a 45-minute demonstration with our UK team, or explore Smartspanner yourself with a 14-day free trial.</p>
         {% include newsite/actions.html %}
       </div>
     </section>
+    {% endunless %}
   </main>
   {% include newsite/footer.html %}
   {% if page.url == '/' %}{% include cookie-consent.html %}{% endif %}
