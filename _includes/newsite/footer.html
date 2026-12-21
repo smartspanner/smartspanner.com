@@ -1,26 +1,46 @@
 <footer class="ss-footer">
-  {% include newsite/logo.html %}
-  <nav aria-label="Footer">
-    <div><strong>Software</strong>
-      <a href="https://www.smartspanner.com/features/">Features</a>
-      <a href="https://www.smartspanner.com/mobile-cmms/">Mobile app</a>
-      <a href="https://www.smartspanner.com/integrations-api/">Integrations</a>
-      <a href="https://www.smartspanner.com/pricing/">Pricing</a>
+  <div class="ss-directory">
+    <div class="ss-company">
+      {% include newsite/logo.html %}
+      <address>
+        <strong>{{ site.company.name }} Ltd</strong><br>
+        {{ site.company.address.line1 }}<br>
+        {{ site.company.address.line2 }}<br>
+        {{ site.company.address.city }}, {{ site.company.address.postcode }}<br>
+        {{ site.company.address.country }}
+      </address>
+      <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>
     </div>
-    <div><strong>Industries</strong>
-      <a href="https://www.smartspanner.com/case-studies/oiltech-bearings/">Engineering</a>
-      <a href="https://www.smartspanner.com/case-studies/ames-goldsmith-uk/">Manufacturing</a>
-      <a href="https://www.smartspanner.com/facility-management-software/">Facilities management</a>
-      <a href="https://www.smartspanner.com/industries/">All industries</a>
-    </div>
-    <div><strong>Comparisons</strong>{% include newsite/comparisons.html %}</div>
-    <div><strong>Company &amp; Legal</strong>
-      <a href="https://www.smartspanner.com/about/">About</a>
-      <a href="https://support.smartspanner.com">Support</a>
-      <a href="https://www.smartspanner.com/contact/">Contact</a>
-      <a href="https://www.smartspanner.com/privacy-policy/">Privacy</a>
+    <nav aria-label="Footer">
+      <div><strong>Software</strong>
+        <a href="https://www.smartspanner.com/features/">Features</a>
+        <a href="https://www.smartspanner.com/mobile-cmms/">Mobile app</a>
+        <a href="https://www.smartspanner.com/integrations-api/">Integrations</a>
+        <a href="https://www.smartspanner.com/pricing/">Pricing</a>
+      </div>
+      <div><strong>Industries</strong>
+        <a href="https://www.smartspanner.com/case-studies/oiltech-bearings/">Engineering</a>
+        <a href="https://www.smartspanner.com/case-studies/ames-goldsmith-uk/">Manufacturing</a>
+        <a href="https://www.smartspanner.com/facility-management-software/">Facilities management</a>
+        <a href="https://www.smartspanner.com/industries/">All industries</a>
+      </div>
+      <div><strong>Comparisons</strong>{% include newsite/comparisons.html %}</div>
+      <div><strong>Company</strong>
+        <a href="https://www.smartspanner.com/about/">About</a>
+        <a href="https://www.smartspanner.com/case-studies/">Customers</a>
+        <a href="https://www.smartspanner.com/blog/">Resources</a>
+        <a href="https://support.smartspanner.com">Support</a>
+        <a href="https://www.smartspanner.com/contact/">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="ss-legal">
+    <span>© {{ site.time | date: "%Y" }} {{ site.company.name }} Ltd</span>
+    <span>Smartspanner® is a product of {{ site.company.name }} Ltd · Company No. 08592005</span>
+    <nav aria-label="Legal">
       <a href="https://www.smartspanner.com/terms-of-service/">Terms</a>
-    </div>
-  </nav>
-  <p>Smartspanner® is a product of Smartspanner Ltd · Company No. 08592005</p>
+      <a href="https://www.smartspanner.com/privacy-policy/">Privacy</a>
+      <a href="https://www.smartspanner.com/cookie-policy/">Cookies</a>
+    </nav>
+  </div>
 </footer>
