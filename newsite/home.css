@@ -53,7 +53,7 @@ small { display: block; font-size: 12px; font-weight: 650; letter-spacing: .11em
 .examples img { width: 100%; display: block; aspect-ratio: 1.5; object-fit: cover }
 .examples small { margin: 32px 0 16px }
 .examples h3 { font-size: clamp(18px, 1.45vw, 24px); letter-spacing: -.015em; line-height: 1.35 }
-.examples span { display: block; font-size: 14px; color: #8a6500; margin-top: 20px }
+.places .examples span { display: block; font-size: 14px; color: #8a6500; margin-top: 20px }
 .story ul { list-style: none; padding: 18px 0; border-block: 1px solid #dedcd5; margin: 0 0 24px; font-size: 16px }
 .story li + li { margin-top: 6px }
 .story b { margin-right: 4px }
@@ -62,6 +62,7 @@ small { display: block; font-size: 12px; font-weight: 650; letter-spacing: .11em
 .plans .examples { gap: clamp(22px, 2.5vw, 40px); margin-bottom: 44px }
 .plans .examples > div { background: white; padding: clamp(24px, 2.8vw, 44px); font-size: 14px; border-radius: 6px }
 .plans strong { display: block; font-size: 42px; font-weight: 500; letter-spacing: -.03em; margin-top: 24px }
+.plans strong span { margin-right: .12em }
 .compare { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; font-size: 14px }
 h1, h2, h3 { text-wrap: balance }
 @media (max-width: 760px) {
