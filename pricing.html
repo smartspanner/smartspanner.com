@@ -38,6 +38,7 @@ whatsapp_badge: true
             {% for item in site.data.pricing.all_plans_include %}
             <li><i class="fa-regular fa-circle-check"></i> <strong>{% if item.url %}<a href="{{ item.url | relative_url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</strong></li>
             {% endfor %}
+            <li><i class="fa-regular fa-circle-check"></i> <strong>Filter by asset criticality</strong></li>
           </ul>
           <div class="text-center" style="margin-top: 20px;">
             <a href="{{ site.signup_url }}" class="btn btn-primary" style="padding: 10px 30px; border-radius: 50px; font-size: 14px;">Start Free Trial</a>
