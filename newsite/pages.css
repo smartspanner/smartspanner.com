@@ -107,3 +107,39 @@ main dl, main dd { margin: 0 }
   .story-layout aside { position: static; order: 2 }
   .story-layout dl > div { display: grid; grid-template-columns: 35% 1fr }
 }
+
+/* Features directory */
+.feature-index, .feature-group { grid-template-columns: 4fr 5fr; gap: 8%; font-size: 15px }
+.feature-index nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8% }
+.feature-index nav a, .feature-group li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #383b3c;
+  text-decoration: none;
+}
+.feature-index nav span { color: #a7aaac }
+.feature-index nav a:hover span { color: var(--amber) }
+.feature-group { display: grid; align-items: center; padding-block: clamp(54px, 6vw, 88px) }
+.feature-group:nth-of-type(odd), .feature-help { background: var(--surface) }
+.feature-group p { margin: 18px 0 28px; max-width: 46ch }
+.feature-group ul { list-style: none; padding: 0; margin: 0 }
+.feature-group li a { border-color: var(--rule); font-size: 14px; font-weight: 500; padding: 10px 0 }
+.feature-group li span { color: var(--muted) }
+.feature-index nav a:hover, .feature-group li a:hover { text-decoration: underline; text-decoration-color: var(--amber) }
+.feature-screen { display: block; cursor: zoom-in; border-radius: 7px; overflow: hidden; aspect-ratio: 8 / 5 }
+.feature-screen img { display: block; width: 100%; height: auto }
+#mobile .feature-screen { background: var(--surface); padding-top: 6% }
+#mobile img { width: 46%; margin: auto; border-radius: 12px }
+.feature-help { display: flex; flex-wrap: wrap; gap: 20px 44px; padding: 36px var(--gutter); font-size: 14px; border-top: 1px solid var(--rule) }
+@media (max-width: 960px) {
+  .feature-index nav { grid-template-columns: 1fr }
+  .feature-index, .feature-group { gap: 5% }
+}
+@media (max-width: 760px) {
+  .feature-index, .feature-group { grid-template-columns: 1fr; gap: 28px }
+  .feature-index nav a { padding-block: 10px; font-size: 14px }
+  .feature-group p { margin: 16px 0 22px }
+}

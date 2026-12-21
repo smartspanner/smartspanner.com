@@ -2,7 +2,7 @@
   {% include newsite/logo.html %}
   <button class="ss-menu" aria-controls="ss-navigation" aria-expanded="false" hidden>Menu</button>
   <nav id="ss-navigation" aria-label="Main">
-    <a href="https://www.smartspanner.com/features/">Features</a>
+    <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/features/' | relative_url }}{% else %}https://www.smartspanner.com/features/{% endif %}">Features</a>
     <a href="https://www.smartspanner.com/industries/">Industries</a>
     <a href="https://www.smartspanner.com/case-studies/">Customers</a>
     <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/pricing/' | relative_url }}{% else %}https://www.smartspanner.com/pricing/{% endif %}">Pricing</a>

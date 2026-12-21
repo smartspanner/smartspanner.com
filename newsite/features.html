@@ -1,0 +1,105 @@
+---
+layout: newsite
+permalink: /newsite/features/
+canonical_url: https://www.smartspanner.com/features/
+sitemap: false
+title: CMMS features for maintenance teams
+description: Explore Smartspanner features for planning maintenance, tracking assets, completing checks on mobile and reviewing your team’s work across sites.
+image: /assets/img/features/work-order-calendar.png
+groups:
+  - id: maintenance
+    title: Plan maintenance
+    text: See which jobs are due this week. Schedule routine servicing and make room for urgent repairs.
+    screen: /newsite/work-order-calendar.webp
+    alt: Scheduled work orders in the monthly calendar
+    links:
+      - [Work orders, work-order-management-software]
+      - [Maintenance scheduling, maintenance-scheduling-software]
+      - [Preventive maintenance, preventative-maintenance-software]
+      - [Dashboard and alerts, cmms-dashboard]
+  - id: assets
+    title: Manage assets
+    text: Check what went wrong last time, which parts the engineer used and when the machine is due for service.
+    screen: /newsite/asset-record.webp
+    alt: Machine record with asset details and tabs for service history and spare parts
+    links:
+      - [Asset records, asset-management-software]
+      - [Spare parts and stock, spare-part-inventory-software]
+      - [Purchase orders, maintenance-purchase-orders]
+      - [Condition monitoring, condition-based-monitoring]
+      - [IoT sensors, iot-maintenance-software]
+  - id: mobile
+    title: Work on the move
+    text: Scan the QR code on a machine to open its record. Check the instructions, add a photo and update the job before you leave.
+    screen: /newsite/mobile.webp
+    alt: Technician’s work orders in the Smartspanner mobile app
+    links:
+      - [Mobile app and QR codes, mobile-cmms]
+      - [Equipment checks, equipment-check-software]
+      - [Checklists and inspections, compliance-software]
+  - id: procedures
+    title: Standardise work
+    text: Give each technician the same steps to follow. Keep a record of the checks they completed and the permits they used.
+    screen: /assets/img/features/checklists-thumb.webp
+    alt: Checklist template with individual inspection steps
+    links:
+      - [Maintenance procedures, maintenance-procedure-software]
+      - [Maintenance checklists, maintenance-checklists]
+      - [Permits to work, permit-to-work-software]
+      - [Lockout and tagout, lockout-tagout]
+      - [Fire risk assessments, fire-risk-assessment-software]
+      - [Records for audits, maintenance-compliance-software]
+  - id: teams
+    title: Manage your team
+    text: Assign work to a team or a subcontractor. Choose which sites each person can access.
+    screen: /assets/img/features/subcon-thumb.webp
+    alt: Subcontractor directory in Smartspanner
+    links:
+      - [Team assignment, maintenance-team-management-software]
+      - [Subcontractors, subcontractors]
+      - [Multiple sites and permissions, multi-site-maintenance-software]
+      - [Language options, multi-language-cmms-software]
+  - id: performance
+    title: Review performance
+    text: Find the machines that keep breaking down. Review failure codes, investigate the cause and assign follow-up work.
+    screen: /assets/img/features/stats-thumb.webp
+    alt: Maintenance performance indicators and downtime chart
+    links:
+      - [Maintenance reports, reporting]
+      - [Performance indicators, cmms-kpi-performance-indicators]
+      - [Failure codes, maintenance-failure-codes]
+      - [Root cause analysis, root-cause-analysis-software]
+      - [Integrations and API access, integrations-api]
+---
+<section class="page-intro feature-index">
+  <div>
+    <h1>Features</h1>
+    <p>From planning the week’s work to finding out why a machine keeps stopping.</p>
+    <a href="{{ '/newsite/pricing/' | relative_url }}">Compare plans and pricing →</a>
+  </div>
+  <nav aria-label="On this page">
+    {% for group in page.groups %}
+    <a href="#{{ group.id }}">{{ group.title }} <span aria-hidden="true">↓</span></a>
+    {% endfor %}
+  </nav>
+</section>
+{% for group in page.groups %}
+<section class="feature-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+  <div>
+    <h2 id="{{ group.id }}-title">{{ group.title }}</h2>
+    <p>{{ group.text }}</p>
+    <ul>
+      {% for link in group.links %}
+      <li><a href="{% if link[1] == 'work-order-management-software' %}{{ '/newsite/work-order-management-software/' | relative_url }}{% else %}https://www.smartspanner.com/{{ link[1] }}/{% endif %}">{{ link[0] }} <span aria-hidden="true">→</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <a class="feature-screen" href="{{ group.screen | relative_url }}" aria-label="View full size — {{ group.alt }}">
+    <img src="{{ group.screen | relative_url }}" alt="{{ group.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+  </a>
+</section>
+{% endfor %}
+<div class="feature-help">
+  <a href="{{ '/newsite/pricing/' | relative_url }}">Compare plans and pricing →</a>
+  <a href="https://www.smartspanner.com/support-and-training/">Support and training →</a>
+</div>
