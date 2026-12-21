@@ -82,7 +82,7 @@ small { display: block; font-size: 12px; font-weight: 650; letter-spacing: .11em
   gap: 6%;
   margin-top: 44px;
 }
-.practice-photos { position: relative; aspect-ratio: 1 }
+.practice-photos { position: relative; aspect-ratio: 3 / 2 }
 .practice-photos img {
   position: absolute;
   inset: 0;
@@ -153,7 +153,7 @@ h1, h2, h3 { text-wrap: balance }
   h2 { font-size: 28px }
   .split, .examples { grid-template-columns: 1fr; gap: 44px }
   .practice { grid-template-columns: 1fr; gap: 24px; margin-top: 32px }
-  .practice-photos { aspect-ratio: 2 }
+  .practice-photos { aspect-ratio: 5 / 2 }
   .practice summary { padding-block: 16px }
   .hero { padding-block: 62px }
   h1 { font-size: clamp(22px, 6.3vw, 36px) }
