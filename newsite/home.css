@@ -18,7 +18,7 @@ a { color: #8a6500 }
 section { padding: clamp(68px, 8vw, 128px) var(--gutter) }
 h1, h2, h3, figure, p { margin: 0 }
 h1, h2, h3 { letter-spacing: -.052em; line-height: 1.06; font-weight: 580 }
-h1 { font-size: clamp(46px, 5.4vw, 88px) }
+h1 { font-size: clamp(46px, 5.4vw, 88px); font-weight: 400 }
 h2 { font-size: clamp(38px, 4vw, 70px) }
 .hero { text-align: center; padding-block: clamp(58px, 5vw, 92px); border-top: 1px solid #292926 }
 .hero > p { margin: 20px auto 10px; color: #dadad6; font-size: clamp(18px, 1.4vw, 23px) }
@@ -71,6 +71,7 @@ h1, h2, h3 { text-wrap: balance }
   section { padding-block: 56px }
   .split, .examples { grid-template-columns: 1fr; gap: 32px }
   .hero { padding-block: 36px }
+  h1 { font-size: min(8vw, 54px) }
   .hero > p { font-size: 16px; max-width: 30ch }
   #product:not([hidden]) { gap: 10px; justify-content: space-between; max-width: 400px; margin: auto; padding: 8px 0 20px }
   #product button { font-size: clamp(11px, 3.35vw, 15px); min-height: 44px }
@@ -79,54 +80,4 @@ h1, h2, h3 { text-wrap: balance }
   figcaption a { display: block; margin-top: 10px }
   .examples small { margin-top: 18px }
 
-}
-
-/* Prototype comparison. Keep the two lines and surrounding content aligned. */
-@font-face {
-  font-family: Manrope;
-  src: url(manrope-latin.woff2) format('woff2');
-  font-weight: 340;
-  font-display: swap;
-}
-@font-face {
-  font-family: Newsreader;
-  src: url(newsreader-latin.woff2) format('woff2');
-  font-weight: 350;
-  font-display: swap;
-}
-.type-picker:not([hidden]) {
-  display: inline-flex;
-  margin: -20px auto 30px;
-  padding: 3px;
-  border: 1px solid #393934;
-  border-radius: 30px;
-}
-.type-picker button {
-  padding: 9px clamp(8px, 2vw, 18px);
-  border-radius: 24px;
-  color: #c6c5bd;
-  font-size: clamp(11px, 3.2vw, 13px);
-  font-weight: 520;
-}
-.type-picker button:hover { color: white }
-.type-picker [aria-pressed=true] { background: #30302b; color: white }
-h1[data-font=manrope] {
-  font-family: Manrope, Arial, sans-serif;
-  font-weight: 340;
-  letter-spacing: -.042em;
-}
-h1[data-font=newsreader] {
-  font-family: Newsreader, Georgia, serif;
-  font-weight: 350;
-  letter-spacing: -.032em;
-  font-size: clamp(50px, 5.94vw, 96.8px);
-  line-height: .964;
-  position: relative;
-  top: .09em;
-}
-@media (max-width: 760px) {
-  .type-picker:not([hidden]) { margin: -10px auto 24px }
-  .type-picker button { min-height: 38px }
-  h1 { font-size: min(8vw, 54px) }
-  h1[data-font=newsreader] { font-size: min(8.8vw, 59.4px) }
 }
