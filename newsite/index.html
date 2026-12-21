@@ -1,0 +1,108 @@
+---
+layout: null
+permalink: /newsite/
+sitemap: false
+description: UK-built maintenance software for teams moving off spreadsheets. Plan preventive work, track asset history and get your first site running the same day.
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Maintenance software | Smartspanner</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="https://www.smartspanner.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maintenance software | Smartspanner">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="https://www.smartspanner.com/">
+  <meta property="og:image" content="https://www.smartspanner.com/assets/img/features/asset-record.png">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="home.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include newsite/header.html %}
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline">Maintenance software,<br> live the same day.</h1>
+      <p>Smartspanner is a UK-built CMMS for maintenance teams moving off spreadsheets. Plan preventive work, keep a service history for every asset and get your first site running today.</p>
+      {% include newsite/actions.html %}
+      <div id="product" role="group" aria-label="Product views" hidden>
+        <button data-view="asset">Asset record</button>
+        <button data-view="schedule">Schedule</button>
+        <button data-view="work">Work order</button>
+        <button data-view="mobile">Mobile</button>
+      </div>
+      <figure aria-live="polite">
+        <a class="screen" href="{{ site.baseurl }}/assets/img/features/asset-record.png" aria-label="Open full-size product image">
+          <picture>
+            <source media="(max-width: 760px)" srcset="{{ site.baseurl }}/newsite/mobile.webp" width="420" height="910">
+            <img src="{{ site.baseurl }}/assets/img/features/asset-record.png" width="1600" height="1000" alt="Smartspanner maintenance records" fetchpriority="high">
+          </picture>
+        </a>
+        <figcaption><span>See how Smartspanner works.</span> <a href="https://www.smartspanner.com/features/">All features →</a></figcaption>
+      </figure>
+    </section>
+    <section class="story split">
+      <div><small>AMES Goldsmith UK</small><h2>8–10 hours a week</h2></div>
+      <div>
+        <p>Mike Gray estimates he saves that much admin time each week scheduling work and preparing engineering reports across two sites.</p>
+        <ul><li><b>1,100+</b> maintenance jobs logged</li><li><b>2</b> manufacturing sites</li></ul>
+        <a href="https://www.smartspanner.com/case-studies/ames-goldsmith-uk/">Read the AMES case study →</a>
+      </div>
+    </section>
+    <section class="places">
+      <h2>Maintenance in practice</h2>
+      <div class="examples">
+        <a href="https://www.smartspanner.com/case-studies/oiltech-bearings/">
+          <img loading="lazy" src="{{ site.baseurl }}/assets/img/case-studies/oiltech-bearings-hero.webp" alt="Workshop saw at Oiltech Bearings">
+          <small>Engineering &amp; Manufacturing</small><h3>Track every machine’s service history</h3>
+          <span>Oiltech Bearings · Our sister company</span>
+        </a>
+        <a href="https://www.smartspanner.com/maintenance-compliance-software/">
+          <img loading="lazy" src="{{ site.baseurl }}/assets/img/case-studies/ames-hot-treatment-tanks.webp" alt="Treatment tanks at AMES Goldsmith UK">
+          <small>Preventive Maintenance &amp; Audits</small><h3>Keep audit-ready maintenance records</h3>
+          <span>Record inspections and follow the audit trail across sites.</span>
+        </a>
+        <a href="https://www.smartspanner.com/facility-management-software/">
+          <img loading="lazy" src="{{ site.baseurl }}/assets/img/home-facilities.webp" alt="Residential building">
+          <small>Facilities Management</small><h3>Plan inspections across buildings</h3>
+          <span>Facilities management software</span>
+        </a>
+      </div>
+    </section>
+    <section class="switch">
+      <h2>Why teams switch</h2>
+      <div class="examples">
+        <div><h3>Live the same day</h3><p>After a 45-minute demo, you can have your first site, core assets and work orders up and running.</p></div>
+        <div><h3>Built for technicians</h3><p>Scan an asset’s QR code in the native mobile app to check its history and update work orders on the workshop floor.</p></div>
+        <div><h3>UK-built and UK-supported</h3><p>Every plan includes direct support from our UK team, with clear pricing in pounds.</p></div>
+      </div>
+    </section>
+    <section class="plans">
+      <h2>Pricing</h2>
+      <div class="examples">
+        <div><h3>Essential</h3><strong>£18</strong> per user/month ex VAT
+          <p>Manage work orders, schedule preventive maintenance and keep asset records.</p></div>
+        <div><h3>Professional</h3><strong>£25</strong> per user/month ex VAT
+          <p>Everything in Essential, plus procedures, checklists, subcontractors and failure codes.</p></div>
+        <div><h3>Advanced</h3><strong>£35</strong> per user/month ex VAT
+          <p>Everything in Professional, plus team assignment, equipment checks, permits to work and API access.</p></div>
+      </div>
+      <p>All plans include a 14-day free trial, UK support and onboarding for one administrator. <a href="https://www.smartspanner.com/pricing/">Compare plans →</a></p>
+      <div class="compare">Compare Smartspanner with {% include newsite/comparisons.html %}</div>
+    </section>
+    <section class="split start">
+      <h2>Start with one site.</h2>
+      <div><p>Book a 45-minute demo and we’ll help you set up your first site. Or try Smartspanner at your own pace for 14 days.</p>
+        {% include newsite/actions.html %}
+      </div>
+    </section>
+  </main>
+  {% include newsite/footer.html %}
+</body>
+</html>

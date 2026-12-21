@@ -1,0 +1,61 @@
+@font-face {
+  font-family: Montserrat;
+  src: url(montserrat-latin.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #080805;
+  --amber: #f5af00;
+  --gutter: max(6vw, (100vw - 1300px)/2);
+  scroll-padding-top: 90px;
+}
+.ss-header, .ss-footer {
+  background: var(--ink);
+  color: white;
+  padding: 18px var(--gutter);
+  font: 550 15px/1.5 Montserrat, Arial, sans-serif;
+}
+.ss-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ss-logo { display: block; width: min(205px, 55vw); height: auto }
+.ss-header a, .ss-footer a { color: inherit; text-decoration: none }
+.ss-header a:hover, .ss-footer a:hover { color: var(--amber) }
+#ss-navigation:not([hidden]) { display: flex; align-items: center; gap: clamp(20px, 2vw, 36px) }
+.ss-login { color: #ddd !important }
+.ss-login:hover { text-decoration: underline }
+a.ss-demo {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--ink);
+  border-radius: 4px;
+  padding: 13px 22px;
+  text-decoration: none;
+  font-weight: 660;
+}
+a.ss-demo:hover { background: #ffc43c; color: var(--ink) }
+a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
+.ss-footer { padding-block: 60px 32px }
+.ss-footer nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin: 44px 0 }
+.ss-footer nav div { display: grid; align-content: start; gap: 10px }
+.ss-footer nav a, .ss-footer p { font-size: 14px; color: #ccc; font-weight: 460 }
+.ss-footer strong { margin-bottom: 6px }
+.ss-footer p { border-top: 1px solid #383832; padding-top: 24px; margin: 0 }
+@media (max-width: 1150px) {
+  .ss-header { padding-block: 12px; flex-wrap: wrap }
+  .ss-menu { font: inherit; color: white; border: 0; background: none; padding: 11px 0 11px 20px }
+  .ss-open { overflow: hidden }
+  .ss-open .ss-header { position: fixed; inset: 0; height: 100vh; height: 100dvh; align-content: start; overflow-y: auto }
+  #ss-navigation:not([hidden]) { width: 100%; display: grid; font-size: 18px; gap: 0; margin-top: 12px }
+  #ss-navigation a:not(.ss-demo) { padding: 15px 0; border-top: 1px solid #383832 }
+  #ss-navigation .ss-demo { justify-self: start; margin: 16px 0 28px }
+}
+@media (max-width: 760px) {
+  .ss-footer nav { grid-template-columns: 1fr 1fr; gap: 28px 14px }
+}

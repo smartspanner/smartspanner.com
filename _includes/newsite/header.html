@@ -1,0 +1,14 @@
+<header class="ss-header">
+  {% include newsite/logo.html %}
+  <button class="ss-menu" aria-controls="ss-navigation" aria-expanded="false" hidden>Menu</button>
+  <nav id="ss-navigation" aria-label="Main">
+    <a href="https://www.smartspanner.com/features/">Features</a>
+    <a href="https://www.smartspanner.com/industries/">Industries</a>
+    <a href="https://www.smartspanner.com/case-studies/">Customers</a>
+    <a href="https://www.smartspanner.com/pricing/">Pricing</a>
+    <a href="https://www.smartspanner.com/blog/">Resources</a>
+    {% include newsite/demo.html %}
+    <a class="ss-login" href="https://app.smartspanner.com">Log in</a>
+  </nav>
+</header>
+<script defer src="{{ site.baseurl }}/newsite/menu.js"></script>

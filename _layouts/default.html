@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+{% if site.preview_navigation and page.preview_navigation %}
+  {% assign new_navigation = true %}
+{% endif %}
 <head>
   {% include head.html %}
+  {% if new_navigation %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css">{% endif %}
 </head>
 <body>
-  {% include header.html %}
+  {% if new_navigation %}{% include newsite/header.html %}{% else %}{% include header.html %}{% endif %}
   
   {{ content }}
   
-  {% include footer.html %}
+  {% if new_navigation %}{% include newsite/footer.html %}{% else %}{% include footer.html %}{% endif %}
   {% include whatsapp-badge.html %}
   {% include cookie-consent.html %}
   {% include scripts.html %}
