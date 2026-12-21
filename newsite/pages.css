@@ -1,0 +1,109 @@
+.page-intro, .work-customer {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 6%;
+  background: var(--ink);
+  color: #d9dcde;
+  border-top: 1px solid #2a2c2e;
+}
+.page-intro h1, .work-customer h2 { color: white; text-wrap: pretty }
+.page-intro p, .work-customer p, .work-mobile p, .priority p { margin: 22px 0 28px; max-width: 46ch }
+.page-intro a:not(.ss-demo), .work-customer a { color: white }
+.page-intro .back { display: inline-block; font-size: 13px; margin-bottom: 42px; text-decoration: none }
+.page-intro .back:hover { text-decoration: underline var(--amber) }
+.page-intro small, .work-customer small { margin-bottom: 18px; color: #b6babd }
+.job-preview { cursor: zoom-in }
+.job-preview img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #414345 }
+.workflow ol { list-style: none; padding: 0; margin-bottom: 0; counter-reset: step }
+.workflow li { border-top: 1px solid var(--rule); counter-increment: step }
+.workflow li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin: 18px 0 26px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.workflow h3 { font-size: 19px }
+.priority, .outcomes, .customer-quote { background: var(--surface) }
+main dl, main dd { margin: 0 }
+.priority dl > div { display: grid; grid-template-columns: 25% 1fr; border-top: 1px solid #dadcdd; padding: 18px 0 }
+.priority dl > div:last-child { border-bottom: 1px solid #dadcdd }
+.priority dt, .story-layout dt { color: var(--ink); font-weight: 580 }
+.phone {
+  display: flex;
+  justify-content: center;
+  padding-top: 44px;
+  background: var(--surface);
+  max-height: 430px;
+  overflow: hidden;
+}
+.phone a { width: min(62%, 276px); cursor: zoom-in }
+.phone img { display: block; width: 100%; height: auto; border-radius: 14px }
+.work-customer { grid-template-columns: 1fr 1fr; border: 0 }
+.work-customer img, .customer-intro img { display: block; width: 100%; aspect-ratio: 1.65; height: auto; object-fit: cover }
+.customer-intro { grid-template-columns: 1fr 1fr }
+.customer-intro img { aspect-ratio: 1.32 }
+.customer-intro p, .priority p { margin-bottom: 0 }
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  padding: 48px var(--gutter);
+  gap: 28px;
+}
+.outcomes > div { display: flex; flex-direction: column-reverse; justify-content: end; gap: 6px }
+.outcomes dd { color: var(--ink); font-size: clamp(30px, 3vw, 42px); line-height: 1.2; letter-spacing: -.04em }
+.outcomes dt, .story-layout aside { font-size: 14px }
+.story-layout {
+  display: grid;
+  grid-template-columns: 25% minmax(0, 68ch);
+  justify-content: space-between;
+  align-items: start;
+  padding: clamp(60px, 7vw, 100px) var(--gutter);
+  font-size: 17px;
+  line-height: 1.8;
+  gap: 7%;
+}
+.story-layout aside { position: sticky; top: 114px }
+.story-layout dl > div { border-top: 1px solid var(--rule); padding: 14px 0 }
+.story-layout nav { display: grid; justify-items: start; gap: 9px; margin-top: 28px }
+.story-layout nav h2 { font-size: 16px; margin-bottom: 5px }
+.story-copy h2 { margin: 2em 0 .8em; font-size: clamp(23px, 2.2vw, 30px); text-wrap: pretty }
+.story-copy h2:first-child { margin-top: 0 }
+.story-copy p + p { margin-top: 1em }
+.customer-quote { padding: clamp(56px, 7vw, 92px) var(--gutter); text-align: center }
+.customer-quote blockquote {
+  margin: auto;
+  max-width: 42ch;
+  font-size: clamp(23px, 2.2vw, 32px);
+  letter-spacing: -.025em;
+  line-height: 1.4;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.customer-quote figcaption { color: var(--copy) }
+@media (max-width: 1050px) {
+  .work-intro { grid-template-columns: 1fr 1.2fr; gap: 4% }
+  .customer-intro img { aspect-ratio: 1 }
+  .story-layout { font-size: 16px }
+}
+@media (max-height: 660px) {
+  .story-layout aside { position: static }
+}
+@media (max-width: 760px) {
+  .page-intro, .work-customer, .story-layout { grid-template-columns: 1fr; gap: 36px }
+  .page-intro { padding-block: 36px 48px }
+  .page-intro h1 { font-size: clamp(30px, 7.6vw, 40px) }
+  .page-intro .back { margin-bottom: 30px }
+  .page-intro p, .work-customer p, .priority p { max-width: none }
+  .customer-intro img { aspect-ratio: 1.55 }
+  .phone { max-height: 330px; padding-top: 28px }
+  .phone a { width: min(75%, 240px) }
+  .priority dl > div { gap: 12px }
+  .outcomes { grid-template-columns: 1fr; gap: 20px; padding-block: 34px }
+  .outcomes > div { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 12px }
+  .outcomes dd { grid-column: 1; grid-row: 1; font-size: clamp(22px, 5.8vw, 28px) }
+  .story-layout aside { position: static; order: 2 }
+  .story-layout dl > div { display: grid; grid-template-columns: 35% 1fr }
+}

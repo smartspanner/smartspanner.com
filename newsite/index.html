@@ -1,5 +1,7 @@
 ---
-layout: null
+layout: newsite
+prototype_home: true
+social_title: Maintenance management, simplified.
 permalink: /newsite/
 sitemap: false
 title: Maintenance Management Software & UK CMMS
@@ -7,31 +9,6 @@ description: Bring your assets, work orders and preventive maintenance together 
 image: /assets/img/features/asset-record.png
 canonical_url: https://www.smartspanner.com/
 ---
-<!doctype html>
-<html lang="en-GB">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% unless page.url == '/' %}<meta name="robots" content="noindex, nofollow">{% endunless %}
-  <title>{{ page.title | escape }} | Smartspanner</title>
-  <meta name="description" content="{{ page.description }}">
-  <link rel="canonical" href="{{ page.canonical_url }}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Maintenance management, simplified. | Smartspanner">
-  <meta property="og:description" content="{{ page.description }}">
-  <meta property="og:url" content="{{ page.canonical_url }}">
-  <meta property="og:image" content="https://www.smartspanner.com/assets/img/features/asset-record.png">
-  {% include structured-data.html homepage=true %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css">
-  <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/home.css">
-  {% if page.url == '/' %}{% include consent-head.html %}{% endif %}
-  <script defer src="{{ site.baseurl }}/newsite/home.js"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  {% include newsite/header.html %}
-  <main id="main">
     <section class="hero" aria-labelledby="headline">
       <h1 id="headline">Maintenance management, <span>simplified.</span></h1>
       <p>Bring your assets, work orders and preventive&nbsp;maintenance together in one UK-built CMMS.</p>
@@ -63,7 +40,7 @@ canonical_url: https://www.smartspanner.com/
       <div>
         <p>AMES Goldsmith UK moved from spreadsheets to Smartspanner across two manufacturing sites. Mike Gray estimates he saves 8–10 hours a week scheduling work and preparing engineering reports.</p>
         <ul><li><b>1,100+</b> maintenance jobs logged</li><li><b>2</b> manufacturing sites</li></ul>
-        <a href="https://www.smartspanner.com/case-studies/ames-goldsmith-uk/">Read the AMES case study →</a>
+        <a href="{{ '/newsite/case-studies/ames-goldsmith-uk/' | relative_url }}">Read the AMES case study →</a>
       </div>
     </section>
     <section class="places" id="maintenance-in-practice" aria-labelledby="practice-title">
@@ -96,7 +73,7 @@ canonical_url: https://www.smartspanner.com/
     <section class="switch">
       <h2>Simple from the first job.</h2>
       <div class="examples">
-        <div><h3>Plan recurring work</h3><p>Create <a href="https://www.smartspanner.com/maintenance-scheduling-software/">a service schedule</a> for each asset so you can see which <a href="https://www.smartspanner.com/work-order-management-software/">work orders</a> are due next.</p></div>
+        <div><h3>Plan recurring work</h3><p>Create <a href="https://www.smartspanner.com/maintenance-scheduling-software/">a service schedule</a> for each asset so you can see which <a href="{{ '/newsite/work-order-management-software/' | relative_url }}">work orders</a> are due next.</p></div>
         <div><h3>Update jobs on the spot</h3><p>Scan a machine’s QR code in the <a href="https://www.smartspanner.com/mobile-cmms/">mobile app</a> to check its history and record the repair.</p></div>
         <div><h3>Speak to our UK team</h3><p>Every plan includes direct support and <a href="https://www.smartspanner.com/support-and-training/">onboarding for one administrator</a>.</p></div>
       </div>
@@ -114,14 +91,3 @@ canonical_url: https://www.smartspanner.com/
       </div>
       <p><a href="https://www.smartspanner.com/pricing/">Compare plans and currencies →</a></p>
     </section>
-    <section class="split start">
-      <h2>Get your maintenance system running today.</h2>
-      <div><p>Book a 45-minute demonstration with our UK team, or explore Smartspanner yourself with a 14-day free trial.</p>
-        {% include newsite/actions.html %}
-      </div>
-    </section>
-  </main>
-  {% include newsite/footer.html %}
-  {% if page.url == '/' %}{% include cookie-consent.html %}{% endif %}
-</body>
-</html>

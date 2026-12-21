@@ -30,7 +30,9 @@ function showView(name) {
   image.alt = alt
   image.src = preview
   document.querySelector('figcaption span').textContent = caption
-  featureLink.href = new URL(slug + '/', siteRoot)
+  featureLink.href = name === 'work'
+    ? new URL('work-order-management-software/', document.baseURI)
+    : new URL(slug + '/', siteRoot)
   featureLink.textContent = label + ' →'
 }
 

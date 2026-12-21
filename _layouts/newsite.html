@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% unless page.url == '/' %}<meta name="robots" content="noindex, nofollow">{% endunless %}
+  <title>{{ page.title | escape }} | Smartspanner</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical_url }}">
+  <meta property="og:type" content="{% if page.customer %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ page.social_title | default: page.title | escape }} | Smartspanner">
+  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:image" content="https://www.smartspanner.com{{ page.image }}">
+  {% include structured-data.html homepage=page.prototype_home %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css">
+  <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/home.css">
+  {% if page.url == '/' %}{% include consent-head.html %}{% endif %}
+  {% if page.prototype_home %}
+  <script defer src="{{ site.baseurl }}/newsite/home.js"></script>
+  {% else %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/pages.css">
+  {% endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {% include newsite/header.html %}
+  <main id="main">
+    {{ content }}
+    <section class="split start">
+      <h2>Get your maintenance system running today.</h2>
+      <div><p>Book a 45-minute demonstration with our UK team, or explore Smartspanner yourself with a 14-day free trial.</p>
+        {% include newsite/actions.html %}
+      </div>
+    </section>
+  </main>
+  {% include newsite/footer.html %}
+  {% if page.url == '/' %}{% include cookie-consent.html %}{% endif %}
+</body>
+</html>

@@ -7,7 +7,7 @@
   {% assign page_type = 'WebSite' %}
 {% elsif page.url == '/case-studies/' %}
   {% assign page_type = 'CollectionPage' %}
-{% elsif page.layout == 'blog-article' or page.layout == 'case-study' or page.url contains '/blog/' %}
+{% elsif page.layout == 'blog-article' or page.layout == 'case-study' or page.layout == 'newsite-case-study' or page.url contains '/blog/' %}
   {% assign page_type = 'Article' %}
 {% endif %}
 
@@ -125,12 +125,12 @@
       {% if page.team_page or page.rca_page %},
       "dateModified": "{{ page.last_modified_at | date_to_xmlschema }}"
       {% endif %}
-      {% if page.layout == 'blog-article' or page.layout == 'case-study' or page.url contains '/blog/' %},
+      {% if page.layout == 'blog-article' or page.layout == 'case-study' or page.layout == 'newsite-case-study' or page.url contains '/blog/' %},
       "mainEntityOfPage": "{{ page_url }}",
       "author": {
         "@id": "{{ site.url }}/#organization"
       }
-      {% if page.layout == 'case-study' %},
+      {% if page.layout == 'case-study' or page.layout == 'newsite-case-study' %},
       "articleSection": "Customer Stories"
       {% endif %}
       {% if page.date_published %},

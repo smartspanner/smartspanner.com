@@ -1,0 +1,45 @@
+---
+layout: newsite
+---
+<article class="customer-story">
+  <section class="page-intro customer-intro">
+    <div>
+      <a class="back" href="https://www.smartspanner.com/case-studies/">← Customer stories</a>
+      <small>{{ page.customer | escape }}</small>
+      <h1>{{ page.hero_title | escape }}</h1>
+      <p>{{ page.standfirst | escape }}</p>
+    </div>
+    <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" fetchpriority="high">
+  </section>
+  {% if page.outcomes %}
+  <dl class="outcomes" aria-label="Results">
+    {% for outcome in page.outcomes %}
+    <div><dt>{{ outcome.label | escape }}</dt><dd>{{ outcome.value | escape }}</dd></div>
+    {% endfor %}
+  </dl>
+  {% endif %}
+  <div class="story-layout">
+    <aside aria-label="Customer profile">
+      <dl>
+        {% for fact in page.profile %}
+        <div><dt>{{ fact.label | escape }}</dt><dd>{{ fact.value | escape }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% if page.related_solutions %}
+      <nav aria-label="Related features">
+        <h2>Related features</h2>
+        {% for solution in page.related_solutions %}
+        <a href="{% if solution.preview %}{{ solution.preview | relative_url }}{% else %}https://www.smartspanner.com{{ solution.url }}{% endif %}">{{ solution.title | escape }} →</a>
+        {% endfor %}
+      </nav>
+      {% endif %}
+    </aside>
+    <div class="story-copy">{{ content }}</div>
+  </div>
+  {% if page.quote %}
+  <figure class="customer-quote">
+    <blockquote>“{{ page.quote | escape }}”</blockquote>
+    <figcaption>{{ page.speaker | escape }} · {{ page.customer | escape }}</figcaption>
+  </figure>
+  {% endif %}
+</article>
