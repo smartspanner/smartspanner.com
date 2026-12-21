@@ -80,4 +80,8 @@ image: /assets/img/features/asset-record.png
     });
   });
   currencies.hidden = false;
+  const requestedCurrency = new URLSearchParams(location.search).get('currency');
+  for (const button of currencies.querySelectorAll('button')) {
+    if (button.dataset.code === requestedCurrency) button.click();
+  }
 </script>

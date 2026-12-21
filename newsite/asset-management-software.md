@@ -1,0 +1,36 @@
+---
+layout: newsite-guide
+permalink: /newsite/asset-management-software/
+canonical_url: https://www.smartspanner.com/asset-management-software/
+sitemap: false
+image: /newsite/asset-record.webp
+title: Asset management software
+description: Scan the QR code on a machine to find its service history, check the manual and see when the next job is due.
+product: true
+parent: Features
+parent_url: /features/
+links:
+- title: Equipment servicing
+  url: /equipment-maintenance-software/
+- title: Mobile app
+  url: /mobile-cmms/
+- title: Spare parts
+  url: /spare-part-inventory-software/
+photo: /newsite/asset-record.webp
+alt: Forklift record with its location, model and service details
+---
+## What happened last time?
+
+A forklift is back in the workshop. Before calling the supplier, open its record. Check which part was replaced, read the engineer’s notes and look up the warranty. The record stays with the truck when the person who repaired it changes.
+
+## Find the right machine
+
+Group assets by site and location. Give identical machines distinct references and link the spares each one uses. Filter by asset criticality when you need to review the machines that matter most to production.
+
+## Start with one area
+
+Add the machines on one line. Attach the documents engineers use most often, then [schedule the next service](/preventative-maintenance-software/). Each completed work order builds the history.
+
+## Which plan?
+
+Essential includes asset records and filtering by asset criticality. Professional adds asset labels.

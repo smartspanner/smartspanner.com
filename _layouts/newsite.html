@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% unless page.url == '/' %}<meta name="robots" content="noindex, nofollow">{% endunless %}
   <title>{{ page.title | escape }} | Smartspanner</title>
-  <meta name="description" content="{{ page.description }}">
+  <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.canonical_url }}">
   <meta property="og:type" content="{% if page.customer %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ page.social_title | default: page.title | escape }} | Smartspanner">
-  <meta property="og:description" content="{{ page.description }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:url" content="{{ page.canonical_url }}">
   <meta property="og:image" content="https://www.smartspanner.com{{ page.image }}">
   {% include structured-data.html homepage=page.prototype_home %}
@@ -30,7 +30,7 @@
   {% include newsite/header.html %}
   <main id="main">
     {{ content }}
-    {% unless page.demo_preview %}
+    {% unless page.demo_preview or page.no_sales %}
     <section class="split start">
       <h2>Get your maintenance system running today.</h2>
       <div><p>Book a 45-minute demonstration with our UK team, or explore Smartspanner yourself with a 14-day free trial.</p>

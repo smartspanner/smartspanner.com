@@ -1,0 +1,25 @@
+---
+layout: newsite
+---
+<section class="guide-head{% if page.photo %} guide-picture{% endif %}">
+  <div>
+    {% if page.parent %}<a class="back" href="https://www.smartspanner.com{{ page.parent_url }}">← {{ page.parent }}</a>{% endif %}
+    <h1>{{ page.heading | default: page.title | escape }}</h1>
+    <p>{{ page.intro | default: page.description | escape }}</p>
+    {% if page.product %}{% include newsite/actions.html %}{% endif %}
+  </div>
+  {% if page.photo %}<img src="{{ page.photo | relative_url }}" alt="{{ page.alt | escape }}" fetchpriority="high">{% endif %}
+</section>
+<section class="guide-body">
+  <article class="guide-copy">{{ content }}</article>
+  <aside>
+    <h2>{{ page.aside | default: 'Explore further' }}</h2>
+    {% for item in page.links %}
+    <a href="https://www.smartspanner.com{{ item.url }}">{{ item.title | escape }} →</a>
+    {% endfor %}
+    {% unless page.no_sales %}
+    <a href="{{ '/newsite/pricing/' | relative_url }}{% if page.currency %}?currency={{ page.currency }}{% endif %}">Compare plans →</a>
+    <a href="{{ '/newsite/book-a-demo/' | relative_url }}" data-ss-form-type="demo_request">Book a demo →</a>
+    {% endunless %}
+  </aside>
+</section>

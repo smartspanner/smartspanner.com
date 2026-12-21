@@ -1,0 +1,21 @@
+<form method="dialog" class="resource-preview">
+  <label>First name<input name="Name" autocomplete="given-name" required></label>
+  <label>Email address<input name="Email" type="email" autocomplete="email" required></label>
+  <button type="submit" disabled>{{ include.label }}</button>
+  <p>Test form · Nothing is sent or saved.</p>
+</form>
+<p class="resource-result" tabindex="-1" hidden>Preview only · <a href="{{ include.file | relative_url }}">Open the guide</a></p>
+<script>
+  (() => {
+    const form = document.querySelector('.resource-preview');
+    const result = document.querySelector('.resource-result');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      form.reset();
+      form.hidden = true;
+      result.hidden = false;
+      result.focus();
+    });
+    form.querySelector('button').disabled = false;
+  })();
+</script>

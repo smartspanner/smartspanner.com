@@ -1,0 +1,45 @@
+// Run against the dev build. This test never submits forms or contacts a server.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const dir = path.join(__dirname, '../_site/newsite');
+const read = slug => fs.readFileSync(path.join(dir, slug, 'index.html'), 'utf8');
+const pages = fs.readdirSync(dir, {recursive:true}).filter(file => file.endsWith('index.html'))
+  .map(file => file.slice(0, -'index.html'.length));
+
+test('review index covers every draft once', () => {
+  const panel = read('review').split('<section class="review-index">')[1].split('</section>')[0];
+  const routes = [...panel.matchAll(/href="[^"]*?\/newsite\/([^"]*)"/g)].map(match => match[1]);
+  assert.deepEqual(routes.sort(), pages.filter(page => page !== 'review/').sort());
+});
+
+test('preview navigation stays in the test build and metadata stays private', () => {
+  assert.doesNotMatch(fs.readFileSync(path.join(dir, '../sitemap.xml'), 'utf8'), /\/newsite\//);
+  for (const slug of pages) {
+    const html = read(slug);
+    assert.match(html, /name="robots" content="noindex/, slug);
+    assert.match(html, /rel="canonical" href="https:\/\/www\.smartspanner\.com\//, slug);
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
+    for (const [, href] of html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)) {
+      if (!href.startsWith('/')) continue;
+      const [route, fragment] = href.split('?')[0].replace(/^\/smartspanner\.com/, '').split('#');
+      if (route.startsWith('/assets/') || route.startsWith('/terms-of-service/archive/')) continue;
+      assert.ok(route.startsWith('/newsite/'), slug + ' links to ' + href);
+      if (route.endsWith('.webp')) { assert.ok(fs.existsSync(path.join(dir,route.slice(9)))); continue; }
+      const target = read(route.slice(9));
+      if (fragment) assert.ok(target.includes('id="' + fragment + '"'), href);
+    }
+  }
+});
+
+test('preview forms cannot submit to production and policy references are intact', () => {
+  for (const slug of ['book-a-demo', 'maintenance-compliance-software','free-guide-choosing-your-cmms-vendors'])
+    assert.match(read(slug), /<form[^>]+method="dialog"/);
+  for (const slug of ['lp/director/audit-ready-maintenance-checklist','lp/replace-spreadsheets-with-cmms'])
+    assert.match(read(slug), /form-action 'none'; connect-src 'none'/);
+  assert.match(read('maintenance-assessment'), /data-portal-id="" data-form-id=""/);
+  assert.match(read('terms-of-service'), /id="support-training"><strong>2.4/);
+  assert.match(read('support-and-training'), /terms-of-service\/#support-training/);
+  assert.match(read('pricing'), /Filter by asset criticality/);
+});

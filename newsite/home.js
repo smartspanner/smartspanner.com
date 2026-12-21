@@ -16,7 +16,7 @@ const image = screenLink.querySelector('img')
 const previews = new URL('.', image.src)
 const originals = new URL('.', screenLink.href)
 const featureLink = document.querySelector('figcaption a')
-const siteRoot = new URL('../', featureLink.href)
+const siteRoot = new URL("./", document.baseURI)
 
 function showView(name) {
   const [file, alt, caption, slug, label] = views[name]
@@ -30,9 +30,7 @@ function showView(name) {
   image.alt = alt
   image.src = preview
   document.querySelector('figcaption span').textContent = caption
-  featureLink.href = name === 'work'
-    ? new URL('work-order-management-software/', document.baseURI)
-    : new URL(slug + '/', siteRoot)
+  featureLink.href = new URL(slug + "/", siteRoot)
   featureLink.textContent = label + ' →'
 }
 

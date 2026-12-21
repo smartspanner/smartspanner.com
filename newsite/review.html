@@ -1,0 +1,45 @@
+---
+layout: newsite
+permalink: /newsite/review/
+canonical_url: https://www.smartspanner.com/
+sitemap: false
+title: Website review
+description: Browse the Smartspanner development pages by topic.
+image: /assets/img/home-manufacturing.webp
+no_sales: true
+groups:
+  - name: Buying journey
+    paths: [/, /features/, /industries/, /case-studies/, /pricing/, /book-a-demo/, /cmms-demo-video/, /about/, /contact/, /onboarding/, /security/]
+  - name: Industries and customer stories
+    paths: [/cmms-for-manufacturing/, /facility-management-software/, /cmms-for-injection-moulding/, /distribution-fleet-maintenance/, /energy-and-resources-maintenance/, /case-studies/ames-goldsmith-uk/, /case-studies/oiltech-bearings/, /case-studies/nadon-thai/]
+  - name: Planning and assets
+    paths: [/cmms-software/, /maintenance-management-software/, /work-order-management-software/, /asset-management-software/, /equipment-maintenance-software/, /preventative-maintenance-software/, /maintenance-scheduling-software/, /mobile-cmms/, /spare-part-inventory-software/, /maintenance-purchase-orders/]
+  - name: Teams and inspections
+    paths: [/maintenance-team-management-software/, /multi-site-maintenance-software/, /multi-language-cmms-software/, /subcontractors/, /maintenance-procedure-software/, /compliance-software/, /equipment-check-software/, /maintenance-compliance-software/, /permit-to-work-software/, /lockout-tagout/, /fire-risk-assessment-software/]
+  - name: Monitoring and reporting
+    paths: [/cmms-dashboard/, /reporting/, /maintenance-failure-codes/, /root-cause-analysis-software/, /condition-based-monitoring/, /iot-maintenance-software/, /integrations-api/]
+  - name: Comparisons and regions
+    paths: [/best-cmms-software/, /maintainx-alternative/, /limble-alternative/, /fiix-alternative/, /upkeep-alternative/, /shire-system-alternative/, /cmms-software-uk/, /cmms-software-usa/, /cmms-software-australia/, /cmms-software-new-zealand/]
+  - name: Resources and assessments
+    paths: [/blog/, /maintenance-checklists/, /switching-from-spreadsheets-to-cmms/, /free-guide-choosing-your-cmms-vendors/, /product-updates/, /maintenance-assessment/, /audit-readiness-assessment/, /lp/director/audit-ready-maintenance-checklist/, /lp/replace-spreadsheets-with-cmms/]
+  - name: Articles
+    paths: [/blog/what-is-cmms/, /blog/cmms-benefits/, /blog/cmms-for-manufacturing-guide/, /blog/condition-based-vs-time-based-maintenance/, /blog/facility-maintenance-guide/, /blog/how-to-choose-cmms/, /blog/iot-condition-monitoring-guide/, /blog/maintenance-for-small-business/, /blog/maintenance-kpis/, /blog/preventive-maintenance-checklist/, /blog/reactive-vs-preventive-maintenance/, /blog/what-is-predictive-maintenance/]
+  - name: Policies
+    paths: [/support-and-training/, /privacy-policy/, /terms-of-service/, /cookie-policy/]
+---
+<section class="guide-head">
+  <h1>Website review</h1>
+  <p>Start with the buying journey, or open any section below. The demo form previews your answers. Trial links lead to the real app.</p>
+</section>
+<section class="review-index">
+  {% for group in page.groups %}
+  <details {% if forloop.first %}open{% endif %}>
+    <summary>{{ group.name }} <span>{{ group.paths.size }}</span></summary>
+    {% for path in group.paths %}
+      {% assign route = '/newsite' | append: path %}
+      {% assign draft = site.pages | where: 'url', route | first %}
+      <a href="{{ route | relative_url }}">{% if path == '/' %}Homepage{% else %}{{ draft.title | default: path | escape }}{% endif %} →</a>
+    {% endfor %}
+  </details>
+  {% endfor %}
+</section>
