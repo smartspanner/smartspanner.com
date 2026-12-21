@@ -35,9 +35,11 @@ sectors:
   </header>
   <div class="industry-links">
     {% for sector in page.sectors %}
+    {% assign preview_path = '/newsite/' | append: sector.path | append: '/' %}
+    {% assign preview = site.pages | where: 'url', preview_path | first %}
     <article>
       <img src="{{ site.baseurl }}/assets/img/{{ sector.photo }}" alt="" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
-      <h2><a href="https://www.smartspanner.com/{{ sector.path }}/">{{ sector.title }} <span aria-hidden="true">→</span></a></h2>
+      <h2><a href="{% if preview %}{{ preview.url | relative_url }}{% else %}https://www.smartspanner.com/{{ sector.path }}/{% endif %}">{{ sector.title }} <span aria-hidden="true">→</span></a></h2>
       <p>{{ sector.text }}</p>
     </article>
     {% endfor %}

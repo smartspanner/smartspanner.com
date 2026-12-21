@@ -1,0 +1,36 @@
+---
+layout: newsite
+---
+<section class="page-intro sector-intro">
+  <div>
+    <a class="back" href="{{ '/newsite/industries/' | relative_url }}">← All industries</a>
+    <h1>{{ page.heading | escape }}</h1>
+    <p>{{ page.intro | escape }}</p>
+    {% include newsite/actions.html %}
+  </div>
+  <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" fetchpriority="high">
+</section>
+<section class="workflow">
+  <h2>{{ page.example | escape }}</h2>
+  <ol class="examples">
+    {% for step in page.steps %}
+    <li>
+      <h3>{{ step.title | escape }}</h3>
+      <p>{{ step.text | escape }}</p>
+      <a href="{% if step.preview %}{{ step.preview | relative_url }}{% else %}https://www.smartspanner.com{{ step.path }}{% endif %}">{{ step.link | escape }} →</a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{{ content }}
+{% if page.evidence %}
+<section class="work-customer">
+  <img src="{{ page.evidence.photo | relative_url }}" alt="{{ page.evidence.alt | escape }}" loading="lazy">
+  <div>
+    <small>{{ page.evidence.customer | escape }}</small>
+    <h2>{{ page.evidence.heading | escape }}</h2>
+    <p>{{ page.evidence.text | escape }}</p>
+    <a href="{{ page.evidence.preview | relative_url }}">{{ page.evidence.link | escape }} →</a>
+  </div>
+</section>
+{% endif %}
