@@ -5,7 +5,7 @@
     <a href="https://www.smartspanner.com/features/">Features</a>
     <a href="https://www.smartspanner.com/industries/">Industries</a>
     <a href="https://www.smartspanner.com/case-studies/">Customers</a>
-    <a href="https://www.smartspanner.com/pricing/">Pricing</a>
+    <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/pricing/' | relative_url }}{% else %}https://www.smartspanner.com/pricing/{% endif %}">Pricing</a>
     <a href="https://www.smartspanner.com/blog/">Resources</a>
     <a class="ss-demo" href="https://app.smartspanner.com/signup" data-ss-form-type="trial_signup">Start free trial</a>
     <a class="ss-login" href="https://app.smartspanner.com">Log in</a>

@@ -1,0 +1,96 @@
+---
+layout: newsite
+pricing_preview: true
+permalink: /newsite/pricing/
+canonical_url: https://www.smartspanner.com/pricing/
+sitemap: false
+title: CMMS pricing and plans
+description: Compare Smartspanner Essential, Professional and Advanced. View monthly prices per user in five currencies. Try it free for 14 days without a credit card.
+image: /assets/img/features/asset-record.png
+summaries:
+  - Plan preventive maintenance, assign work orders and keep a service history for each asset.
+  - Give technicians step-by-step procedures and checklists. Manage subcontractors and record why equipment failed.
+  - Assign work to teams, issue permits and investigate recurring faults. Connect other systems through the API.
+---
+{% assign pricing = site.data.pricing %}
+{% assign currencies = 'GBP USD EUR AUD NZD' | split: ' ' %}
+{% assign symbols = '£ US$ € A$ NZ$' | split: ' ' %}
+<section class="plans pricing" aria-labelledby="price-title">
+  <div class="price-heading">
+    <div>
+      <h1 id="price-title">Clear pricing</h1>
+      <p>Per user, per month, ex VAT.</p>
+    </div>
+    <div class="currencies" role="group" aria-label="Display currency" hidden>
+      {% for code in currencies %}
+      <button type="button" aria-pressed="{{ forloop.first }}" data-code="{{ code }}">{{ code }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="examples">
+    {% for plan in pricing.plans %}
+    <div>
+      <h2>{{ plan.name }}</h2>
+      <strong aria-live="polite" aria-atomic="true">
+        {% for code in currencies %}
+          {% assign key = code | downcase %}
+          <b data-price="{{ code }}"{% unless forloop.first %} hidden{% endunless %}><span>{{ symbols[forloop.index0] }}</span>{% if forloop.first %}{{ plan.price }}{% else %}{{ plan.price | times: pricing.exchange_rates[key] | divided_by: pricing.exchange_rates.gbp | ceil }}{% endif %}</b>
+        {% endfor %}
+      </strong>
+      <p>{{ page.summaries[forloop.index0] }}</p>
+      <a class="ss-demo" data-ss-form-type="trial_signup" href="{{ site.signup_url }}">Start free trial</a>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="price-note">
+    <p>Try Smartspanner free for 14 days. No credit card needed.</p>
+    <a href="#compare">Compare features ↓</a>
+  </div>
+</section>
+<section class="comparison" id="compare">
+  <h2>Compare features</h2>
+  <p>Each plan includes everything in the previous one.</p>
+  <div class="examples">
+    <div>
+      <h3>Essential</h3>
+      <ul>
+        {% for feature in pricing.all_plans_include %}
+        {% assign label = feature.name | replace: 'Works order', 'Work order' | replace: 'Preventative', 'Preventive' | replace: 'Deployment', 'deployment' | replace: 'Apps', 'apps' %}
+        <li>{% if feature.url %}<a href="{% if feature.url == '/work-order-management-software/' %}{{ '/newsite/work-order-management-software/' | relative_url }}{% else %}https://www.smartspanner.com{{ feature.url }}{% endif %}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</li>
+        {% if feature.url == '/asset-management-software/' %}<li>Filter by asset criticality</li>{% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% for plan in pricing.plans offset:1 %}
+    <div>
+      <h3>{{ plan.name }} adds</h3>
+      <ul>
+        {% for feature in plan.differentiators %}
+        <li>{{ feature | downcase | capitalize | replace: 'Api access', 'API access' | replace: ' *coming soon', ' (coming soon)' }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<section class="split price-support">
+  <h2>Support on every plan</h2>
+  <div>
+    <p>Our UK team helps you get started and trains one administrator. Everyone on your team can use our <a href="https://support.smartspanner.com">guides and videos</a> and contact us for support.</p>
+    <p>We agree a fee with you in advance for extra training sessions or tailored workshops.</p>
+  </div>
+</section>
+<script>
+  const currencies = document.querySelector('.currencies');
+  currencies.addEventListener('click', event => {
+    const code = event.target.dataset.code;
+    if (!code) return;
+    currencies.querySelectorAll('button').forEach(button => {
+      button.setAttribute('aria-pressed', button.dataset.code === code);
+    });
+    document.querySelectorAll('[data-price]').forEach(price => {
+      price.hidden = price.dataset.price !== code;
+    });
+  });
+  currencies.hidden = false;
+</script>

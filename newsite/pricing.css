@@ -1,0 +1,35 @@
+.pricing {
+  border-top: 1px solid #2a2c2e;
+  background: linear-gradient(var(--ink) 0 46%, var(--surface) 46%);
+  padding-block: clamp(54px, 6vw, 82px);
+}
+.price-heading, .price-note { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap }
+.price-heading { color: white }
+.price-heading p { color: #d9dcde; margin-top: 14px; font-size: 15px }
+.currencies:not([hidden]) { display: flex; padding: 4px; background: #25272a; border-radius: 30px }
+.currencies button { font-size: 13px; font-weight: 550; border-radius: 22px; min-height: 38px; width: clamp(50px, 6vw, 68px); color: #d9dcde }
+.currencies button:hover { color: white }
+.currencies [aria-pressed=true] { color: var(--ink); background: white }
+.currencies button:focus-visible { outline-color: var(--amber); outline-offset: 1px }
+.pricing .examples > div { display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 2px 6px #10111208 }
+.pricing h2, .comparison h3 { font-size: 20px; font-weight: 550 }
+.pricing strong { line-height: 1.25; font-size: 42px }
+.pricing b { font-weight: 450 }
+.pricing strong span { font-size: .73em; vertical-align: .2em; margin-right: .18em }
+.pricing .examples p { flex: 1; margin-bottom: 32px }
+.price-note, .comparison > p, .price-support p { font-size: 15px }
+.comparison > p, .price-support p + p { margin-top: 18px }
+.comparison ul { list-style: none; margin: 24px 0 0; padding: 0; font-size: 14px }
+.comparison li { border-top: 1px solid var(--rule); padding: 10px 0 }
+.comparison a { text-decoration-color: #bcc1c4; text-underline-offset: 3px }
+.comparison a:hover { text-decoration-color: var(--amber) }
+.price-support { background: var(--surface) }
+@media (max-width: 760px) {
+  .pricing { background: linear-gradient(var(--ink) 0 325px, var(--surface) 325px) }
+  .pricing h1 { font-size: 34px }
+  .pricing .examples { grid-template-columns: 1fr; gap: 16px; margin-top: 32px }
+  .pricing strong { font-size: 34px; margin-top: 14px }
+  .pricing .examples p { margin: 12px 0 24px }
+  .currencies:not([hidden]) { width: min(100%, 340px) }
+  .currencies button { flex: 1; padding: 0; min-height: 44px }
+}
