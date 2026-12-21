@@ -37,8 +37,18 @@ h2 { font-size: clamp(26px, 2.8vw, 32px) }
 }
 #product button:is(:hover,[aria-pressed=true]) { border-color: var(--amber); color: white }
 .screen { display: block; width: fit-content; max-width: 100%; margin: auto; cursor: zoom-in }
-.screen img { display: block; width: min(960px, 84vw); height: auto; border: 1px solid #42423e; border-radius: 8px }
-.screen img[width="420"] { width: min(320px, 88vw) }
+.screen img {
+  display: block;
+  width: min(1120px, 90vw);
+  height: auto;
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid #42423e;
+  border-radius: 8px;
+  mask-image: linear-gradient(to bottom, black 66%, transparent);
+}
+.screen img[width="420"] { width: min(340px, 88vw); aspect-ratio: 3 / 5 }
 figcaption { margin-top: 26px; font-size: 14px; color: #deded9 }
 figcaption a:hover { color: white }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center }
@@ -66,9 +76,9 @@ small { display: block; font-size: 12px; font-weight: 650; letter-spacing: .11em
 .compare { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; font-size: 14px }
 h1, h2, h3 { text-wrap: balance }
 @media (min-width: 761px) {
-  body { --gutter: max(7vw, (100vw - 912px)/2) }
+  body { --gutter: max(5vw, (100vw - 1200px)/2) }
   .ss-header { padding-block: 9px; font-size: 13px }
-  .ss-header .ss-logo { width: 144px }
+  .ss-header .ss-logo { width: 204px }
   .ss-menu[hidden] + #ss-navigation { gap: clamp(16px, 1.6vw, 24px) }
   a.ss-demo { padding: 9px 16px }
   .ss-footer { font-size: 13px; padding-block: 38px 20px }
@@ -85,8 +95,7 @@ h1, h2, h3 { text-wrap: balance }
   .actions { gap: 16px 24px; font-size: 13px }
   #product:not([hidden]) { padding: 40px 0 22px; gap: clamp(20px, 4vw, 52px) }
   #product button { padding: 8px 0; font-size: 13px }
-  .screen img { width: min(768px, 84vw) }
-  .screen img[width="420"] { width: 256px }
+  .screen img[width="420"] { width: 280px }
 }
 @media (max-width: 760px) {
   .hero .actions { margin-top: 32px }
@@ -102,7 +111,7 @@ h1, h2, h3 { text-wrap: balance }
   #product:not([hidden]) { gap: 10px; justify-content: space-between; max-width: 400px; margin: auto; padding: 44px 0 28px }
   #product button { font-size: clamp(11px, 3.35vw, 15px); min-height: 44px }
   .screen img { width: min(88vw, 640px) }
-  .screen picture source + img { max-width: 320px }
+  .screen picture source + img { max-width: 340px; aspect-ratio: 3 / 5 }
   figcaption a { display: block; margin-top: 10px }
   .examples small { margin-top: 24px }
 
