@@ -4,7 +4,7 @@
   <nav id="ss-navigation" aria-label="Main">
     <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/features/' | relative_url }}{% else %}https://www.smartspanner.com/features/{% endif %}">Features</a>
     <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/industries/' | relative_url }}{% else %}https://www.smartspanner.com/industries/{% endif %}">Industries</a>
-    <a href="https://www.smartspanner.com/case-studies/">Customers</a>
+    <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/case-studies/' | relative_url }}{% else %}https://www.smartspanner.com/case-studies/{% endif %}">Customers</a>
     <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/pricing/' | relative_url }}{% else %}https://www.smartspanner.com/pricing/{% endif %}">Pricing</a>
     <a href="https://www.smartspanner.com/blog/">Resources</a>
     <a class="ss-demo" href="https://app.smartspanner.com/signup" data-ss-form-type="trial_signup">Start free trial</a>

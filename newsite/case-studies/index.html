@@ -1,0 +1,48 @@
+---
+layout: newsite
+permalink: /newsite/case-studies/
+canonical_url: https://www.smartspanner.com/case-studies/
+sitemap: false
+title: Customer stories and CMMS case studies
+description: See how AMES Goldsmith UK, Oiltech Bearings and Nadon Thai use Smartspanner to schedule work, investigate breakdowns and keep inspection records.
+image: /assets/img/case-studies/ames-hot-treatment-tanks.webp
+stories:
+  - slug: ames-goldsmith-uk
+    photo: ames-hot-treatment-tanks
+    alt: Hot treatment tanks at AMES Goldsmith UK
+    headline: One maintenance record for two plants
+    intro: Mike Gray estimates he saves 8–10 hours a week on admin. Instead of pulling figures from several spreadsheets, he uses the jobs engineers log in Liverpool and Dundee to prepare his reports.
+    label: Read the AMES case study
+  - slug: oiltech-bearings
+    photo: oiltech-bearings-hero
+    alt: Cutting metal in the Oiltech Bearings workshop
+    headline: A repair history for every machine
+    intro: When a machine breaks down, the team at Oiltech Bearings can check past repairs and warranty details on the shop floor before calling a specialist.
+    label: Read the Oiltech case study
+  - slug: nadon-thai
+    photo: nadon-thai-extraction-system
+    alt: Kitchen extraction ductwork at Nadon Thai
+    headline: Inspection records for three restaurants
+    intro: Nadon Thai schedules kitchen extraction cleaning every six months. When an inspector visits, staff can show when the work was done and which repairs followed.
+    label: Read the Nadon Thai case study
+---
+<section class="story-directory">
+  <h1>Customer stories</h1>
+  <div class="story-list">
+    {% for entry in page.stories %}
+    {% assign study = site.data.case_studies | where: 'slug', entry.slug | first %}
+    {% assign preview_path = '/newsite' | append: study.url %}
+    {% assign preview = site.pages | where: 'url', preview_path | first %}
+    <article>
+      <img src="{{ site.baseurl }}/assets/img/case-studies/{{ entry.photo }}.webp" alt="{{ entry.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+      <div>
+        <small>{{ study.customer | escape }}</small>
+        <h2>{{ entry.headline }}</h2>
+        <p>{{ entry.intro }}</p>
+        <a href="{% if preview %}{{ preview.url | relative_url }}{% else %}https://www.smartspanner.com{{ study.url }}{% endif %}">{{ entry.label }} <span aria-hidden="true">→</span></a>
+        {% if study.disclosure %}<p class="relationship">{{ study.disclosure }}</p>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

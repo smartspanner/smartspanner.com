@@ -183,3 +183,44 @@ main dl, main dd { margin: 0 }
   .industry-links { display: flex; flex-direction: column }
   .industry-links h2 { font-size: 22px; margin-top: 18px }
 }
+
+/* Customer stories */
+.story-directory {
+  --story-gap: clamp(44px, 6vw, 88px);
+  border-top: 1px solid #2a2c2e;
+  padding: 0;
+  background: var(--ink);
+  color: white;
+}
+.story-directory h1 { padding: var(--story-gap) var(--gutter) clamp(36px, 4vw, 60px) }
+.story-list {
+  padding: 0 var(--gutter) var(--story-gap);
+  gap: var(--story-gap);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--surface);
+  color: var(--copy);
+  font-size: 15px;
+}
+.story-list article:first-child {
+  grid-column: 1 / -1;
+  background: var(--ink);
+  color: #d9dcde;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: var(--story-gap);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) var(--story-gap);
+}
+.story-list img { display: block; width: 100%; aspect-ratio: 2.15; object-fit: cover; border-radius: 6px; margin-bottom: 30px }
+.story-list article:first-child img { aspect-ratio: 1.65; margin: 0 }
+.story-list h2 { margin: 16px 0 20px; font-size: clamp(23px, 2vw, 29px) }
+.story-list article:first-child h2 { color: white; font-size: clamp(28px, 2.8vw, 39px); font-weight: 450 }
+.story-list article:first-child a { color: white }
+.story-list p { max-width: 54ch; margin-bottom: 24px }
+.story-list .relationship { margin: 18px 0 0; font-size: 13px }
+@media (max-width: 760px) {
+  .story-directory h1 { font-size: 34px }
+  .story-list, .story-list article:first-child { grid-template-columns: 1fr; gap: 28px }
+}

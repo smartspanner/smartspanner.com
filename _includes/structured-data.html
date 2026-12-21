@@ -5,7 +5,7 @@
 {% assign page_type = 'WebPage' %}
 {% if page.url == '/' and include.homepage != true %}
   {% assign page_type = 'WebSite' %}
-{% elsif page.url == '/case-studies/' %}
+{% elsif page.url == '/case-studies/' or page.url == '/newsite/case-studies/' %}
   {% assign page_type = 'CollectionPage' %}
 {% elsif page.layout == 'blog-article' or page.layout == 'case-study' or page.layout == 'newsite-case-study' or page.url contains '/blog/' %}
   {% assign page_type = 'Article' %}
@@ -140,12 +140,14 @@
       "dateModified": "{{ page.date_modified | date_to_xmlschema }}"
       {% endif %}
       {% endif %}
-      {% if page.url == '/case-studies/' %},
+      {% if page_type == 'CollectionPage' %},
+      {% assign stories = page.stories | default: site.data.case_studies %}
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": {{ site.data.case_studies | size }},
+        "numberOfItems": {{ stories | size }},
         "itemListElement": [
-          {% for study in site.data.case_studies %}
+          {% for entry in stories %}
+          {% assign study = site.data.case_studies | where: 'slug', entry.slug | first %}
           {
             "@type": "ListItem",
             "position": {{ forloop.index }},

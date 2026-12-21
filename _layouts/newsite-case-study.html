@@ -4,7 +4,7 @@ layout: newsite
 <article class="customer-story">
   <section class="page-intro customer-intro">
     <div>
-      <a class="back" href="https://www.smartspanner.com/case-studies/">← Customer stories</a>
+      <a class="back" href="{% if page.url contains '/newsite/' %}{{ '/newsite/case-studies/' | relative_url }}{% else %}https://www.smartspanner.com/case-studies/{% endif %}">← Customer stories</a>
       <small>{{ page.customer | escape }}</small>
       <h1>{{ page.hero_title | escape }}</h1>
       <p>{{ page.standfirst | escape }}</p>
