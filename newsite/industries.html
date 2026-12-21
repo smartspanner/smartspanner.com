@@ -1,0 +1,55 @@
+---
+layout: newsite
+permalink: /newsite/industries/
+canonical_url: https://www.smartspanner.com/industries/
+sitemap: false
+title: Maintenance software by industry
+description: See how teams use Smartspanner to schedule servicing, record repairs and manage inspections in manufacturing, facilities, injection moulding, energy and distribution.
+image: /assets/img/manufacturing-maintenance.jpg
+sectors:
+  - title: Manufacturing
+    path: cmms-for-manufacturing
+    photo: manufacturing-maintenance.jpg
+    text: Plan servicing around production stops. When a machine breaks down, check what the last repair involved and which parts the engineer used.
+  - title: Facilities management
+    path: facility-management-software
+    photo: home-facilities.webp
+    text: See which building is due for an inspection, assign the visit to a contractor and keep the certificate with the completed job.
+  - title: Injection moulding
+    path: cmms-for-injection-moulding
+    photo: hero-carousel/plastic-moulding-tooling.jpg
+    text: Keep a service history for each mould, even when it moves between presses.
+  - title: Energy and resources
+    path: energy-and-resources-maintenance
+    photo: energy.jpeg
+    text: Schedule pump inspections across sites and follow up on faults found during a visit.
+  - title: Distribution and fleet
+    path: distribution-fleet-maintenance
+    photo: distribution.jpg
+    text: Track vehicle servicing and forklift checks across depots. See which repairs are still outstanding.
+---
+<section class="industry-directory" aria-labelledby="industries-heading">
+  <header>
+    <h1 id="industries-heading">Industries</h1>
+    <a href="{{ '/newsite/features/' | relative_url }}">Explore all features →</a>
+  </header>
+  <div class="industry-links">
+    {% for sector in page.sectors %}
+    <article>
+      <img src="{{ site.baseurl }}/assets/img/{{ sector.photo }}" alt="" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
+      <h2><a href="https://www.smartspanner.com/{{ sector.path }}/">{{ sector.title }} <span aria-hidden="true">→</span></a></h2>
+      <p>{{ sector.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="split industry-story">
+  <div>
+    <small>AMES Goldsmith UK</small>
+    <h2>Two plants, one maintenance record.</h2>
+  </div>
+  <div>
+    <p>Engineers in Liverpool and Dundee now record breakdowns, servicing and inspections in Smartspanner. Mike Gray estimates he saves 8–10 hours a week on admin across the two sites.</p>
+    <a href="{{ '/newsite/case-studies/ames-goldsmith-uk/' | relative_url }}">Read the AMES case study →</a>
+  </div>
+</section>

@@ -143,3 +143,43 @@ main dl, main dd { margin: 0 }
   .feature-index nav a { padding-block: 10px; font-size: 14px }
   .feature-group p { margin: 16px 0 22px }
 }
+
+/* Industries directory */
+.industry-directory {
+  border-top: 1px solid #2a2c2e;
+  background: linear-gradient(var(--ink) 0 clamp(235px, 23vw, 350px), white 0);
+}
+.industry-directory header, .industry-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.industry-directory header { flex-wrap: wrap; color: white; margin-bottom: clamp(36px, 4vw, 60px) }
+.industry-directory header a { color: white; font-size: 14px }
+.industry-links {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(48px, 5vw, 76px) clamp(24px, 3.5vw, 52px);
+}
+.industry-links article { grid-column: span 2; position: relative }
+.industry-links article:nth-child(-n+2) { grid-column: span 3 }
+.industry-links img { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; border-radius: 6px }
+.industry-links h2 { font-size: clamp(19px, 1.65vw, 24px); margin: 24px 0 14px }
+.industry-links article:nth-child(-n+2) h2 { font-size: clamp(24px, 2.1vw, 30px) }
+.industry-links a { color: var(--ink); text-decoration: none }
+.industry-links a::after { content: ''; position: absolute; inset: 0; border-radius: 6px }
+.industry-links a:focus-visible { outline: none }
+.industry-links a:focus-visible::after { outline: 3px solid var(--amber); outline-offset: 6px }
+.industry-links a:hover { text-decoration: underline var(--amber) 1px }
+.industry-links span { font-size: 20px; color: var(--copy) }
+.industry-links p { font-size: 15px; max-width: 55ch }
+.industry-story { background: var(--surface); font-size: 15px }
+.industry-story h2 { margin-top: 18px; max-width: 22ch }
+.industry-story p { max-width: 54ch; margin-bottom: 22px }
+@media (max-width: 760px) {
+  .industry-directory { padding-top: 44px }
+  .industry-directory h1 { font-size: 34px }
+  .industry-links { display: flex; flex-direction: column }
+  .industry-links h2 { font-size: 22px; margin-top: 18px }
+}
