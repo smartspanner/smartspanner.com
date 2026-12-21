@@ -3,7 +3,7 @@
 {% assign page_url = page.canonical_url | default: page.url | absolute_url %}
 {% assign page_image = page.image | default: page.hero_image | default: '/assets/img/features/dashboard.png' %}
 {% assign page_type = 'WebPage' %}
-{% if page.url == '/' %}
+{% if page.url == '/' and include.homepage != true %}
   {% assign page_type = 'WebSite' %}
 {% elsif page.url == '/case-studies/' %}
   {% assign page_type = 'CollectionPage' %}
@@ -167,7 +167,7 @@
         "@id": "{{ site.url }}/#organization"
       },
       "inLanguage": "en"
-    },
+    }{% unless include.homepage %},
     {
       "@type": "BreadcrumbList",
       "@id": "{{ page_url }}#breadcrumb",
@@ -202,7 +202,7 @@
         {% endif %}
         {% endif %}
       ]
-    }
+    }{% endunless %}
   ]
 }
 </script>

@@ -1,19 +1,20 @@
 const narrow = matchMedia("(max-width: 760px)")
 const views = {
   asset: ['asset-record.png', 'Forklift asset record with location, model and photograph',
-    'Find the machine and its service history.', 'asset-management-software', 'Asset management'],
+    'Every service, repair and inspection in one asset record.', 'asset-management-software', 'Asset management'],
   schedule: ['work-order-calendar.png', 'Monthly calendar of planned work orders',
-    'Check upcoming work by date.', 'maintenance-scheduling-software', 'Maintenance scheduling'],
+    'See what’s due, what’s overdue and what’s coming next.', 'maintenance-scheduling-software', 'Maintenance scheduling'],
   work: ['work-order.png', 'Work order for fire call point testing',
-    'See who owns the job and what needs doing.', 'work-order-management-software', 'Work orders'],
-  mobile: [new URL("mobile.webp", document.baseURI).href, 'Mobile app showing assigned jobs and due dates',
-    'Check your jobs and due dates on the move.', 'mobile-cmms', 'Mobile app']
+    'Assign work, record findings and close the job.', 'work-order-management-software', 'Work orders'],
+  mobile: ['mobile.webp', 'Mobile app showing assigned jobs and due dates',
+    'Update jobs and check asset history on the workshop floor.', 'mobile-cmms', 'Mobile app']
 }
 
 const controls = document.querySelector('#product')
 const screenLink = document.querySelector('.screen')
 const image = screenLink.querySelector('img')
-const images = new URL('.', image.src)
+const previews = new URL('.', image.src)
+const originals = new URL('.', screenLink.href)
 const featureLink = document.querySelector('figcaption a')
 const siteRoot = new URL('../', featureLink.href)
 
@@ -22,11 +23,12 @@ function showView(name) {
   for (const button of controls.children) {
     button.setAttribute('aria-pressed', String(button.dataset.view === name))
   }
-  screenLink.href = new URL(file, images)
+  const preview = new URL(file.replace('.png', '.webp'), previews)
+  screenLink.href = name === 'mobile' ? preview : new URL(file, originals)
   image.width = name === 'mobile' ? 420 : 1600
   image.height = name === 'mobile' ? 910 : 1000
   image.alt = alt
-  image.src = screenLink.href
+  image.src = preview
   document.querySelector('figcaption span').textContent = caption
   featureLink.href = new URL(slug + '/', siteRoot)
   featureLink.textContent = label + ' →'
@@ -45,3 +47,14 @@ for (const button of controls.children) {
 }
 resetLayout()
 narrow.addEventListener('change', resetLayout)
+
+const overview = document.querySelector('.overview')
+const dialog = document.querySelector('#overview')
+const player = dialog.querySelector('iframe')
+overview.addEventListener('click', event => {
+  if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
+  event.preventDefault()
+  dialog.showModal()
+  player.src = overview.href.replace('/play/', '/embed/') + '?autoplay=true'
+})
+dialog.addEventListener('close', () => player.removeAttribute('src'))
