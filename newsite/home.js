@@ -1,3 +1,26 @@
+const picker = document.querySelector('.type-picker')
+const headline = document.querySelector('#headline')
+
+function selectTypeface(font) {
+  headline.dataset.font = font
+  for (const button of picker.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.font === font))
+  }
+}
+
+const requestedFont = new URLSearchParams(location.search).get('font')
+const selected = [...picker.children].find(button => button.dataset.font === requestedFont)
+selectTypeface((selected || picker.firstElementChild).dataset.font)
+picker.hidden = false
+for (const button of picker.children) {
+  button.addEventListener('click', () => {
+    selectTypeface(button.dataset.font)
+    const url = new URL(location.href)
+    url.searchParams.set('font', button.dataset.font)
+    history.replaceState(null, '', url)
+  })
+}
+
 const narrow = matchMedia("(max-width: 760px)")
 const views = {
   asset: ['asset-record.png', 'Forklift asset record with location, model and photograph',
