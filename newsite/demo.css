@@ -8,7 +8,7 @@
   border-top: 1px solid #2a2c2e;
 }
 .demo-intro { padding-top: clamp(24px, 5vw, 72px); max-width: 46ch }
-.demo-intro h1 { color: white; font-size: clamp(32px, 3.75vw, 45px) }
+.demo-intro h1 { color: white; font-size: clamp(30px, 3.4vw, 40px) }
 .demo-intro p { margin-top: 24px; font-size: 15px; font-weight: 370 }
 .demo-intro a { display: inline-block; margin-top: 36px; font-size: 14px; color: white }
 .demo-panel {
@@ -21,7 +21,7 @@
 }
 .demo-panel h2 { font-size: 26px }
 .demo-panel p { margin-top: 10px }
-.demo-panel label, .demo-panel legend, .demo-panel summary { font-weight: 550; color: var(--ink) }
+.demo-panel label, .demo-panel legend, .demo-panel summary { font-weight: 500; color: var(--ink) }
 .demo-panel label { display: block; margin-top: 22px }
 .demo-panel :is(input:not([type=checkbox],[type=hidden]), textarea, select) {
   display: block;
@@ -31,7 +31,7 @@
   width: 100%;
   margin-top: 7px;
   padding: 10px 12px;
-  font: 440 15px/1.5 Montserrat, Arial, sans-serif;
+  font: 400 15px/1.5 var(--ss-font);
   color: var(--ink);
 }
 .demo-panel textarea { resize: vertical }
@@ -41,14 +41,14 @@
 .demo-panel summary::-webkit-details-marker { display: none }
 .demo-panel summary::after { content: '+'; margin-left: auto; font-size: 21px; line-height: 1 }
 .demo-panel details[open] summary::after { content: '−' }
-.demo-panel small, .demo-panel dt { font-size: 12px; color: var(--muted); font-weight: 450 }
+.demo-panel small, .demo-panel dt { font-size: 12px; color: var(--muted); font-weight: 400 }
 .demo-panel fieldset { border: none; padding: 0; margin: 24px 0 0; min-width: 0 }
 .demo-panel legend { padding: 0 }
 .demo-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
-.demo-topics label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 450; margin: 0; border: 1px solid var(--rule); padding: 8px 12px; border-radius: 24px; cursor: pointer }
+.demo-topics label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 400; margin: 0; border: 1px solid var(--rule); padding: 8px 12px; border-radius: 24px; cursor: pointer }
 .demo-topics label:has(:checked) { background: var(--surface); border-color: var(--ink) }
 .demo-topics input { margin: 0; accent-color: var(--ink) }
-.demo-submit { color: var(--ink); background: var(--amber); border-radius: 24px; padding: 10px 20px; font-weight: 650 }
+.demo-submit { color: var(--ink); background: var(--amber); border-radius: 24px; padding: 10px 20px; font-weight: 600 }
 .demo-submit:hover { background: #ffc43c }
 .demo-panel .demo-note { font-size: 12px; margin-top: 16px }
 .demo-panel dl { margin: 28px 0 }

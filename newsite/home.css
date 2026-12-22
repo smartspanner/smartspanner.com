@@ -7,7 +7,7 @@
   --muted: #656a6e;
 }
 * { box-sizing: border-box }
-body { margin: 0; background: white; color: var(--copy); font: 440 16px/1.65 Montserrat, Arial, sans-serif }
+body { margin: 0; background: white; color: var(--copy); font: 400 16px/1.65 var(--ss-font) }
 a { color: var(--link); text-underline-offset: 5px; text-decoration-thickness: 1px }
 a:hover { text-decoration-color: var(--amber) }
 main :is(h2, h3, strong, b) { color: var(--ink) }
@@ -27,15 +27,15 @@ a.ss-demo { border-radius: 999px; padding: 7px 14px; font-size: 13px; line-heigh
   a.ss-demo { padding: 12px 16px; font-size: 14px }
 }
 .hero { background: var(--ink); color: white }
-.hero > p { max-width: 60ch; font-weight: 350; text-wrap: balance }
+.hero > p { max-width: 60ch; font-weight: 400; text-wrap: balance }
 .hero .actions { justify-content: center; margin: 32px auto 0 }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; font-size: 14px; font-weight: 580 }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; font-size: 14px; font-weight: 500 }
 .hero a:not(.ss-demo) { color: white }
 section { padding: clamp(62px, 8vw, 93px) var(--gutter) }
 h1, h2, h3, figure, p { margin: 0 }
 h1, h2, h3 { letter-spacing: -.03em; line-height: 1.17; font-weight: 500 }
-h1 { font-size: clamp(32px, 3.75vw, 45px); font-weight: 400; line-height: 1.15; letter-spacing: -.035em }
-h2 { font-size: clamp(26px, 2.8vw, 32px) }
+h1 { font-size: clamp(30px, 3.4vw, 40px); font-weight: 400; line-height: 1.15; letter-spacing: -.035em }
+h2 { font-size: clamp(24px, 2.55vw, 29px) }
 .hero { text-align: center; padding-block: clamp(66px, 7vw, 90px); border-top: 1px solid #2a2c2e }
 .hero > p { margin: 24px auto 0; color: #d9dcde; font-size: 15px }
 #product:not([hidden]) {
@@ -49,7 +49,7 @@ h2 { font-size: clamp(26px, 2.8vw, 32px) }
   padding: 0;
   color: #999da1;
   font-size: 12px;
-  font-weight: 450;
+  font-weight: 400;
   border-bottom: 1px solid transparent;
 }
 #product button:hover { color: white }
@@ -70,8 +70,8 @@ h2 { font-size: clamp(26px, 2.8vw, 32px) }
 figcaption { margin-top: 26px; font-size: 14px; color: #d9dcde }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center }
 .split p { max-width: 40ch; margin-bottom: 32px }
-small { display: block; font-size: 12px; font-weight: 650; letter-spacing: .11em; text-transform: uppercase }
-.story h2 { font-size: clamp(34px, 4.2vw, 48px); margin-top: 28px }
+small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase }
+.story h2 { font-size: clamp(32px, 3.8vw, 43px); margin-top: 28px }
 .story small::before { content: ''; display: inline-block; background: var(--ink); width: 28px; height: 4px; margin: 0 12px 3px 0 }
 .places, .plans { background: var(--surface) }
 .examples { margin-top: clamp(40px, 4vw, 58px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px) }
@@ -104,7 +104,7 @@ small { display: block; font-size: 12px; font-weight: 650; letter-spacing: .11em
   padding-block: 22px;
   color: var(--ink);
   font-size: clamp(16px, 1.35vw, 20px);
-  font-weight: 540;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: -.02em;
   cursor: pointer;
@@ -130,7 +130,7 @@ small { display: block; font-size: 12px; font-weight: 650; letter-spacing: .11em
 h1, h2, h3 { text-wrap: balance }
 @media (min-width: 761px) {
   body { --gutter: max(5vw, (100vw - 1200px)/2) }
-  .ss-header { font-size: 13px }
+  .ss-header { font-size: 12px }
   .ss-header .ss-logo { width: 204px }
   .ss-menu[hidden] + #ss-navigation { gap: clamp(16px, 1.6vw, 24px) }
   .ss-footer { font-size: 13px; padding-block: 38px 20px }
@@ -150,7 +150,7 @@ h1, h2, h3 { text-wrap: balance }
   .actions { gap: 16px; font-size: 15px }
   .story h2 { font-size: clamp(32px, 8vw, 46px) }
   section { padding-block: 64px }
-  h2 { font-size: 28px }
+  h2 { font-size: 25px }
   .split, .examples { grid-template-columns: 1fr; gap: 44px }
   .practice { grid-template-columns: 1fr; gap: 24px; margin-top: 32px }
   .practice-photos { aspect-ratio: 5 / 2 }
@@ -175,5 +175,5 @@ h1, h2, h3 { text-wrap: balance }
 #overview h2 { color: white; font-size: 16px }
 #overview button { min-height: 44px; font-size: 14px }
 #overview iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0 }
-.plans .examples h3 { font-size: 19px; font-weight: 580 }
+.plans .examples h3 { font-size: 17px; font-weight: 500 }
 .examples p a { text-underline-offset: 3px }

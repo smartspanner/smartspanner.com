@@ -1,10 +1,5 @@
-@font-face {
-  font-family: Montserrat;
-  src: url(montserrat-latin.woff2) format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
 :root {
+  --ss-font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
   --ink: #080805;
   --amber: #f5af00;
   --gutter: max(6vw, (100vw - 1300px)/2);
@@ -14,7 +9,7 @@
   background: var(--ink);
   color: white;
   padding: 18px var(--gutter);
-  font: 550 15px/1.5 Montserrat, Arial, sans-serif;
+  font: 400 15px/1.5 var(--ss-font);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -35,7 +30,7 @@ a.ss-demo {
   border-radius: 4px;
   padding: 13px 22px;
   text-decoration: none;
-  font-weight: 660;
+  font-weight: 500;
 }
 a.ss-demo:hover { background: #ffc43c; color: var(--ink) }
 a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
@@ -44,7 +39,7 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   background: #f8f8f6;
   padding: 48px var(--gutter) 32px;
   color: #565651;
-  font: 430 14px/1.6 Montserrat, Arial, sans-serif;
+  font: 400 14px/1.6 var(--ss-font);
 }
 .ss-footer a:hover { color: #8a6500; text-decoration: underline; text-underline-offset: 4px }
 .ss-directory {
@@ -74,7 +69,7 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   .ss-menu { font: inherit; color: white; border: 0; background: none; padding: 11px 0 11px 20px }
   .ss-open { overflow: hidden }
   .ss-open .ss-header { position: fixed; inset: 0; height: 100vh; height: 100dvh; align-content: start; overflow-y: auto }
-  #ss-navigation:not([hidden]) { width: 100%; display: grid; font-size: 18px; gap: 0; margin-top: 12px }
+  #ss-navigation:not([hidden]) { width: 100%; display: grid; font-size: 16px; gap: 0; margin-top: 12px }
   #ss-navigation a:not(.ss-demo) { padding: 15px 0; border-top: 1px solid #383832 }
   #ss-navigation .ss-demo { justify-self: start; margin: 16px 0 28px }
 }

@@ -5,7 +5,7 @@
   border: 1px solid #e2e4e5;
   border-radius: 14px;
   box-shadow: 0 8px 40px #10111224;
-  font: 430 14px/1.55 Montserrat, Arial, sans-serif;
+  font: 400 14px/1.55 var(--ss-font);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -25,7 +25,7 @@
 body.ss-open .ss-choices, body:has(dialog[open]) .ss-choices { visibility: hidden }
 .ss-footer { margin-bottom: var(--ss-cookie-space, 0px) }
 html:has(.ss-preferences[open]) { overflow: hidden }
-.ss-choices strong, .ss-preferences strong { color: #101112; font-weight: 580 }
+.ss-choices strong, .ss-preferences strong { color: #101112; font-weight: 500 }
 .ss-choices strong { font-size: 16px }
 .ss-choices p, .ss-preferences p { margin: 4px 0 0; color: inherit; font: inherit }
 .ss-choices a, .ss-preferences a, .ss-footer .cookie-settings-button,
@@ -39,12 +39,12 @@ html:has(.ss-preferences[open]) { overflow: hidden }
   background: transparent;
   border: none;
   padding: 8px 0;
-  font: 500 13px/1.6 Montserrat, Arial, sans-serif;
+  font: 500 13px/1.6 var(--ss-font);
   cursor: pointer;
 }
 .ss-choice-actions { display: flex; flex-shrink: 0; gap: 10px; align-items: center }
 .ss-choice-actions button, .ss-preferences header button {
-  font: 560 13px/1.4 Montserrat, Arial, sans-serif;
+  font: 500 13px/1.4 var(--ss-font);
   background: transparent;
   border: none;
   color: #101112;
@@ -70,12 +70,12 @@ html:has(.ss-preferences[open]) { overflow: hidden }
 .ss-preferences::backdrop { background: #10111299 }
 .ss-preferences header { display: flex; align-items: center; justify-content: space-between }
 .ss-preferences header button { font-size: 26px; font-weight: 400; width: 44px; margin-right: -10px }
-.ss-preferences h2 { font: 500 25px/1.2 Montserrat, Arial, sans-serif; letter-spacing: -.03em; margin: 0; color: #101112 }
+.ss-preferences h2 { font: 500 25px/1.2 var(--ss-font); letter-spacing: -.03em; margin: 0; color: #101112 }
 #cookie-intro { margin: 8px 0 22px }
 .ss-option { display: flex; align-items: center; gap: 18px; justify-content: space-between; padding: 16px 0; margin: 0; border-top: 1px solid #e2e4e5 }
 label.ss-option { cursor: pointer }
 .ss-option > span > span { display: block; margin-top: 4px }
-.ss-option > div + span { font-size: 12px; white-space: nowrap; font-weight: 550 }
+.ss-option > div + span { font-size: 12px; white-space: nowrap; font-weight: 500 }
 .ss-option input {
   appearance: none;
   flex: 0 0 42px;

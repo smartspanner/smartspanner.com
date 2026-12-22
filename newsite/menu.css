@@ -23,15 +23,16 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px 36px;
-  font-size: 14px;
-  font-weight: 450;
+  font-size: 13px;
+  font-weight: 400;
 }
-.ss-panel strong { display: block; font-size: 13px; font-weight: 620; margin-bottom: 10px }
+.ss-panel strong { display: block; font-size: 12px; font-weight: 500; margin-bottom: 10px }
 .ss-panel a { display: block }
-.ss-panel-links { grid-column: 1/-1; display: flex; gap: 12px 32px; flex-wrap: wrap; font-weight: 580 }
+.ss-panel-links { grid-column: 1/-1; display: flex; gap: 12px 32px; flex-wrap: wrap; font-weight: 500 }
 .ss-panel-links a::after { content: ' →' }
 @media (min-width: 1151px) {
-  .ss-primary #ss-navigation:not([hidden]) { margin-left: auto; gap: clamp(18px, 1.65vw, 26px) }
+  .ss-primary a.ss-demo { font-size: 12px }
+  .ss-primary #ss-navigation:not([hidden]) { margin-left: auto; gap: clamp(20px, 1.9vw, 30px) }
   .ss-panel {
     position: absolute;
     top: calc(100% + 10px);
