@@ -48,7 +48,10 @@ test('feature directory is linked and every row names a current plan', () => {
   for (const slug of ['features', 'pricing']) assert.match(read(slug), /href="[^"]*\/newsite\/all-features\/"/);
   const directory = read('all-features').split('<section class="catalogue"')[1].split('</section>')[0];
   const rows = [...directory.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1]);
-  assert.ok(rows.length >= 34);
+  assert.ok(rows.length >= 35);
+  assert.ok(rows.some(row => row.includes('Multi-factor authentication (MFA)') && row.includes('<span>Essential</span>')));
+  assert.ok(read('pricing').split('Included in every plan')[1].split('</ul>')[0].includes('Multi-factor authentication (MFA)'));
+  assert.ok(read('security').includes('Multi-factor authentication (MFA) is included on every plan'));
   for (const row of rows) assert.match(row, /<span>(Essential|Professional|Advanced)<\/span>/);
   assert.ok(rows.some(row => /Asset criticality/.test(row) && /Critical, Normal or Low/.test(row) && /Essential/.test(row)));
   assert.ok(rows.some(row => /Work order priority/.test(row) && /Critical, High, Medium or Low/.test(row)));

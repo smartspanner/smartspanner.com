@@ -19,7 +19,7 @@ links:
 ---
 ## Account access
 
-Multi-factor authentication (MFA) adds a second check when someone signs in. It helps protect an account if someone else learns the password.
+Multi-factor authentication (MFA) is included on every plan. It adds a second check at sign-in to help protect your account if someone learns your password.
 
 For organisations with several sites, administrators can give each person access to the locations they work at. Review those permissions when people move between teams.
 

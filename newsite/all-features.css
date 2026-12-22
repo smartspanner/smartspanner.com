@@ -26,7 +26,6 @@
 .catalogue li :is(strong,a) { font-weight: 560; text-decoration-color: #9da2a4 }
 .catalogue li a:hover { text-decoration-color: var(--amber) }
 .catalogue li span { text-align: right; font-size: 14px; color: var(--ink) }
-.catalogue-note { padding-top: 30px; border-top: 1px solid #d5d8da; font-size: 14px }
 @media (max-width: 740px) {
   .catalogue-tools input { flex-basis: 100% }
   .catalogue-tools select { flex: 1; min-width: 0 }
