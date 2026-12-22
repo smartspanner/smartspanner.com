@@ -21,6 +21,46 @@ async function events(page) {
   return page.evaluate(()=>window.dataLayer.filter(item=>item[0]==='event').map(item=>({name:item[1],parameters:item[2]})));
 }
 try {
+  if (process.env.TEST_NEWSITE) {
+    for (const width of [1440,390,320]) {
+      const {context,page,requests,errors} = await fixture(null,width);
+      const preview = base + '/newsite/';
+      await context.addInitScript(key=>{ if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now(),analytics:true,experience:true,marketing:true})); },key);
+      await page.goto(preview);
+      const original = await page.evaluate(key=>localStorage.getItem(key),key);
+      const banner = page.locator('#cookie-banner');
+      const dialog = page.locator('#cookie-settings');
+      const footer = page.locator('.ss-footer .cookie-settings-button');
+      await banner.waitFor();
+      await page.screenshot({path:artifacts+'/preview-'+width+'.png'});
+      await footer.click({timeout:5000});
+      assert.ok(await dialog.isVisible());
+      assert.equal(await dialog.locator(':checked').count(),0);
+      assert.ok(await dialog.evaluate(el=>el.scrollWidth <= el.clientWidth));
+      await page.screenshot({path:artifacts+'/preferences-'+width+'.png'});
+      await page.keyboard.press('Escape');
+      await banner.locator('[data-cookie-action="accept"]').click();
+      await page.goto(preview+'cookie-policy/');
+      assert.ok(await banner.isHidden());
+      await page.locator('main [data-cookie-action="settings"]').click();
+      assert.equal(await dialog.locator(':checked').count(),3);
+      await dialog.locator('[data-cookie-action="reject"]').click();
+      await footer.click();
+      assert.equal(await dialog.locator(':checked').count(),0);
+      await dialog.locator('#cookie-analytics').check();
+      await dialog.locator('[data-cookie-action="save"]').click();
+      await page.goto(preview+'lp/director/audit-ready-maintenance-checklist/');
+      await footer.click();
+      assert.equal(await dialog.locator(':checked').count(),1);
+      assert.ok(await dialog.locator('#cookie-analytics').isChecked());
+      assert.equal(await page.evaluate(()=>window.SmartspannerConsent.track('test')),false);
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),original);
+      assert.deepEqual(requests,[]);
+      assert.deepEqual(errors,[]);
+      await context.close();
+    }
+    console.log('PASS: preview footer, policy, campaign, isolated choices and no tracking');
+  }
   for (const width of [1440,390,320]) {
     const f=await fixture(null,width);
     await f.page.goto(base+'/');await f.page.waitForTimeout(300);

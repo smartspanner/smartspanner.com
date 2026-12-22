@@ -3,7 +3,8 @@
   const configNode = document.getElementById('smartspanner-tracking-config');
   if (!configNode) return;
   const config = JSON.parse(configNode.textContent);
-  const key = 'smartspanner_cookie_consent';
+  const preview = config.preview === true;
+  const key = preview ? 'smartspanner_preview_consent' : 'smartspanner_cookie_consent';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const denied = { analytics: false, experience: false, marketing: false };
   let choice = null;
@@ -44,6 +45,7 @@
     });
   }
   function clearDisallowedStorage() {
+    if (preview) return;
     if (!allowed('analytics')) {
       clearCookies(/^_ga|^_gid$|^_gat/);
       try { sessionStorage.removeItem('smartspanner_case_study_origin'); sessionStorage.removeItem('smartspanner_demo_submission'); } catch (_) {}
@@ -56,6 +58,7 @@
     if (!allowed('analytics') && !allowed('marketing')) { try { sessionStorage.removeItem('smartspanner_lead_submission'); } catch (_) {} }
   }
   function loadVendors() {
+    if (preview) return;
     const replayAllowed = config.replayAllowed && !document.querySelector('form');
     if (config.gtm) {
       if (allowed('analytics') || allowed('experience') || allowed('marketing')) {
@@ -109,14 +112,14 @@
     }
   }
   function track(name, parameters) {
-    if (!allowed('analytics')) return false;
+    if (preview || !allowed('analytics')) return false;
     const values = Object.assign({ transport_type: 'beacon' }, parameters || {});
     if (config.gtm) window.dataLayer.push(Object.assign({ event: name }, values));
     else window.gtag('event', name, values);
     return true;
   }
   function advertisingConversion(name, eventId) {
-    if (!allowed('marketing') || !['demo_request', 'trial_signup'].includes(name)) return;
+    if (preview || !allowed('marketing') || !['demo_request', 'trial_signup'].includes(name)) return;
     if (config.gtm) { window.dataLayer.push({ event: 'smartspanner_ad_conversion', lead_type: name, event_id: eventId }); return; }
     const label = name === 'demo_request' ? config.adsDemo : config.adsTrial;
     if (config.ads && label) window.gtag('event', 'conversion', { send_to: config.ads + '/' + label, transaction_id: eventId });
@@ -128,7 +131,7 @@
     choice = { version: 1, savedAt: Date.now(), analytics: !!next.analytics, experience: !!next.experience, marketing: !!next.marketing };
     try { localStorage.setItem(key, JSON.stringify(choice)); } catch (_) {}
     window.gtag('consent', 'update', googleState());
-    if (revoked) {
+    if (revoked && !preview) {
       if (!allowed('experience') && window._uxa) window._uxa.push(['optout']);
       if (!allowed('marketing') && window._hsq) window._hsq.push(['doNotTrack']);
       if (!allowed('marketing') && window.fbq) window.fbq('consent', 'revoke');
@@ -138,7 +141,7 @@
     const dialog = document.getElementById('cookie-settings');
     if (dialog.open) dialog.close();
     document.dispatchEvent(new CustomEvent('smartspanner:consent', { detail: Object.assign({}, choice) }));
-    if (revoked) { location.reload(); return; }
+    if (revoked && !preview) { location.reload(); return; }
     loadVendors();
   }
   function openSettings() {

@@ -9,10 +9,12 @@
   <link rel="canonical" href="{{ page.canonical_url }}">
   <link rel="stylesheet" href="{{ site.baseurl }}/style.min.css">
   <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css">
+  {% include newsite/consent-head.html %}
 </head>
 <body>
   <header class="ss-header">{% include newsite/logo.html %}<span>Preview · Forms disabled</span></header>
   {{ content }}
-  <footer class="ss-footer"><a href="{{ site.baseurl }}/newsite/privacy-policy/">Privacy</a> · <a href="{{ site.baseurl }}/newsite/terms-of-service/">Terms</a></footer>
+  <footer class="ss-footer"><a href="{{ site.baseurl }}/newsite/privacy-policy/">Privacy</a> · <a href="{{ site.baseurl }}/newsite/terms-of-service/">Terms</a> · <button type="button" class="cookie-settings-button" data-cookie-action="settings" aria-haspopup="dialog">Cookie settings</button></footer>
+  {% include newsite/consent.html %}
 </body>
 </html>

@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css">
   <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
   <link rel="stylesheet" href="{{ site.baseurl }}/newsite/home.css">
-  {% if page.url == '/' %}{% include consent-head.html %}{% endif %}
+  {% include newsite/consent-head.html %}
   {% if page.prototype_home %}
   <script defer src="{{ site.baseurl }}/newsite/home.js"></script>
   {% else %}
@@ -40,6 +40,6 @@
     {% endunless %}
   </main>
   {% include newsite/footer.html %}
-  {% if page.url == '/' %}{% include cookie-consent.html %}{% endif %}
+  {% include newsite/consent.html %}
 </body>
 </html>

@@ -44,8 +44,6 @@ module NewsitePreview
         when '/switching-from-spreadsheets-to-cmms/'
           page.content.sub!(%r{<style>.*?</style>}m, '')
           page.content.sub!(/\{% include case-study-promo.*?%\}/, '<a href="/case-studies/ames-goldsmith-uk/">Read the AMES case study →</a>')
-        when '/cookie-policy/'
-          page.content.sub!(%r{<button[^>]*data-cookie-action="settings".*?</button>}, '<a href="https://www.smartspanner.com/cookie-policy/" data-live>Change settings on the live site</a>')
         end
         if layout == 'newsite-campaign'
           page.content.gsub!(/<(input|textarea|select|button)\b/, '<\1 disabled')
@@ -72,7 +70,6 @@ module NewsitePreview
           prefix = prefix.sub('<a ', '<a data-ss-form-type="demo_request" ') if href.end_with?('/book-a-demo', '/book-a-demo/')
           tag = prefix + href + suffix
         end
-        next tag if suffix.include?('data-live')
         path, tail = href.split(/(?=[?#])/, 2)
         path = path.delete_prefix('https://www.smartspanner.com').delete_prefix(base)
         next tag unless path.start_with?('/')
