@@ -11,7 +11,6 @@ links:
   - { title: Maintenance assessment, url: /maintenance-assessment/ }
   - { title: CMMS selection guide, url: /free-guide-choosing-your-cmms-vendors/ }
   - { title: Moving from spreadsheets, url: /switching-from-spreadsheets-to-cmms/ }
-  - { title: Product updates, url: /product-updates/ }
 groups:
   - name: Choosing a system
     posts: [what-is-cmms, cmms-benefits, how-to-choose-cmms, maintenance-for-small-business]
@@ -24,7 +23,8 @@ groups:
 <h2>{{ group.name }}</h2>
 {% for slug in group.posts %}
 {% assign destination = '/blog/' | append: slug | append: '/' %}
-{% assign post = site.pages | where: 'url', destination | first %}
-<a class="resource-link" href="{{ destination | relative_url }}">{{ post.title | split: ' (' | first | split: ' - ' | first | escape }} →</a>
+{% assign preview = '/newsite' | append: destination %}
+{% assign post = site.pages | where: 'url', preview | first %}
+<a class="resource-link" href="{{ destination | relative_url }}">{{ post.title | escape }} →</a>
 {% endfor %}
 {% endfor %}

@@ -9,7 +9,7 @@ description: Smartspanner started in a manufacturing business where urgent repai
 photo: /assets/img/home-production.webp
 alt: Production equipment on a manufacturing site
 links:
-- title: Customer stories
+- title: Case studies
   url: /case-studies/
 - title: Getting started
   url: /onboarding/

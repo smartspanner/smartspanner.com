@@ -19,7 +19,7 @@ layout: newsite
     {% endfor %}
     {% unless page.no_sales %}
     <a href="{{ '/newsite/pricing/' | relative_url }}{% if page.currency %}?currency={{ page.currency }}{% endif %}">Compare plans →</a>
-    <a href="{{ '/newsite/book-a-demo/' | relative_url }}" data-ss-form-type="demo_request">Book a demo →</a>
+    {% if page.product %}<a href="{{ '/newsite/all-features/' | relative_url }}">All features by plan →</a>{% endif %}
     {% endunless %}
   </aside>
 </section>

@@ -11,7 +11,7 @@ const pages = fs.readdirSync(dir, {recursive:true}).filter(file => file.endsWith
 test('review index covers every draft once', () => {
   const panel = read('review').split('<section class="review-index">')[1].split('</section>')[0];
   const routes = [...panel.matchAll(/href="[^"]*?\/newsite\/([^"]*)"/g)].map(match => match[1]);
-  assert.deepEqual(routes.sort(), pages.filter(page => page !== 'review/').sort());
+  assert.deepEqual(routes.sort(), pages.filter(page => page !== 'review/' && page !== 'product-updates/').sort());
 });
 
 test('preview navigation stays in the test build and metadata stays private', () => {
@@ -61,4 +61,34 @@ test('public previews do not link to the retired support site', () => {
   for (const slug of pages) assert.doesNotMatch(read(slug), /https?:\/\/support\.smartspanner\.com/, slug);
   assert.match(read('contact'), /mailto:support@smartspanner\.com/);
   assert.match(read('pricing'), /\/newsite\/support-and-training\//);
+});
+
+test('preview pages have distinct titles and descriptions', () => {
+  const titles = new Set(), descriptions = new Set();
+  for (const slug of pages) {
+    const html = read(slug);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title), slug);
+    assert.ok(description && !descriptions.has(description), slug);
+    assert.doesNotMatch(title, /Smartspanner.*Smartspanner/i);
+    titles.add(title);
+    descriptions.add(description);
+  }
+});
+
+test('the guide index links to each article under its own title', () => {
+  const index = read('blog');
+  assert.match(index, /"@type": "CollectionPage"/);
+  for (const slug of pages.filter(page => /^blog\/.+\/$/.test(page))) {
+    const article = read(slug);
+    const title = article.match(/<h1>([^<]+)<\/h1>/)[1];
+    assert.ok(index.includes('/newsite/' + slug + '">' + title + ' →'), slug);
+    assert.match(article, /"@type": "Article"/);
+  }
+});
+
+test('release notes stay in the app', () => {
+  assert.ok(read('product-updates').includes('http-equiv="refresh" content="0; url=/smartspanner.com/newsite/features/"'));
+  for (const slug of pages) assert.doesNotMatch(read(slug), /\/product-updates\//, slug);
 });

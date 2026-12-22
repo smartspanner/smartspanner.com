@@ -12,7 +12,7 @@ links:
   url: /mobile-cmms/
 - title: CMMS selection guide
   url: /best-cmms-software/
-- title: Customer stories
+- title: Case studies
   url: /case-studies/
 ---
 ## Try a mobile handover in both systems

@@ -1,5 +1,5 @@
 require 'set'
-# Development only. Reuse the published articles and specialist journeys without
+# Development only. Reuse the policies and specialist journeys without
 # duplicating their source files or registering production redirects.
 module NewsitePreview
   MERGES = {
@@ -15,8 +15,7 @@ module NewsitePreview
       site.pages.dup.each do |source|
         url = source.url
         layout = case url
-                 when %r{\A/blog/[^/]+/\z}, '/privacy-policy/', '/cookie-policy/', '/product-updates/',
-                      '/maintenance-checklists/', '/switching-from-spreadsheets-to-cmms/'
+                 when '/privacy-policy/', '/cookie-policy/'
                    'newsite-guide'
                  when '/maintenance-assessment/', '/audit-readiness-assessment/'
                    'assessment'
@@ -34,18 +33,10 @@ module NewsitePreview
           ])
         page.data['image'] ||= '/assets/img/features/asset-record.png'
         page.content = source.content.dup
-        case url
-        when '/product-updates/'
-          page.content.sub!(%r{New support site launched at <a href="https://support.smartspanner.com".*?</a>}, 'New support site launched. Guides are now available in the app after login.')
-        when '/maintenance-assessment/'
+        if url == '/maintenance-assessment/'
           page.content.sub!('data-baseurl="{{ site.baseurl }}"', 'data-baseurl="{{ site.baseurl }}/newsite"')
           page.content.sub!(/<button id="ma-unlock".*?<\/button>/, '<button id="ma-unlock" type="button" disabled>Report requests disabled in preview</button>')
           page.content.sub!('Name and email unlock your full report.', 'Report requests are disabled in this preview.')
-        when '/maintenance-checklists/'
-          page.content = page.content.split('<main id="main">').last.split('</main>').first
-        when '/switching-from-spreadsheets-to-cmms/'
-          page.content.sub!(%r{<style>.*?</style>}m, '')
-          page.content.sub!(/\{% include case-study-promo.*?%\}/, '<a href="/case-studies/ames-goldsmith-uk/">Read the AMES case study →</a>')
         end
         if layout == 'newsite-campaign'
           page.content.gsub!(/<(input|textarea|select|button)\b/, '<\1 disabled')

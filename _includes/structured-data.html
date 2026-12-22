@@ -5,6 +5,8 @@
 {% assign page_type = 'WebPage' %}
 {% if page.url == '/' and include.homepage != true %}
   {% assign page_type = 'WebSite' %}
+{% elsif page.url == '/newsite/blog/' %}
+  {% assign page_type = 'CollectionPage' %}
 {% elsif page.url == '/case-studies/' or page.url == '/newsite/case-studies/' %}
   {% assign page_type = 'CollectionPage' %}
 {% elsif page.layout == 'blog-article' or page.layout == 'case-study' or page.layout == 'newsite-case-study' or page.url contains '/blog/' %}
@@ -125,7 +127,7 @@
       {% if page.team_page or page.rca_page %},
       "dateModified": "{{ page.last_modified_at | date_to_xmlschema }}"
       {% endif %}
-      {% if page.layout == 'blog-article' or page.layout == 'case-study' or page.layout == 'newsite-case-study' or page.url contains '/blog/' %},
+      {% if page_type == 'Article' %},
       "mainEntityOfPage": "{{ page_url }}",
       "author": {
         "@id": "{{ site.url }}/#organization"
@@ -140,7 +142,7 @@
       "dateModified": "{{ page.date_modified | date_to_xmlschema }}"
       {% endif %}
       {% endif %}
-      {% if page_type == 'CollectionPage' %},
+      {% if page_type == 'CollectionPage' and page.url != '/newsite/blog/' %},
       {% assign stories = page.stories | default: site.data.case_studies %}
       "mainEntity": {
         "@type": "ItemList",

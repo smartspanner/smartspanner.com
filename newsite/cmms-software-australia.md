@@ -21,8 +21,8 @@ Check the site calendar for other work due while the engineer is there. Confirm 
 
 ## Pricing in AUD
 
-Check connectivity at remote sites because the mobile app needs an internet connection. [Compare the three plans](/pricing/?currency=AUD) per user, per month. Check applicable taxes and billing arrangements when requesting a quote.
+[Compare monthly prices in Australian dollars](/pricing/?currency=AUD) for each user. Every plan includes UK support and initial training for one administrator. Confirm local taxes and billing arrangements when you request a quote.
 
 ## Arrange a walkthrough
 
-Include your time zone and the task you want to test in your [demo request](/book-a-demo/). Initial training for one administrator is included on every plan.
+Include your time zone and describe a repair at a remote pump station in your [demo request](/book-a-demo/). Check mobile coverage before the visit. The app needs an internet connection.

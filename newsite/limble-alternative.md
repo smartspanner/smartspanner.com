@@ -12,7 +12,7 @@ links:
   url: /onboarding/
 - title: CMMS selection guide
   url: /best-cmms-software/
-- title: Customer stories
+- title: Case studies
   url: /case-studies/
 ---
 ## Try a first site in both systems

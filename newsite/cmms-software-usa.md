@@ -21,8 +21,8 @@ Use a separate asset record for each air handling unit. When a contractor sends 
 
 ## Pricing in USD
 
-Select USD when comparing prices. Confirm the support hours that overlap with your local working day. [Compare the three plans](/pricing/?currency=USD) per user, per month. Check applicable taxes and billing arrangements when requesting a quote.
+[Compare monthly prices in US dollars](/pricing/?currency=USD) for each user. Every plan includes UK support and initial training for one administrator. Confirm local taxes and billing arrangements when you request a quote.
 
 ## Arrange a walkthrough
 
-Include your time zone and the task you want to test in your [demo request](/book-a-demo/). Initial training for one administrator is included on every plan.
+Include your time zone and describe a contractor visit and the report you need afterwards in your [demo request](/book-a-demo/). Ask which UK support hours overlap with your working day.

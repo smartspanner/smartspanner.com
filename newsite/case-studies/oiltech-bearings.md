@@ -34,7 +34,7 @@ related_solutions:
   url: /maintenance-compliance-software/
 - title: Mobile app
   url: /mobile-cmms/
-parent: Customer stories
+parent: Case studies
 parent_url: /case-studies/
 ---
 ## A small team with a long list of jobs

@@ -14,7 +14,7 @@ links:
   url: /features/
 - title: Moving from spreadsheets
   url: /switching-from-spreadsheets-to-cmms/
-- title: Customer stories
+- title: Case studies
   url: /case-studies/
 photo: /newsite/work-order.webp
 alt: Work order showing the assigned technician, instructions and checklist

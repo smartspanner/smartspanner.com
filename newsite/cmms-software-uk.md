@@ -22,8 +22,8 @@ Give a local engineer access to the site they cover. A manager responsible for b
 
 ## Pricing in GBP
 
-UK prices exclude VAT. Our UK team provides product support on every plan. [Compare the three plans](/pricing/?currency=GBP) per user, per month. Check applicable taxes and billing arrangements when requesting a quote.
+[Compare monthly prices in pounds sterling](/pricing/?currency=GBP) for each user. Every plan includes UK support and initial training for one administrator. UK prices exclude VAT.
 
 ## Arrange a walkthrough
 
-Include your time zone and the task you want to test in your [demo request](/book-a-demo/). Initial training for one administrator is included on every plan.
+Tell us about a repair that involves both sites in your [demo request](/book-a-demo/).

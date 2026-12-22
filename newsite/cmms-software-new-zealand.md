@@ -22,8 +22,8 @@ List the jobs that can only happen during the shutdown. Check which need a contr
 
 ## Pricing in NZD
 
-Agree a suitable time in New Zealand for the walkthrough with our UK team. [Compare the three plans](/pricing/?currency=NZD) per user, per month. Check applicable taxes and billing arrangements when requesting a quote.
+[Compare monthly prices in New Zealand dollars](/pricing/?currency=NZD) for each user. Every plan includes UK support and initial training for one administrator. Confirm local taxes and billing arrangements when you request a quote.
 
 ## Arrange a walkthrough
 
-Include your time zone and the task you want to test in your [demo request](/book-a-demo/). Initial training for one administrator is included on every plan.
+Include your time zone and describe the work you need to finish during a seasonal shutdown in your [demo request](/book-a-demo/). Bring the dates of your next production stop.

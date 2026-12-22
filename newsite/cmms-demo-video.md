@@ -5,7 +5,7 @@ canonical_url: https://www.smartspanner.com/cmms-demo-video/
 sitemap: false
 image: /assets/img/features/asset-record.png
 title: Watch the Smartspanner demo
-description: See how a maintenance job moves from a request to a completed record. Start the recording when you’re ready.
+description: Follow a maintenance request from the first report through to the completed work order in this recorded demo.
 links:
 - title: Work orders
   url: /work-order-management-software/

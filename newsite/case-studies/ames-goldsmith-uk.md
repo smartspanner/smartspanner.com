@@ -5,7 +5,7 @@ canonical_url: https://www.smartspanner.com/case-studies/ames-goldsmith-uk/
 sitemap: false
 title: AMES Goldsmith UK Case Study
 description: How AMES Goldsmith UK replaced maintenance spreadsheets across two manufacturing sites and saved an estimated 8–10 hours of administration each week.
-parent: Customer stories
+parent: Case studies
 parent_url: /case-studies/
 customer: AMES Goldsmith UK
 hero_title: From spreadsheets to one maintenance record.

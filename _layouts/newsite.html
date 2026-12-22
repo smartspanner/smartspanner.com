@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% unless page.url == '/' %}<meta name="robots" content="noindex, nofollow">{% endunless %}
-  <title>{{ page.title | escape }} | Smartspanner</title>
+  {% assign social_title = page.social_title | default: page.title %}
+  <title>{{ page.title | escape }}{% unless page.title contains 'Smartspanner' %} | Smartspanner{% endunless %}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.canonical_url }}">
   <meta property="og:type" content="{% if page.customer %}article{% else %}website{% endif %}">
-  <meta property="og:title" content="{{ page.social_title | default: page.title | escape }} | Smartspanner">
+  <meta property="og:title" content="{{ social_title | escape }}{% unless social_title contains 'Smartspanner' %} | Smartspanner{% endunless %}">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:url" content="{{ page.canonical_url }}">
   <meta property="og:image" content="https://www.smartspanner.com{{ page.image }}">
@@ -34,8 +35,13 @@
     {{ content }}
     {% unless page.demo_preview or page.no_sales %}
     <section class="split start">
+      {% if page.prototype_home %}
       <h2>Get your maintenance system running today.</h2>
       <div><p>Book a 45-minute demonstration with our UK team, or explore Smartspanner yourself with a 14-day free trial.</p>
+      {% else %}
+      <h2>Try Smartspanner with one job.</h2>
+      <div><p>Bring a job you do regularly to a 45-minute demo with our UK team, or try it yourself with a 14-day free trial.</p>
+      {% endif %}
         {% include newsite/actions.html %}
       </div>
     </section>

@@ -12,7 +12,7 @@ links:
   url: /permit-to-work-software/
 - title: CMMS selection guide
   url: /best-cmms-software/
-- title: Customer stories
+- title: Case studies
   url: /case-studies/
 ---
 ## Try a planned shutdown in both systems

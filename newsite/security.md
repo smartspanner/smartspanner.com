@@ -5,7 +5,7 @@ canonical_url: https://www.smartspanner.com/security/
 sitemap: false
 image: /assets/img/features/asset-record.png
 title: Security and hosting
-description: Smartspanner is a cloud-hosted service. Your team signs in through a browser or the mobile app. We manage software updates and daily backups.
+description: Control who can access each site and add a second sign-in check on every plan. See how Smartspanner handles updates, backups and exports.
 no_sales: true
 links:
 - title: Privacy policy
@@ -25,7 +25,7 @@ For organisations with several sites, administrators can give each person access
 
 ## Hosting and backups
 
-Smartspanner handles maintenance releases and daily backups. If your IT team needs confirmation of hosting locations, backup retention or recovery arrangements, [send us your requirements](/contact/) before you move data.
+Smartspanner manages software updates and backups. If your IT team needs confirmation of hosting locations, backup retention or recovery arrangements, [send us your requirements](/contact/) before you move data.
 
 ## Your records
 
