@@ -1,0 +1,37 @@
+.catalogue { padding-block: clamp(36px, 5vw, 68px); background: var(--surface) }
+.catalogue-tools:not([hidden]), .catalogue-meta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap }
+.catalogue-tools input, .catalogue-tools select {
+  background: white; color: var(--ink); font: inherit; font-size: 15px;
+  min-height: 48px; border: 1px solid #93979a; border-radius: 8px; padding: 10px 16px;
+}
+.catalogue-tools input { flex: 1; min-width: 0 }
+.catalogue-tools select { width: 200px }
+.catalogue-tools button { font-size: 14px; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; min-width: 104px }
+.catalogue-meta { justify-content: space-between; margin: 20px 0 32px; font-size: 14px }
+.catalogue details { border-top: 1px solid #d5d8da }
+.catalogue summary {
+  display: flex; align-items: center; justify-content: space-between; list-style: none;
+  color: var(--ink); font-size: clamp(18px, 2vw, 23px); font-weight: 500;
+  letter-spacing: -.025em; cursor: pointer; gap: 16px; padding: 24px 0;
+}
+.catalogue summary::-webkit-details-marker { display: none }
+.catalogue summary::after { content: '+'; font-size: 26px; font-weight: 400 }
+.catalogue details[open] summary::after { content: '−' }
+.catalogue summary:hover::after { color: #8a6500 }
+.catalogue ul { margin: 0 0 28px; padding: 0 }
+.catalogue li:not([hidden]) {
+  display: grid; align-items: baseline; grid-template-columns: 26% 1fr 130px; gap: 4%;
+  border-top: 1px solid var(--rule); padding: 20px 0; font-size: 15px;
+}
+.catalogue li :is(strong,a) { font-weight: 560; text-decoration-color: #9da2a4 }
+.catalogue li a:hover { text-decoration-color: var(--amber) }
+.catalogue li span { text-align: right; font-size: 14px; color: var(--ink) }
+.catalogue-note { padding-top: 30px; border-top: 1px solid #d5d8da; font-size: 14px }
+@media (max-width: 740px) {
+  .catalogue-tools input { flex-basis: 100% }
+  .catalogue-tools select { flex: 1; min-width: 0 }
+  .catalogue li:not([hidden]) { grid-template-columns: 1fr auto; gap: 10px }
+  .catalogue li p { grid-column: 1/-1; grid-row: 2; font-size: 14px }
+  .catalogue li span { font-size: 13px }
+  .catalogue summary { line-height: 1.4 }
+}

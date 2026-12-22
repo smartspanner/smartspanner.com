@@ -43,3 +43,13 @@ test('preview forms cannot submit to production and policy references are intact
   assert.match(read('support-and-training'), /terms-of-service\/#support-training/);
   assert.match(read('pricing'), /Filter by asset criticality/);
 });
+
+test('feature directory is linked and every row names a current plan', () => {
+  for (const slug of ['features', 'pricing']) assert.match(read(slug), /href="[^"]*\/newsite\/all-features\/"/);
+  const directory = read('all-features').split('<section class="catalogue"')[1].split('</section>')[0];
+  const rows = [...directory.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1]);
+  assert.ok(rows.length >= 34);
+  for (const row of rows) assert.match(row, /<span>(Essential|Professional|Advanced)<\/span>/);
+  assert.ok(rows.some(row => /Asset criticality/.test(row) && /Critical, Normal or Low/.test(row) && /Essential/.test(row)));
+  assert.ok(rows.some(row => /Work order priority/.test(row) && /Critical, High, Medium or Low/.test(row)));
+});

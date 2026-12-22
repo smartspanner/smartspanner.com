@@ -41,3 +41,4 @@
   .currencies:not([hidden]) { width: min(100%, 340px) }
   .currencies button { flex: 1; padding: 0; min-height: 44px }
 }
+.price-heading a { color: inherit; font-size: 14px }

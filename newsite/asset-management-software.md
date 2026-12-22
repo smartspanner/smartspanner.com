@@ -25,7 +25,7 @@ A forklift is back in the workshop. Before calling the supplier, open its record
 
 ## Find the right machine
 
-Group assets by site and location. Give identical machines distinct references and link the spares each one uses. Filter by asset criticality when you need to review the machines that matter most to production.
+Group assets by site and location. Give identical machines distinct references and link the spares each one uses. Filter by asset criticality (Critical, Normal or Low) to find the machines that matter most to production.
 
 ## Start with one area
 
