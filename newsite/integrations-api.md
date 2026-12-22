@@ -25,7 +25,7 @@ Use Power Query when you want to refresh asset or work order data in an existing
 
 The REST API returns data in JSON. Start with one example record and identify the fields each system needs. Agree which application owns each value and how frequently the other system needs it.
 
-[Read the API documentation](https://support.smartspanner.com/api/)
+Log in to Smartspanner to read the API documentation in the app.
 
 ## Which plan?
 

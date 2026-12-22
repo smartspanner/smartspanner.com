@@ -25,7 +25,7 @@ To see a particular task in Smartspanner, [request a demo](/book-a-demo/) and te
 
 ## Product support
 
-[Browse the support guides](https://support.smartspanner.com) or email [support@smartspanner.com](mailto:support@smartspanner.com). Include the screen you were using and what you expected to happen. Please leave out passwords and customer records.
+Log in to Smartspanner to open the support guides in the app. You can also email [support@smartspanner.com](mailto:support@smartspanner.com). Include the screen you were using and what you expected to happen. Please leave out passwords and customer records.
 
 ## Our office
 

@@ -35,6 +35,8 @@ module NewsitePreview
         page.data['image'] ||= '/assets/img/features/asset-record.png'
         page.content = source.content.dup
         case url
+        when '/product-updates/'
+          page.content.sub!(%r{New support site launched at <a href="https://support.smartspanner.com".*?</a>}, 'New support site launched. Guides are now available in the app after login.')
         when '/maintenance-assessment/'
           page.content.sub!('data-baseurl="{{ site.baseurl }}"', 'data-baseurl="{{ site.baseurl }}/newsite"')
           page.content.sub!(/<button id="ma-unlock".*?<\/button>/, '<button id="ma-unlock" type="button" disabled>Report requests disabled in preview</button>')

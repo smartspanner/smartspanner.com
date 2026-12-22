@@ -56,3 +56,9 @@ test('feature directory is linked and every row names a current plan', () => {
   assert.ok(rows.some(row => /Asset criticality/.test(row) && /Critical, Normal or Low/.test(row) && /Essential/.test(row)));
   assert.ok(rows.some(row => /Work order priority/.test(row) && /Critical, High, Medium or Low/.test(row)));
 });
+
+test('public previews do not link to the retired support site', () => {
+  for (const slug of pages) assert.doesNotMatch(read(slug), /https?:\/\/support\.smartspanner\.com/, slug);
+  assert.match(read('contact'), /mailto:support@smartspanner\.com/);
+  assert.match(read('pricing'), /\/newsite\/support-and-training\//);
+});
