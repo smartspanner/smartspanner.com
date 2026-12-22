@@ -1,6 +1,5 @@
 # Public integration identifiers, never API keys. Empty integrations stay disabled.
 ga4_measurement_id: G-T4RJ2H2VS1
-contentsquare_script: https://t.contentsquare.net/uxa/15dfb80347065.js
 hubspot_portal_id: "9191859"
 # Set only after the GTM container has matching consent-aware tags published.
 # A configured GTM container replaces the direct consent-managed vendor tags.

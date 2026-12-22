@@ -25,7 +25,7 @@ try {
     for (const width of [1440,390,320]) {
       const {context,page,requests,errors} = await fixture(null,width);
       const preview = base + '/newsite/';
-      await context.addInitScript(key=>{ if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now(),analytics:true,experience:true,marketing:true})); },key);
+      await context.addInitScript(key=>{ if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now(),analytics:true,marketing:true})); },key);
       await page.goto(preview);
       const original = await page.evaluate(key=>localStorage.getItem(key),key);
       const banner = page.locator('#cookie-banner');
@@ -43,7 +43,7 @@ try {
       await page.goto(preview+'cookie-policy/');
       assert.ok(await banner.isHidden());
       await page.locator('main [data-cookie-action="settings"]').click();
-      assert.equal(await dialog.locator(':checked').count(),3);
+      assert.equal(await dialog.locator(':checked').count(),2);
       await dialog.locator('[data-cookie-action="reject"]').click();
       await footer.click();
       assert.equal(await dialog.locator(':checked').count(),0);
@@ -80,14 +80,24 @@ try {
     assert.ok(!(await f.page.locator('#cookie-banner').isVisible()));
     assert.deepEqual(f.errors,[]);await f.context.close();
   }
-  for (const category of ['analytics','experience','marketing']) {
+  {
+    const f=await fixture({analytics:true,experience:true,marketing:true});
+    await f.context.addCookies([{name:'_cs_id',value:'legacy',url:base+'/'}]);
+    await f.page.goto(base+'/');
+    assert.equal(await f.page.evaluate(()=>window.SmartspannerConsent.allowed('experience')),false);
+    assert.ok(await f.page.evaluate(()=>window.SmartspannerConsent.allowed('analytics') && window.SmartspannerConsent.allowed('marketing')));
+    assert.ok(!f.requests.some(url=>url.includes('contentsquare')));
+    assert.ok(!(await f.context.cookies()).some(cookie=>cookie.name==='_cs_id'));
+    await f.context.close();
+  }
+  for (const category of ['analytics','marketing']) {
     const f=await fixture();await f.page.goto(base+'/');
     await f.page.locator('#cookie-banner [data-cookie-action="settings"]').click();
     await f.page.locator('#cookie-'+category).check();
     await f.page.locator('#cookie-settings [data-cookie-action="save"]').click();
     await f.page.waitForTimeout(200);
     assert.equal(f.requests.some(url=>url.includes('googletagmanager')),category==='analytics');
-    assert.equal(f.requests.some(url=>url.includes('contentsquare')),category==='experience');
+    assert.equal(f.requests.some(url=>url.includes('contentsquare')),false);
     assert.equal(f.requests.some(url=>url.includes('hs-scripts')),category==='marketing');
     if(category==='analytics') {
       await f.page.evaluate(()=>window.SmartspannerConsent.track('after_consent'));
@@ -98,7 +108,8 @@ try {
   {
     const f=await fixture();await f.page.goto(base+'/');
     await f.page.locator('#cookie-banner [data-cookie-action="accept"]').click();
-    await f.page.waitForTimeout(200);assert.equal(f.requests.length,3);
+    await f.page.waitForTimeout(200);assert.equal(f.requests.length,2);
+    assert.ok(!f.requests.some(url=>url.includes('contentsquare')));
     await f.page.evaluate(()=>{document.cookie='_ga_test=legacy; path=/';document.cookie='hubspotutk=legacy; path=/';});
     await f.page.locator('footer [data-cookie-action="settings"]').click();
     f.requests.length=0;
@@ -112,7 +123,8 @@ try {
   }
   const formPages=[['book-a-demo','demo_request'],['cmms-demo-video','demo_request'],['free-guide-choosing-your-cmms-vendors','guide_download'],['lp/replace-spreadsheets-with-cmms','guide_download'],['lp/director/audit-ready-maintenance-checklist','checklist_download'],['maintenance-compliance-software','checklist_download']];
   for(const [slug,type] of formPages) {
-    const f=await fixture({analytics:true,experience:true,marketing:true});let payload;
+    const f=await fixture({analytics:true,marketing:true});let payload;
+    await f.context.addCookies([{name:'hubspotutk',value:'test-visitor',url:new URL(base).origin+'/'}]);
     await f.context.route('https://api.hsforms.com/**',route=>{payload=route.request().postDataJSON();return route.fulfill({status:200,contentType:'application/json',body:'{}'});});
     await f.page.goto(base+'/'+slug+'/?utm_source=test&utm_campaign=consent-test&gclid=test-click');
     assert.ok(!f.requests.some(url=>url.includes('contentsquare')),'Replay disabled on every form page');
@@ -126,12 +138,13 @@ try {
     assert.deepEqual(recorded.map(event=>event.name),[type]);
     assert.ok(!JSON.stringify(recorded).includes('consent-test@example.invalid'));
     assert.ok(!payload.context.pageUri.includes('?'));
+    assert.equal(payload.context.hutk,"test-visitor");
     assert.ok(!payload.fields.some(field=>field.name==='utm_source'),'Unconfigured HubSpot properties are not submitted');
     await f.page.reload();assert.equal((await events(f.page)).filter(event=>leadNames.includes(event.name)).length,0,'No duplicate on refresh');
     assert.deepEqual(f.errors,[]);await f.context.close();
   }
   {
-    const f=await fixture({analytics:false,experience:false,marketing:false});let payload;
+    const f=await fixture({analytics:false,marketing:false});let payload;
     await f.context.route('https://api.hsforms.com/**',route=>{payload=route.request().postDataJSON();return route.fulfill({status:200,contentType:'application/json',body:'{}'});});
     await f.page.goto(base+'/book-a-demo/?utm_source=rejected&fbclid=rejected');
     const form=f.page.locator('form[data-lead-type="demo_request"]');
@@ -143,17 +156,18 @@ try {
     await f.context.close();
   }
   for(const slug of ['book-a-demo-thank-you','guide-download','lp/replace-spreadsheets-with-cmms/thank-you','lp/director/audit-ready-maintenance-checklist/thank-you','maintenance-compliance-software/thank-you']) {
-    const f=await fixture({analytics:true,experience:false,marketing:false});await f.page.goto(base+'/'+slug+'/');
+    const f=await fixture({analytics:true,marketing:false});await f.page.goto(base+'/'+slug+'/');
     assert.equal((await events(f.page)).filter(event=>leadNames.includes(event.name)).length,0,'Direct thank-you visit is not a conversion');
     await f.context.close();
   }
   {
     const f=await fixture();
-    await f.page.addInitScript(key=>localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now()-181*86400000,analytics:true,experience:true,marketing:true})),key);
+    await f.page.addInitScript(key=>localStorage.setItem(key,JSON.stringify({version:1,savedAt:Date.now()-181*86400000,analytics:true,marketing:true})),key);
     await f.page.goto(base+'/');assert.equal(f.requests.length,0);assert.ok(await f.page.locator('#cookie-banner').isVisible());await f.context.close();
   }
   {
-    const f=await fixture({analytics:true,experience:false,marketing:true});let payload;
+    const f=await fixture({analytics:true,marketing:true});let payload;
+    await f.context.addCookies([{name:'hubspotutk',value:'test-visitor',url:new URL(base).origin+'/'}]);
     await f.context.route('**/book-a-demo/**',async route=>{
       const response=await route.fetch();const body=await response.text();
       await route.fulfill({response,body:body.replace('"attributionFields": false','"attributionFields": true').replace('"ads": ""','"ads": "AW-111111"').replace('"adsDemo": ""','"adsDemo": "demo-test"').replace('"meta": ""','"meta": "111111"').replace('"linkedin": ""','"linkedin": "111111"')});
@@ -171,7 +185,7 @@ try {
     await f.context.close();
   }
   {
-    const f=await fixture({analytics:true,experience:false,marketing:false});
+    const f=await fixture({analytics:true,marketing:false});
     await f.context.route('https://api.hsforms.com/**',route=>route.fulfill({status:400,contentType:'application/json',body:'{}'}));
     await f.page.goto(base+'/book-a-demo/');
     const form=f.page.locator('form[data-lead-type="demo_request"]');

@@ -6,14 +6,14 @@
   const preview = config.preview === true;
   const key = preview ? 'smartspanner_preview_consent' : 'smartspanner_cookie_consent';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
-  const denied = { analytics: false, experience: false, marketing: false };
+  const denied = { analytics: false, marketing: false };
   let choice = null;
   const loaded = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && saved.version === 1 && Number.isFinite(saved.savedAt) && saved.savedAt <= Date.now() && Date.now() - saved.savedAt < lifetime && ['analytics', 'experience', 'marketing'].every(name => typeof saved[name] === 'boolean')) choice = saved;
+    if (saved && saved.version === 1 && Number.isFinite(saved.savedAt) && saved.savedAt <= Date.now() && Date.now() - saved.savedAt < lifetime && ['analytics', 'marketing'].every(name => typeof saved[name] === 'boolean')) choice = saved;
   } catch (_) { /* No optional tracking when preferences cannot be read. */ }
-  function allowed(category) { return !!(choice && choice[category] === true); }
+  function allowed(category) { return !!(choice && Object.hasOwn(denied, category) && choice[category] === true); }
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () {
     const args = Array.from(arguments);
@@ -39,7 +39,7 @@
   function clearCookies(pattern) {
     const domains = ['', location.hostname, '.' + location.hostname];
     if (location.hostname.endsWith('.smartspanner.com')) domains.push('smartspanner.com', '.smartspanner.com');
-    const paths = ['/', config.baseurl || '/'];
+    const paths = config.baseurl ? ['/', config.baseurl, config.baseurl + '/'] : ['/'];
     document.cookie.split(';').map(cookie => cookie.split('=')[0].trim()).filter(name => pattern.test(name)).forEach(name => {
       domains.forEach(domain => paths.forEach(path => { document.cookie = name + '=; Max-Age=0; path=' + path + (domain ? '; domain=' + domain : '') + '; SameSite=Lax'; }));
     });
@@ -50,7 +50,7 @@
       clearCookies(/^_ga|^_gid$|^_gat/);
       try { sessionStorage.removeItem('smartspanner_case_study_origin'); sessionStorage.removeItem('smartspanner_demo_submission'); } catch (_) {}
     }
-    if (!allowed('experience')) clearCookies(/^_cs_|^_hj/);
+    clearCookies(/^_cs_/); // Remove legacy session recording cookies.
     if (!allowed('marketing')) {
       clearCookies(/^_gcl_|^_fb[pc]$|^li_|^hubspotutk$|^__hstc$|^__hssc$|^__hssrc$/);
       try { sessionStorage.removeItem('smartspanner_campaign'); } catch (_) {}
@@ -59,12 +59,11 @@
   }
   function loadVendors() {
     if (preview) return;
-    const replayAllowed = config.replayAllowed && !document.querySelector('form');
     if (config.gtm) {
-      if (allowed('analytics') || allowed('experience') || allowed('marketing')) {
+      if (allowed('analytics') || allowed('marketing')) {
         if (!loaded.has('smartspanner-gtm')) window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
         script('smartspanner-gtm', 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(config.gtm));
-        window.dataLayer.push({ event: 'smartspanner_consent_update', consent_analytics: allowed('analytics'), consent_replay: allowed('experience') && replayAllowed, consent_marketing: allowed('marketing') });
+        window.dataLayer.push({ event: 'smartspanner_consent_update', consent_analytics: allowed('analytics'), consent_marketing: allowed('marketing') });
       }
       return; // GTM owns tags when configured; never also run direct copies.
     }
@@ -77,14 +76,6 @@
       if (allowed('marketing')) ['gclid', 'li_fat_id', 'fbclid'].forEach(name => { if (query.has(name)) measuredUrl.searchParams.set(name, query.get(name).slice(0, 512)); });
       window.gtag('config', config.ga4, { allow_google_signals: allowed('marketing'), allow_ad_personalization_signals: allowed('marketing'), page_location: measuredUrl.href });
       script('smartspanner-google-tag', 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(config.ga4));
-    }
-    if (allowed('experience') && config.contentsquare && replayAllowed) {
-      window._uxa = window._uxa || [];
-      if (!loaded.has('smartspanner-contentsquare')) {
-        window._uxa.push(['setPIISelectors', { PIISelectors: ['input, textarea, select, form'] }]);
-        window._uxa.push(['setQuery', '']);
-      }
-      script('smartspanner-contentsquare', config.contentsquare);
     }
     if (allowed('marketing') && config.hubspot) {
       window._hsq = window._hsq || [];
@@ -127,12 +118,11 @@
   }
   function apply(next) {
     const previous = choice || denied;
-    const revoked = ['analytics', 'experience', 'marketing'].some(category => previous[category] && !next[category]);
-    choice = { version: 1, savedAt: Date.now(), analytics: !!next.analytics, experience: !!next.experience, marketing: !!next.marketing };
+    const revoked = ['analytics', 'marketing'].some(category => previous[category] && !next[category]);
+    choice = { version: 1, savedAt: Date.now(), analytics: !!next.analytics, marketing: !!next.marketing };
     try { localStorage.setItem(key, JSON.stringify(choice)); } catch (_) {}
     window.gtag('consent', 'update', googleState());
     if (revoked && !preview) {
-      if (!allowed('experience') && window._uxa) window._uxa.push(['optout']);
       if (!allowed('marketing') && window._hsq) window._hsq.push(['doNotTrack']);
       if (!allowed('marketing') && window.fbq) window.fbq('consent', 'revoke');
     }
@@ -145,7 +135,7 @@
     loadVendors();
   }
   function openSettings() {
-    ['analytics', 'experience', 'marketing'].forEach(name => { document.getElementById('cookie-' + name).checked = allowed(name); });
+    ['analytics', 'marketing'].forEach(name => { document.getElementById('cookie-' + name).checked = allowed(name); });
     document.getElementById('cookie-settings').showModal();
   }
   window.SmartspannerConsent = { allowed, track, advertisingConversion, openSettings, config };
@@ -158,10 +148,10 @@
     document.querySelectorAll('[data-cookie-action]').forEach(button => button.addEventListener('click', function () {
       const action = button.dataset.cookieAction;
       if (action === 'settings') openSettings();
-      if (action === 'accept') apply({ analytics: true, experience: true, marketing: true });
+      if (action === 'accept') apply({ analytics: true, marketing: true });
       if (action === 'reject') apply(denied);
       if (action === 'close') document.getElementById('cookie-settings').close();
-      if (action === 'save') apply({ analytics: document.getElementById('cookie-analytics').checked, experience: document.getElementById('cookie-experience').checked, marketing: document.getElementById('cookie-marketing').checked });
+      if (action === 'save') apply({ analytics: document.getElementById('cookie-analytics').checked, marketing: document.getElementById('cookie-marketing').checked });
     }));
     loadVendors();
   });
