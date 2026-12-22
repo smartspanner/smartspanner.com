@@ -1,3 +1,4 @@
+.ss-primary a.ss-login { text-decoration: underline var(--amber) 1px; text-underline-offset: 5px }
 .ss-mobile-login { display: none }
 .ss-primary details { position: relative }
 .ss-primary summary {
@@ -31,6 +32,7 @@
 .ss-panel-links { grid-column: 1/-1; display: flex; gap: 12px 32px; flex-wrap: wrap; font-weight: 500 }
 .ss-panel-links a::after { content: ' →' }
 @media (min-width: 1151px) {
+  .ss-primary { padding-block: 14px }
   .ss-primary a.ss-demo { font-size: 12px }
   .ss-primary #ss-navigation:not([hidden]) { margin-left: auto; gap: clamp(20px, 1.9vw, 30px) }
   .ss-panel {

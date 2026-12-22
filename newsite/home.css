@@ -21,7 +21,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .skip { position: absolute; left: -200vw }
 .skip:focus { left: 10px; top: 10px; background: white; padding: 8px }
 .skip:focus { z-index: 1001 }
-.ss-header { min-height: 80px }
+.ss-header { min-height: 72px }
 a.ss-demo { border-radius: 999px; padding: 7px 14px; font-size: 13px; line-height: 1.4 }
 @media (max-width: 760px), (pointer: coarse) {
   a.ss-demo { padding: 12px 16px; font-size: 14px }
