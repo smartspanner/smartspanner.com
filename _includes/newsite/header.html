@@ -1,14 +1,72 @@
-<header class="ss-header">
+<header class="ss-header ss-primary">
   {% include newsite/logo.html %}
+  <a class="ss-login ss-mobile-login" href="https://app.smartspanner.com">Log in</a>
   <button class="ss-menu" aria-controls="ss-navigation" aria-expanded="false" hidden>Menu</button>
   <nav id="ss-navigation" aria-label="Main">
-    <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/features/' | relative_url }}{% else %}https://www.smartspanner.com/features/{% endif %}">Features</a>
-    <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/industries/' | relative_url }}{% else %}https://www.smartspanner.com/industries/{% endif %}">Industries</a>
-    <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/case-studies/' | relative_url }}{% else %}https://www.smartspanner.com/case-studies/{% endif %}">Customers</a>
-    <a href="{% if page.url contains '/newsite/' %}{{ '/newsite/pricing/' | relative_url }}{% else %}https://www.smartspanner.com/pricing/{% endif %}">Pricing</a>
-    <a href="https://www.smartspanner.com/blog/">Resources</a>
-    <a class="ss-demo" href="https://app.smartspanner.com/signup" data-ss-form-type="trial_signup">Start free trial</a>
+    <details name="ss-sections">
+      <summary>Features</summary>
+      <div class="ss-panel">
+        <div>
+          <strong>Maintenance</strong>
+          <a href="https://www.smartspanner.com/work-order-management-software/">Work orders</a>
+          <a href="https://www.smartspanner.com/preventative-maintenance-software/">Preventive maintenance</a>
+          <a href="https://www.smartspanner.com/maintenance-scheduling-software/">Maintenance scheduling</a>
+          <a href="https://www.smartspanner.com/mobile-cmms/">Mobile app</a>
+          <a href="https://www.smartspanner.com/maintenance-procedure-software/">Procedures and checklists</a>
+        </div>
+        <div>
+          <strong>Assets and operations</strong>
+          <a href="https://www.smartspanner.com/asset-management-software/">Asset management</a>
+          <a href="https://www.smartspanner.com/spare-part-inventory-software/">Spare parts</a>
+          <a href="https://www.smartspanner.com/equipment-check-software/">Equipment checks</a>
+          <a href="https://www.smartspanner.com/reporting/">Reporting</a>
+          <a href="https://www.smartspanner.com/integrations-api/">Integrations and API</a>
+        </div>
+        <div class="ss-panel-links">
+          <a href="https://www.smartspanner.com/features/">Features overview</a>
+          <a href="https://www.smartspanner.com/all-features/">All features by plan</a>
+        </div>
+      </div>
+    </details>
+    <details name="ss-sections">
+      <summary>Industries</summary>
+      <div class="ss-panel ss-sectors">
+        <div>
+          <a href="https://www.smartspanner.com/cmms-for-manufacturing/">Manufacturing</a>
+          <a href="https://www.smartspanner.com/facility-management-software/">Facilities management</a>
+          <a href="https://www.smartspanner.com/cmms-for-injection-moulding/">Injection moulding</a>
+          <a href="https://www.smartspanner.com/energy-and-resources-maintenance/">Energy and resources</a>
+          <a href="https://www.smartspanner.com/distribution-fleet-maintenance/">Distribution and fleet</a>
+        </div>
+        <div class="ss-panel-links"><a href="https://www.smartspanner.com/industries/">All industries</a></div>
+      </div>
+    </details>
+    <a href="https://www.smartspanner.com/case-studies/">Case studies</a>
+    <a href="https://www.smartspanner.com/pricing/">Pricing</a>
+    <details name="ss-sections">
+      <summary>Resources</summary>
+      <div class="ss-panel ss-resources">
+        <div>
+          <strong>Learn</strong>
+          <a href="https://www.smartspanner.com/blog/">Maintenance guides</a>
+          <a href="https://www.smartspanner.com/maintenance-checklists/">Maintenance checklists</a>
+          <a href="https://www.smartspanner.com/maintenance-assessment/">Maintenance assessment</a>
+          <a href="https://www.smartspanner.com/free-guide-choosing-your-cmms-vendors/">Choosing a CMMS</a>
+          <a href="https://www.smartspanner.com/best-cmms-software/">CMMS comparisons</a>
+        </div>
+        <div>
+          <strong>Explore Smartspanner</strong>
+          <a href="https://www.smartspanner.com/onboarding/">Getting started</a>
+          <a href="https://www.smartspanner.com/security/">Security and hosting</a>
+          <a href="https://www.smartspanner.com/product-updates/">Product updates</a>
+          <a href="https://www.smartspanner.com/cmms-demo-video/">Watch a demo</a>
+          <a href="{{ site.support_url }}">Help and support</a>
+        </div>
+        <div class="ss-panel-links"><a href="https://www.smartspanner.com/contact/">Contact us</a></div>
+      </div>
+    </details>
     <a class="ss-login" href="https://app.smartspanner.com">Log in</a>
+    <a class="ss-demo" href="https://app.smartspanner.com/signup" data-ss-form-type="trial_signup">Start free trial</a>
   </nav>
 </header>
 <script defer src="{{ site.baseurl }}/newsite/menu.js"></script>
