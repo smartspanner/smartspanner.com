@@ -13,18 +13,18 @@
   <meta property="og:url" content="{{ page.canonical_url }}">
   <meta property="og:image" content="https://www.smartspanner.com{{ page.image }}">
   {% include structured-data.html homepage=page.prototype_home %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/home.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/menu.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/home.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/menu.css?v={{ site.time | date: '%s' }}">
   {% include newsite/consent-head.html %}
   {% if page.prototype_home %}
   <script defer src="{{ site.baseurl }}/newsite/home.js"></script>
   {% else %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/pages.css">
-  {% if page.catalogue %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/all-features.css">{% endif %}
-  {% if page.pricing_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/pricing.css">{% endif %}
-  {% if page.demo_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/demo.css">{% endif %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/pages.css?v={{ site.time | date: '%s' }}">
+  {% if page.catalogue %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/all-features.css?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.pricing_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/pricing.css?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.demo_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/demo.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% endif %}
 </head>
 <body>

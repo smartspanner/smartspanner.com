@@ -8,7 +8,7 @@
   <title>{{ page.title | escape }}</title>
   <link rel="canonical" href="{{ page.canonical_url }}">
   <link rel="stylesheet" href="{{ site.baseurl }}/style.min.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css">
+  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css?v={{ site.time | date: '%s' }}">
   {% include newsite/consent-head.html %}
 </head>
 <body>
