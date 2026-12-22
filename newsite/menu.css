@@ -31,8 +31,7 @@
 .ss-panel-links { grid-column: 1/-1; display: flex; gap: 12px 32px; flex-wrap: wrap; font-weight: 580 }
 .ss-panel-links a::after { content: ' →' }
 @media (min-width: 1151px) {
-  .ss-primary #ss-navigation:not([hidden]) { gap: clamp(24px, 2.3vw, 36px) }
-  #ss-navigation > .ss-login { margin-left: clamp(20px, 5vw, 86px) }
+  .ss-primary #ss-navigation:not([hidden]) { margin-left: auto; gap: clamp(18px, 1.65vw, 26px) }
   .ss-panel {
     position: absolute;
     top: calc(100% + 10px);
