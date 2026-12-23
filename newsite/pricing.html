@@ -53,7 +53,7 @@ image: /newsite/screens/assets.webp
         <li><a href="{{ '/newsite/security/' | relative_url }}">Multi-factor authentication (MFA)</a></li>
         {% else %}
         {% for feature in plan.differentiators %}
-        <li>{{ feature | downcase | capitalize | replace: 'Api access', 'API access' | replace: ' *coming soon', ' (coming soon)' }}</li>
+        <li>{{ feature | replace: 'Risk Assessments *coming soon', 'Risk Assessments' | downcase | capitalize | replace: 'Api access', 'API access' }}</li>
         {% endfor %}
         {% endif %}
         </ul>

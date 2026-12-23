@@ -10,6 +10,7 @@ parent_url: /blog/
 sitemap: false
 no_sales: true
 links:
+  - { title: How Smartspanner works, url: /cmms-software/ }
   - { title: How to choose a CMMS, url: /blog/how-to-choose-cmms/ }
   - { title: Moving from spreadsheets, url: /switching-from-spreadsheets-to-cmms/ }
   - { title: Features by plan, url: /all-features/ }

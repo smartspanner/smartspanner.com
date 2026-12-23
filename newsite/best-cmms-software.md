@@ -7,19 +7,19 @@ image: /newsite/screens/assets.webp
 title: Choosing the best CMMS for your team
 description: Give each supplier the same job. Ask a planner to set it up, a technician to finish it and a manager to find the evidence.
 links:
-- title: MaintainX alternative
+- title: MaintainX · recurring inspections
   url: /maintainx-alternative/
-- title: Limble alternative
+- title: Limble · first site setup
   url: /limble-alternative/
-- title: Fiix alternative
+- title: Fiix · spares and repairs
   url: /fiix-alternative/
-- title: UpKeep alternative
+- title: UpKeep · mobile handover
   url: /upkeep-alternative/
-- title: ShireSystem alternative
+- title: ShireSystem · shutdown planning
   url: /shire-system-alternative/
-aside: Compare systems
+aside: Compare by task
 ---
-## Run the same test twice
+## Can your team repeat the job?
 
 Choose an asset that has needed more than one repair. Ask each supplier to show the last visit, assign the next one and record the result from a phone. Then let a member of your team repeat the exercise without a walkthrough.
 

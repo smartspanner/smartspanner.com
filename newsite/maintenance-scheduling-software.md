@@ -10,6 +10,8 @@ product: true
 parent: Features
 parent_url: /features/
 links:
+- title: Managing the shift
+  url: /maintenance-management-software/
 - title: Recurring work
   url: /preventative-maintenance-software/
 - title: Team assignment

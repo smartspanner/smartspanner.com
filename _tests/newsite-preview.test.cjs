@@ -42,13 +42,16 @@ test('preview forms cannot submit to production and policy references are intact
   assert.match(read('terms-of-service'), /id="support-training"><strong>2.4/);
   assert.match(read('support-and-training'), /terms-of-service\/#support-training/);
   assert.match(read('pricing'), /Filter by asset criticality/);
+  assert.match(read('pricing'), /Fire risk assessments/);
+  assert.match(read('pricing'), /<li>Risk assessments<\/li>/);
 });
 
 test('feature directory is linked and every row names a current plan', () => {
   for (const slug of ['features', 'pricing']) assert.match(read(slug), /href="[^"]*\/newsite\/all-features\/"/);
   const directory = read('all-features').split('<section class="catalogue"')[1].split('</section>')[0];
   const rows = [...directory.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1]);
-  assert.ok(rows.length >= 35);
+  assert.ok(rows.length >= 36);
+  assert.ok(rows.some(row => row.includes('<strong>Risk assessments</strong>') && row.includes('<span>Advanced</span>')));
   assert.ok(rows.some(row => row.includes('Multi-factor authentication (MFA)') && row.includes('<span>Essential</span>')));
   assert.ok(read('pricing').split('Included in every plan')[1].split('</ul>')[0].includes('Multi-factor authentication (MFA)'));
   assert.ok(read('security').includes('Multi-factor authentication (MFA) is included on every plan'));
@@ -91,4 +94,15 @@ test('the guide index links to each article under its own title', () => {
 test('release notes stay in the app', () => {
   assert.ok(read('product-updates').includes('http-equiv="refresh" content="0; url=/smartspanner.com/newsite/features/"'));
   for (const slug of pages) assert.doesNotMatch(read(slug), /\/product-updates\//, slug);
+});
+
+test('visitors can reach public pages from the homepage without the review directory', () => {
+  const reachable = new Set(['']);
+  for (const slug of reachable) {
+    for (const [, target] of read(slug).matchAll(/<a\b[^>]*?href="(?:\/smartspanner\.com)?\/newsite\/([^"?#]*)/g)) {
+      if (target !== 'review/' && pages.includes(target)) reachable.add(target);
+    }
+  }
+  const special = ['review/', '404/', 'product-updates/'];
+  assert.deepEqual(pages.filter(slug => !special.includes(slug) && !reachable.has(slug)), []);
 });

@@ -31,6 +31,7 @@
   {% else %}
   <noscript><style>#ma-load-status{display:none}</style></noscript>
   {% endif %}
+  {% if page.url contains "/newsite/" %}<style>.ma-outcomes li > span { color: #565e55 }</style>{% endif %}
 </head>
 <body>
   <a class="ma-skip" href="#main">Skip to assessment</a>
