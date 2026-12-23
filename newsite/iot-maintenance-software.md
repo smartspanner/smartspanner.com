@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/iot-maintenance-software/
 canonical_url: https://www.smartspanner.com/iot-maintenance-software/
 sitemap: false
-image: /assets/img/features/meters-thumb.webp
+image: /newsite/screens/meters.webp
 title: IoT maintenance and condition monitoring
 description: Use sensor readings to decide which machines need a closer look between scheduled visits.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /blog/iot-condition-monitoring-guide/
 - title: Investigating failures
   url: /root-cause-analysis-software/
-photo: /assets/img/features/meters-thumb.webp
-alt: Meter records for an asset
+photo: /newsite/screens/meters.webp
+alt: Weekly odometer readings in kilometres for an electric forklift
 ---
 ## Start with a question
 

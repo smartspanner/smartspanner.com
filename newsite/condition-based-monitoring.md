@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/condition-based-monitoring/
 canonical_url: https://www.smartspanner.com/condition-based-monitoring/
 sitemap: false
-image: /assets/img/features/meters-thumb.webp
+image: /newsite/screens/meters.webp
 title: Condition monitoring with meter readings
 description: Record readings against a machine and use its history to decide when to investigate a change.
 product: true
@@ -14,8 +14,8 @@ links:
   url: /iot-maintenance-software/
 - title: Condition or time-based maintenance
   url: /blog/condition-based-vs-time-based-maintenance/
-photo: /assets/img/features/meters-thumb.webp
-alt: Meter records for an asset
+photo: /newsite/screens/meters.webp
+alt: Weekly odometer readings in kilometres for an electric forklift
 ---
 ## Use more than one meter
 

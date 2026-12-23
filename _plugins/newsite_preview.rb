@@ -31,7 +31,8 @@ module NewsitePreview
             { 'title' => 'Maintenance guides', 'url' => '/blog/' },
             { 'title' => 'Contact us', 'url' => '/contact/' }
           ])
-        page.data['image'] ||= '/assets/img/features/asset-record.png'
+        page.data['image'] = '/newsite/screens/dashboard.webp' if layout == 'assessment'
+        page.data['image'] ||= '/newsite/screens/assets.webp'
         page.content = source.content.dup
         if url == '/maintenance-assessment/'
           page.content.sub!('data-baseurl="{{ site.baseurl }}"', 'data-baseurl="{{ site.baseurl }}/newsite"')

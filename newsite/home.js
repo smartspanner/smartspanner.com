@@ -8,8 +8,8 @@ const views = {
     'Check who’s handling the fault and when it last happened.', 'work-order-management-software', 'Work orders'],
   report: ['screens/report.webp', 'Daily totals for work orders created, completed and cancelled',
     'Compare the jobs raised and completed each day.', 'reporting', 'Maintenance reports'],
-  mobile: ['mobile.webp', 'Mobile app showing assigned jobs and due dates',
-    'Update jobs and check asset history on the workshop floor.', 'mobile-cmms', 'Mobile app']
+  mobile: ['screens/mobile-dashboard.webp', 'Mobile dashboard showing assigned jobs, breakdowns and overdue work',
+    'Check what’s overdue and what’s coming up in the next seven days.', 'mobile-cmms', 'Mobile app']
 }
 
 const controls = document.querySelector('#product')

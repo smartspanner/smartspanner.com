@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/mobile-cmms/
 canonical_url: https://www.smartspanner.com/mobile-cmms/
 sitemap: false
-image: /newsite/mobile.webp
+image: /newsite/screens/mobile-record.webp
 title: Mobile maintenance app
 description: Open a job beside the machine. Check what needs doing, add a photo and record the repair before you move on.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /work-order-management-software/
 - title: Equipment checks
   url: /equipment-check-software/
-photo: /newsite/mobile.webp
-alt: Assigned jobs on a technician’s phone
+photo: /newsite/screens/mobile-record.webp
+alt: Mobile asset record with a parts washer photo, model and links to work orders and spares
 ---
 ## Start with the QR code
 

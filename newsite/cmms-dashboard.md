@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/cmms-dashboard/
 canonical_url: https://www.smartspanner.com/cmms-dashboard/
 sitemap: false
-image: /assets/img/features/dashboard-thumb.webp
+image: /newsite/screens/dashboard.webp
 title: Maintenance dashboard
 description: See which jobs need a decision at the start of the shift. Open the record behind an alert to find out what happened.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /reporting/
 - title: Multiple sites
   url: /multi-site-maintenance-software/
-photo: /assets/img/features/dashboard-thumb.webp
-alt: Maintenance dashboard with outstanding jobs
+photo: /newsite/screens/dashboard.webp
+alt: Dashboard showing breakdowns, overdue jobs, open lockouts and assigned work orders
 ---
 ## Start with urgent requests
 

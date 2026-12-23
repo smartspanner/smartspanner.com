@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/subcontractors/
 canonical_url: https://www.smartspanner.com/subcontractors/
 sitemap: false
-image: /assets/img/features/subcon-thumb.webp
+image: /newsite/screens/subcontractors.webp
 title: Subcontractor management
 description: Keep the contractor’s contact details, documents and previous work alongside the cost of each visit.
 product: true
@@ -14,8 +14,8 @@ links:
   url: /facility-management-software/
 - title: Work orders
   url: /work-order-management-software/
-photo: /assets/img/features/subcon-thumb.webp
-alt: Subcontractor directory
+photo: /newsite/screens/subcontractors.webp
+alt: Searchable subcontractor directory with email addresses and telephone numbers
 ---
 ## Who serviced this last year?
 

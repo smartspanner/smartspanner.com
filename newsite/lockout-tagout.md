@@ -25,6 +25,8 @@ The register shows that the sand mixer is locked out for a drive and gate inspec
 
 Review the register on desktop or mobile when responsibility changes. A screen entry cannot physically isolate equipment or verify its state. Follow your site’s isolation and handover procedures.
 
+<a class="job-preview" href="{{ site.baseurl }}/newsite/screens/mobile-lockout.webp"><img src="{{ site.baseurl }}/newsite/screens/mobile-lockout.webp" width="921" height="466" loading="lazy" alt="Mobile lockout record OB-L01 showing the mixer, inspection reason and time"></a>
+
 ## Which plan?
 
 Asset lockout is included in Advanced.
