@@ -47,6 +47,16 @@
     </section>
     {% endunless %}
   </main>
+  {% if content contains 'class="screen"' or content contains 'class="feature-screen"' or content contains 'class="job-preview"' %}
+  <dialog id="screenshot" aria-label="Product screenshot">
+    <div class="viewer-actions">
+      <button type="button" class="viewer-zoom">Zoom in</button>
+      <button type="button" class="viewer-close" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="viewer-image"></div>
+  </dialog>
+  <script defer src="{{ site.baseurl }}/newsite/screenshot.js?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
   {% include newsite/footer.html %}
   {% include newsite/consent.html %}
 </body>

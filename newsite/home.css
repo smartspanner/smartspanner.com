@@ -177,3 +177,26 @@ h1, h2, h3 { text-wrap: balance }
 #overview iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0 }
 .plans .examples h3 { font-size: 17px; font-weight: 500 }
 .examples p a { text-underline-offset: 3px }
+
+html:has(#screenshot[open]) { overflow: hidden }
+#screenshot {
+  width: 96vw;
+  height: 96vh;
+  height: 96dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+}
+#screenshot::backdrop { background: rgb(8 8 5 / 94%) }
+#screenshot[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) }
+.viewer-actions { display: flex; justify-content: flex-end; gap: 12px; padding: 10px }
+.viewer-actions button { min-height: 44px; padding: 0 16px; border-radius: 24px; font-size: 14px }
+.viewer-actions button:hover { background: #303132 }
+.viewer-close { border: 1px solid #878787 }
+.viewer-close span { margin-left: 6px; font-size: 20px; vertical-align: middle }
+.viewer-image { display: flex; overflow: auto; overscroll-behavior: contain }
+.viewer-image img { margin: auto; max-width: 100%; max-height: 100%; flex: none; cursor: zoom-in }
+.viewer-image.expanded img { max-width: none; max-height: none; cursor: zoom-out }
