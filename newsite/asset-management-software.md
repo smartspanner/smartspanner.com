@@ -25,7 +25,9 @@ A forklift is back in the workshop. Before calling the supplier, open its record
 
 ## Find the right machine
 
-Group assets by site and location. Give identical machines distinct references and link the spares each one uses. Filter by asset criticality (Critical, Normal or Low) to find the machines that matter most to production.
+Group assets by site and location. Give identical machines distinct references and link the spares each one uses. Filter by criticality to find the machines that matter most to production. Select Unrated to find assets that still need a rating.
+
+{% include newsite/guide-screen.html screen="asset-criticality" alt="Asset list filtered to 20 machines marked Critical, with the criticality menu open" %}
 
 ## Asset labels
 

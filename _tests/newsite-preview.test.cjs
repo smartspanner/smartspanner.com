@@ -26,7 +26,7 @@ test('preview navigation stays in the test build and metadata stays private', ()
       const [route, fragment] = href.split('?')[0].replace(/^\/smartspanner\.com/, '').split('#');
       if (route.startsWith('/assets/') || route.startsWith('/terms-of-service/archive/')) continue;
       assert.ok(route.startsWith('/newsite/'), slug + ' links to ' + href);
-      if (route.endsWith('.webp')) { assert.ok(fs.existsSync(path.join(dir,route.slice(9)))); continue; }
+      if (/\.(webp|pdf)$/.test(route)) { assert.ok(fs.existsSync(path.join(dir,route.slice(9)))); continue; }
       const target = read(route.slice(9));
       if (fragment) assert.ok(target.includes('id="' + fragment + '"'), href);
     }

@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/root-cause-analysis-software/
 canonical_url: https://www.smartspanner.com/root-cause-analysis-software/
 sitemap: false
-image: /newsite/screens/job.webp
+image: /newsite/screens/rca.webp
 title: Root cause analysis
 description: Connect an investigation to the original breakdown and the work needed to prevent a repeat.
 product: true
@@ -16,16 +16,16 @@ links:
   url: /asset-management-software/
 - title: Work orders
   url: /work-order-management-software/
-photo: /newsite/screens/job.webp
-alt: Similar work orders for the same intermittent signal fault on a mixer
+photo: /newsite/screens/rca.webp
+alt: Open investigation linked to work order 1928 with the root cause and corrective action for a blast cabinet
 ---
 ## Start with the evidence
 
-A pump has needed three repairs. Open the asset history and compare the findings, photographs and parts used. Separate observations from possible explanations.
+After the morning cleaning cycle, the team found steel shot outside the blast cabinet. The investigation linked to work order 1928 revealed a gap in the inspection sheet. It covered the door seal but missed the liner corners.
 
 ## Record what needs to change
 
-Use the optional 5 Whys prompts to explore contributing factors. Once the team agrees a cause, raise a corrective work order with a named owner. Keep the investigation linked to the job.
+The team added corner thickness checks to the service plan. Use the optional 5 Whys prompts to explore contributing factors. Once the team agrees a cause, raise a corrective work order with a named owner. Keep the investigation linked to the job.
 
 ## Check the result
 
