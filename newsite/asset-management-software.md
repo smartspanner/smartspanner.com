@@ -27,6 +27,10 @@ A forklift is back in the workshop. Before calling the supplier, open its record
 
 Group assets by site and location. Give identical machines distinct references and link the spares each one uses. Filter by asset criticality (Critical, Normal or Low) to find the machines that matter most to production.
 
+## Asset labels
+
+Two identical machines stand side by side. Scan the QR label on the machine in front of you to open its record and check its service history before raising a job.
+
 ## Start with one area
 
 Add the machines on one line. Attach the documents engineers use most often, then [schedule the next service](/preventative-maintenance-software/). Each completed work order builds the history.

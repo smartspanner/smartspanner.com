@@ -28,8 +28,16 @@
 }
 .comparison ul { list-style: none; margin: 0; padding: 0; font-size: 14px }
 .comparison li { border-top: 1px solid var(--rule); padding: 10px 0 }
-.comparison a { color: inherit; text-decoration-color: #bcc1c4; text-underline-offset: 3px }
-.comparison a:hover { text-decoration-color: var(--amber) }
+.comparison li:has(a) { padding: 0 }
+.comparison a {
+  display: block;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: underline 1px #a5aaad;
+  text-underline-offset: 3px;
+}
+.comparison a:is(:hover, :focus-visible) { color: #795400; text-decoration-color: currentColor }
+.comparison a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
 .price-support { background: white }
 .price-support + .start { border-top: 1px solid var(--rule) }
 @media (max-width: 760px) {

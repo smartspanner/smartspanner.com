@@ -1,6 +1,24 @@
 ---
 layout: newsite
 pricing_preview: true
+feature_links:
+  Procedures: /maintenance-procedure-software/
+  Checklists: /compliance-software/
+  Subcontractors: /subcontractors/
+  Failure codes: /maintenance-failure-codes/
+  Asset labels: /asset-management-software/#asset-labels
+  Spare part labels: /spare-part-inventory-software/#spare-part-labels
+  Team assignment: /maintenance-team-management-software/
+  Equipment checks: /equipment-check-software/
+  Root cause analysis: /root-cause-analysis-software/
+  Condition monitoring: /condition-based-monitoring/
+  Statistics: /reporting/#which-figures-are-useful
+  Purchasing: /maintenance-purchase-orders/
+  Permits to work: /permit-to-work-software/
+  Asset lockout: /lockout-tagout/
+  API access: /integrations-api/
+  Fire risk assessments: /fire-risk-assessment-software/
+  Risk assessments: /risk-assessment-software/
 permalink: /newsite/pricing/
 canonical_url: https://www.smartspanner.com/pricing/
 sitemap: false
@@ -47,13 +65,15 @@ image: /newsite/screens/assets.webp
         {% if forloop.first %}
         {% for feature in pricing.all_plans_include %}
         {% assign label = feature.name | replace: 'Works order', 'Work order' | replace: 'Preventative', 'Preventive' | replace: 'Deployment', 'deployment' | replace: 'Apps', 'apps' %}
-        <li>{% if feature.url %}<a href="{% if feature.url == '/work-order-management-software/' %}{{ '/newsite/work-order-management-software/' | relative_url }}{% else %}https://www.smartspanner.com{{ feature.url }}{% endif %}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</li>
-        {% if feature.url == '/asset-management-software/' %}<li>Filter by asset criticality</li>{% endif %}
+        <li>{% if feature.url %}<a href="{{ '/newsite' | append: feature.url | relative_url }}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</li>
+        {% if feature.url == '/asset-management-software/' %}<li><a href="{{ '/newsite/asset-management-software/' | relative_url }}#find-the-right-machine">Filter by asset criticality</a></li>{% endif %}
         {% endfor %}
         <li><a href="{{ '/newsite/security/' | relative_url }}">Multi-factor authentication (MFA)</a></li>
         {% else %}
         {% for feature in plan.differentiators %}
-        <li>{{ feature | replace: 'Risk Assessments *coming soon', 'Risk Assessments' | downcase | capitalize | replace: 'Api access', 'API access' }}</li>
+        {% assign label = feature | replace: 'Risk Assessments *coming soon', 'Risk Assessments' | downcase | capitalize | replace: 'Api access', 'API access' %}
+        {% assign destination = page.feature_links[label] %}
+        <li>{% if destination %}<a href="{{ '/newsite' | append: destination | relative_url }}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</li>
         {% endfor %}
         {% endif %}
         </ul>

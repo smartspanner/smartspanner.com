@@ -29,6 +29,10 @@ Open the machine record and check linked parts. Use the store and bin location t
   text="Scan the part’s QR code or search by name or number. Check how many are in stock, then confirm the location and quantity you need."
   alt="Mobile replenishment request with a QR scanner, part search and stock quantities" %}
 
+## Spare part labels
+
+Create a QR label for each part and put it on the bin. When two seals look alike, scan the label to check the part number and stock level before requesting more.
+
 ## Keep the stock record useful
 
 Set replenishment rules for important items. Use cycle counts to check the quantity on the shelf against the record. Review differences before ordering more.

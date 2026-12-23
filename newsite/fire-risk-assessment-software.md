@@ -10,6 +10,8 @@ product: true
 parent: Features
 parent_url: /features/
 links:
+- title: Maintenance risk assessments
+  url: /risk-assessment-software/
 - title: Facilities management
   url: /facility-management-software/
 - title: Inspection records

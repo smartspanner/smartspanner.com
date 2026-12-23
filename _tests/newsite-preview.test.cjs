@@ -42,8 +42,16 @@ test('preview forms cannot submit to production and policy references are intact
   assert.match(read('terms-of-service'), /id="support-training"><strong>2.4/);
   assert.match(read('support-and-training'), /terms-of-service\/#support-training/);
   assert.match(read('pricing'), /Filter by asset criticality/);
-  assert.match(read('pricing'), /Fire risk assessments/);
-  assert.match(read('pricing'), /<li>Risk assessments<\/li>/);
+});
+
+test('pricing links to relevant features and keeps both assessments distinct', () => {
+  const plans = read('pricing').split('<div class="comparison">').slice(1).map(card => card.split('</ul>')[0]);
+  assert.deepEqual(plans.map(card => [...card.matchAll(/<li><a href="[^"]*?\/newsite\//g)].length), [10, 6, 11]);
+  assert.match(plans[0], /<li>Email reminders<\/li>/);
+  assert.match(plans[1], /<li>Technician leave<\/li>/);
+  assert.match(plans[2], /\/fire-risk-assessment-software\/">Fire risk assessments</);
+  assert.match(plans[2], /\/risk-assessment-software\/">Risk assessments</);
+  assert.doesNotMatch(plans.join(''), /coming soon|target=/i);
 });
 
 test('feature directory is linked and every row names a current plan', () => {
@@ -51,7 +59,7 @@ test('feature directory is linked and every row names a current plan', () => {
   const directory = read('all-features').split('<section class="catalogue"')[1].split('</section>')[0];
   const rows = [...directory.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1]);
   assert.ok(rows.length >= 36);
-  assert.ok(rows.some(row => row.includes('<strong>Risk assessments</strong>') && row.includes('<span>Advanced</span>')));
+  assert.ok(rows.some(row => row.includes('/risk-assessment-software/">Risk assessments</a>') && row.includes('<span>Advanced</span>')));
   assert.ok(rows.some(row => row.includes('Multi-factor authentication (MFA)') && row.includes('<span>Essential</span>')));
   assert.ok(read('pricing').split('Included in every plan')[1].split('</ul>')[0].includes('Multi-factor authentication (MFA)'));
   assert.ok(read('security').includes('Multi-factor authentication (MFA) is included on every plan'));
