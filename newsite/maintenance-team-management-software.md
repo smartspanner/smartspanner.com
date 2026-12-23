@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintenance-team-management-software/
 canonical_url: https://www.smartspanner.com/maintenance-team-management-software/
 sitemap: false
-image: /newsite/work-order.webp
+image: /newsite/screens/jobs.webp
 title: Maintenance team assignments
 description: Send a job to the right trade or shift when you know who can handle it but not yet which engineer is free.
 product: true
@@ -14,8 +14,8 @@ links:
   url: /work-order-management-software/
 - title: Multi-site access
   url: /multi-site-maintenance-software/
-photo: /newsite/work-order.webp
-alt: Work order showing the assigned technician, instructions and checklist
+photo: /newsite/screens/jobs.webp
+alt: High-priority work orders with assignees, sites, status and due dates
 ---
 ## Assign the trade first
 

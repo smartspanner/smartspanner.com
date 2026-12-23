@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/fire-risk-assessment-software/
 canonical_url: https://www.smartspanner.com/fire-risk-assessment-software/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Fire risk assessment records
 description: Keep findings, supporting evidence and follow-up work together for each building.
 product: true

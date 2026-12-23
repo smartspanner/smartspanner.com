@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/multi-site-maintenance-software/
 canonical_url: https://www.smartspanner.com/multi-site-maintenance-software/
 sitemap: false
-image: /assets/img/features/dashboard-thumb.webp
+image: /newsite/screens/lateness.webp
 title: Multi-site maintenance
 description: Give each site a clear view of its own work while managers follow repairs and servicing across locations.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /multi-language-cmms-software/
 - title: AMES Goldsmith UK
   url: /case-studies/ames-goldsmith-uk/
-photo: /assets/img/features/dashboard-thumb.webp
-alt: Maintenance dashboard with outstanding jobs
+photo: /newsite/screens/lateness.webp
+alt: Average days late for completed work orders by month and site
 ---
 ## Keep local work local
 

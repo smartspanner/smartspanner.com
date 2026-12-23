@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/free-guide-choosing-your-cmms-vendors/
 canonical_url: https://www.smartspanner.com/free-guide-choosing-your-cmms-vendors/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Choosing a CMMS supplier
 description: Take the same questions to every demonstration. Compare what each quote covers and how much work your team will need to do before the first site goes
   live.

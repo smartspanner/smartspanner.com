@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintainx-alternative/
 canonical_url: https://www.smartspanner.com/maintainx-alternative/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Smartspanner as a MaintainX alternative
 description: What happens when an inspection fails? Compare the steps from the first negative response to the completed repair.
 heading: Comparing MaintainX and Smartspanner

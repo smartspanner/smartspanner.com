@@ -4,7 +4,7 @@ permalink: /newsite/blog/cmms-benefits/
 canonical_url: https://www.smartspanner.com/blog/cmms-benefits/
 title: How a CMMS helps maintenance teams
 description: Follow a repair from the first report to the next service. See where a shared record saves time on planning, shift handovers and reporting.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

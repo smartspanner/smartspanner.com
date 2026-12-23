@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/integrations-api/
 canonical_url: https://www.smartspanner.com/integrations-api/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Integrations and API access
 description: Bring maintenance records into the tools your team uses for reporting and analysis.
 product: true

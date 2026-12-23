@@ -4,7 +4,7 @@ permalink: /newsite/blog/how-to-choose-cmms/
 canonical_url: https://www.smartspanner.com/blog/how-to-choose-cmms/
 title: How to choose a CMMS
 description: Ask each supplier to show the same repair, from reporting the fault to finding the completed job. Compare the steps, support and costs.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

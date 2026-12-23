@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintenance-scheduling-software/
 canonical_url: https://www.smartspanner.com/maintenance-scheduling-software/
 sitemap: false
-image: /newsite/work-order-calendar.webp
+image: /newsite/screens/week.webp
 title: Maintenance scheduling
 description: Look at next week’s jobs together. Decide what can wait for a planned stop and what needs an engineer today.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /maintenance-team-management-software/
 - title: Dashboard
   url: /cmms-dashboard/
-photo: /newsite/work-order-calendar.webp
-alt: Work orders on a monthly calendar
+photo: /newsite/screens/week.webp
+alt: Weekly schedule of preventive work, breakdowns and faults
 ---
 ## Before the planning meeting
 

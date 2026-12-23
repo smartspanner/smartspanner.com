@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/onboarding/
 canonical_url: https://www.smartspanner.com/onboarding/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Getting started with Smartspanner
 description: Start with one site and a job your team knows well. You can try the whole process before you move the rest of your records.
 links:

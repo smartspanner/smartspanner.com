@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/equipment-check-software/
 canonical_url: https://www.smartspanner.com/equipment-check-software/
 sitemap: false
-image: /assets/img/features/checklists-thumb.webp
+image: /newsite/screens/templates.webp
 title: Equipment checks
 description: Give operators the right pre-use check for the equipment in front of them. Record the result separately from planned servicing.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /cmms-dashboard/
 - title: Fleet maintenance
   url: /distribution-fleet-maintenance/
-photo: /assets/img/features/checklists-thumb.webp
-alt: Inspection checklist template
+photo: /newsite/screens/templates.webp
+alt: Published pre-use checklists for a forklift, grinder and hydraulic press
 ---
 ## Choose the routine once
 

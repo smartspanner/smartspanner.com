@@ -4,7 +4,7 @@ permalink: /newsite/blog/reactive-vs-preventive-maintenance/
 canonical_url: https://www.smartspanner.com/blog/reactive-vs-preventive-maintenance/
 title: Reactive or preventive maintenance?
 description: Compare the cost of a planned visit with the consequences of a breakdown. Decide which assets need routine attention and where repairs can wait.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

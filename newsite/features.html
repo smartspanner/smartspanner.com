@@ -5,13 +5,13 @@ canonical_url: https://www.smartspanner.com/features/
 sitemap: false
 title: CMMS features for maintenance teams
 description: Explore Smartspanner features for planning maintenance, tracking assets, completing checks on mobile and reviewing your team’s work across sites.
-image: /assets/img/features/work-order-calendar.png
+image: /newsite/screens/week.webp
 groups:
   - id: maintenance
     title: Plan maintenance
-    text: See which jobs are due this week. Schedule routine servicing and make room for urgent repairs.
-    screen: /newsite/work-order-calendar.webp
-    alt: Scheduled work orders in the monthly calendar
+    text: The sand mixer is due for a service on Wednesday. A fault comes in on the same machine. See both jobs together on the weekly calendar.
+    screen: /newsite/screens/week.webp
+    alt: Weekly schedule with two jobs on mixer OB-07-02 on Wednesday
     links:
       - [Work orders, work-order-management-software]
       - [Maintenance scheduling, maintenance-scheduling-software]
@@ -19,15 +19,25 @@ groups:
       - [Dashboard and alerts, cmms-dashboard]
   - id: assets
     title: Manage assets
-    text: Check what went wrong last time, which parts the engineer used and when the machine is due for service.
-    screen: /newsite/asset-record.webp
-    alt: Machine record with asset details and tabs for service history and spare parts
+    text: Open the mixer’s record to see where it is, how critical it is to production and what work the team has already done.
+    screen: /newsite/screens/mixer.webp
+    alt: Sand mixer OB-07-02 marked Critical with 21 work orders
     links:
       - [Asset records, asset-management-software]
       - [Spare parts and stock, spare-part-inventory-software]
       - [Purchase orders, maintenance-purchase-orders]
       - [Condition monitoring, condition-based-monitoring]
       - [IoT sensors, iot-maintenance-software]
+  - id: teams
+    title: Manage your team
+    text: The mixer is critical to production. Its repair is marked High priority. Filter the work list to see who’s on the job and which faults still need an engineer.
+    screen: /newsite/screens/jobs.webp
+    alt: High-priority jobs with the mixer fault assigned and other requests awaiting assignment
+    links:
+      - [Team assignment, maintenance-team-management-software]
+      - [Subcontractors, subcontractors]
+      - [Multiple sites and permissions, multi-site-maintenance-software]
+      - [Language options, multi-language-cmms-software]
   - id: mobile
     title: Work on the move
     text: Scan the QR code on a machine to open its record. Check the instructions, add a photo and update the job before you leave.
@@ -39,9 +49,9 @@ groups:
       - [Checklists and inspections, compliance-software]
   - id: procedures
     title: Standardise work
-    text: Give each technician the same steps to follow. Keep a record of the checks they completed and the permits they used.
-    screen: /assets/img/features/checklists-thumb.webp
-    alt: Checklist template with individual inspection steps
+    text: The mixer’s discharge gate fails a signal check. The technician can add a photo or note to the failed step and see which checks remain.
+    screen: /newsite/screens/checklist.webp
+    alt: Work order 1984 with a failed discharge gate signal check and a follow-up inspection pending
     links:
       - [Maintenance procedures, maintenance-procedure-software]
       - [Maintenance checklists, maintenance-checklists]
@@ -49,20 +59,10 @@ groups:
       - [Lockout and tagout, lockout-tagout]
       - [Fire risk assessments, fire-risk-assessment-software]
       - [Records for audits, maintenance-compliance-software]
-  - id: teams
-    title: Manage your team
-    text: Assign work to a team or a subcontractor. Choose which sites each person can access.
-    screen: /assets/img/features/subcon-thumb.webp
-    alt: Subcontractor directory in Smartspanner
-    links:
-      - [Team assignment, maintenance-team-management-software]
-      - [Subcontractors, subcontractors]
-      - [Multiple sites and permissions, multi-site-maintenance-software]
-      - [Language options, multi-language-cmms-software]
   - id: performance
     title: Review performance
-    text: Find the machines that keep breaking down. Review failure codes, investigate the cause and assign follow-up work.
-    screen: /assets/img/features/stats-thumb.webp
+    text: Compare downtime across sites. If one site stands out, look through its work orders for repeat faults like the mixer’s intermittent signal.
+    screen: /newsite/screens/downtime.webp
     alt: Maintenance performance indicators and downtime chart
     links:
       - [Maintenance reports, reporting]
@@ -74,7 +74,7 @@ groups:
 <section class="page-intro feature-index">
   <div>
     <h1>Features</h1>
-    <p>From planning the week’s work to finding out why a machine keeps stopping.</p>
+    <p>Follow a sand mixer fault from the weekly schedule to the checks on the workshop floor.</p>
     <a href="{{ '/newsite/all-features/' | relative_url }}">See all features by plan →</a>
   </div>
   <nav aria-label="On this page">

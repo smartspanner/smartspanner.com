@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/compliance-software/
 canonical_url: https://www.smartspanner.com/compliance-software/
 sitemap: false
-image: /assets/img/features/checklists-thumb.webp
+image: /newsite/screens/checklist.webp
 title: Checklists and inspections
 description: Give technicians a consistent set of questions and keep each response with the job.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /equipment-check-software/
 - title: Audit records
   url: /maintenance-compliance-software/
-photo: /assets/img/features/checklists-thumb.webp
-alt: Inspection checklist template
+photo: /newsite/screens/checklist.webp
+alt: Work order checklist showing a failed signal check and a follow-up inspection still to complete
 ---
 ## Ask for the evidence you need
 

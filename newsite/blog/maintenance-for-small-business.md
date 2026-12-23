@@ -4,7 +4,7 @@ permalink: /newsite/blog/maintenance-for-small-business/
 canonical_url: https://www.smartspanner.com/blog/maintenance-for-small-business/
 title: Maintenance management for small businesses
 description: Start with a short list of equipment, the next service date and who will do the work. Decide when a shared spreadsheet is becoming hard to manage.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

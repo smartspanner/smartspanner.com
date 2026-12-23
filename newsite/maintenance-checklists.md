@@ -4,7 +4,7 @@ permalink: /newsite/maintenance-checklists/
 canonical_url: https://www.smartspanner.com/maintenance-checklists/
 title: Maintenance checklists and examples
 description: Choose a checklist for a service, inspection or pre-use check. Use a sample record to capture findings and follow a defect through to repair.
-image: /assets/img/features/checklists-thumb.webp
+image: /newsite/screens/templates.webp
 sitemap: false
 no_sales: true
 links:

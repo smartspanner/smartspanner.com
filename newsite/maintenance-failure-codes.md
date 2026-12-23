@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintenance-failure-codes/
 canonical_url: https://www.smartspanner.com/maintenance-failure-codes/
 sitemap: false
-image: /assets/img/features/stats-thumb.webp
+image: /newsite/screens/downtime.webp
 title: Maintenance failure codes
 description: Give similar faults the same name so you can find them again, even when engineers describe them differently.
 product: true
@@ -14,8 +14,8 @@ links:
   url: /root-cause-analysis-software/
 - title: Performance reports
   url: /reporting/
-photo: /assets/img/features/stats-thumb.webp
-alt: Performance indicators and downtime chart
+photo: /newsite/screens/downtime.webp
+alt: Monthly breakdown downtime and total hours by site
 ---
 ## Agree a small set of codes
 

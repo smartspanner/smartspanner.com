@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/cmms-software-uk/
 canonical_url: https://www.smartspanner.com/cmms-software-uk/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: CMMS software for the UK
 description: A factory in Gateshead and a second plant in Dundee may share maintenance staff. Give visiting engineers access to both sites while keeping local work
   separate.

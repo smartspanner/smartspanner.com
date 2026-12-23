@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/reporting/
 canonical_url: https://www.smartspanner.com/reporting/
 sitemap: false
-image: /assets/img/features/stats-thumb.webp
+image: /newsite/screens/report.webp
 title: Maintenance reports and KPIs
 description: See how much time went into breakdowns, which machines needed repeat repairs and what planned work is still open.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /cmms-dashboard/
 - title: Failure codes
   url: /maintenance-failure-codes/
-photo: /assets/img/features/stats-thumb.webp
-alt: Performance indicators and downtime chart
+photo: /newsite/screens/report.webp
+alt: Work orders created, completed and cancelled during November
 ---
 ## Choose a period and site
 

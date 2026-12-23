@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/asset-management-software/
 canonical_url: https://www.smartspanner.com/asset-management-software/
 sitemap: false
-image: /newsite/asset-record.webp
+image: /newsite/screens/mixer.webp
 title: Asset management software
 description: Scan the QR code on a machine to find its service history, check the manual and see when the next job is due.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /mobile-cmms/
 - title: Spare parts
   url: /spare-part-inventory-software/
-photo: /newsite/asset-record.webp
-alt: Forklift record with its location, model and service details
+photo: /newsite/screens/mixer.webp
+alt: Sand mixer record showing its criticality, location, photograph and service history tab
 ---
 ## What happened last time?
 

@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/cmms-software-usa/
 canonical_url: https://www.smartspanner.com/cmms-software-usa/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: CMMS software for the United States
 description: A facilities team covering several buildings can record each contractor visit against the right unit and keep the service report with it.
 currency: USD

@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintenance-compliance-software/
 canonical_url: https://www.smartspanner.com/maintenance-compliance-software/
 sitemap: false
-image: /assets/img/features/checklists-thumb.webp
+image: /newsite/screens/checklist.webp
 title: Maintenance records for audits
 description: When someone asks for evidence of an inspection, find the completed job, its supporting documents and any outstanding repairs.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /permit-to-work-software/
 - title: Fire risk assessments
   url: /fire-risk-assessment-software/
-photo: /assets/img/features/checklists-thumb.webp
-alt: Inspection checklist template
+photo: /newsite/screens/checklist.webp
+alt: Work order checklist showing a failed signal check and a follow-up inspection still to complete
 ---
 ## Start with the asset
 

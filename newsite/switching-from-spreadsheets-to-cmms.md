@@ -6,7 +6,7 @@ title: Switching from spreadsheets to a CMMS
 description: Prepare your asset list, reconcile open jobs and decide which history to keep before moving maintenance records from spreadsheets to a CMMS.
 sitemap: false
 no_sales: true
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 links:
   - { title: Getting started, url: /onboarding/ }
   - { title: Maintenance assessment, url: /maintenance-assessment/ }

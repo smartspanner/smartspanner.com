@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintenance-purchase-orders/
 canonical_url: https://www.smartspanner.com/maintenance-purchase-orders/
 sitemap: false
-image: /assets/img/features/purchasing-thumb.webp
+image: /newsite/screens/purchases.webp
 title: Maintenance purchase orders
 description: Track a spare from the order you send to the supplier to the goods you receive into stock.
 product: true
@@ -14,8 +14,8 @@ links:
   url: /spare-part-inventory-software/
 - title: Purchasing reports
   url: /reporting/
-photo: /assets/img/features/purchasing-thumb.webp
-alt: Purchase order in Smartspanner
+photo: /newsite/screens/purchases.webp
+alt: Purchase orders by supplier and site with totals and delivery status
 ---
 ## Before placing an order
 

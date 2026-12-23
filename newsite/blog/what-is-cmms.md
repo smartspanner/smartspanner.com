@@ -4,7 +4,7 @@ permalink: /newsite/blog/what-is-cmms/
 canonical_url: https://www.smartspanner.com/blog/what-is-cmms/
 title: What is a CMMS?
 description: A computerised maintenance management system (CMMS) keeps jobs, equipment records and service schedules together. Follow one repair to see how it works.
-image: /newsite/work-order.webp
+image: /newsite/screens/job.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

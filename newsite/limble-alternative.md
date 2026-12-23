@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/limble-alternative/
 canonical_url: https://www.smartspanner.com/limble-alternative/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Smartspanner as a Limble alternative
 description: Compare how quickly a small team can move from its asset list to completed work on the shop floor.
 heading: Comparing Limble and Smartspanner

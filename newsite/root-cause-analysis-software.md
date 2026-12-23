@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/root-cause-analysis-software/
 canonical_url: https://www.smartspanner.com/root-cause-analysis-software/
 sitemap: false
-image: /newsite/work-order.webp
+image: /newsite/screens/job.webp
 title: Root cause analysis
 description: Connect an investigation to the original breakdown and the work needed to prevent a repeat.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /asset-management-software/
 - title: Work orders
   url: /work-order-management-software/
-photo: /newsite/work-order.webp
-alt: Work order showing the assigned technician, instructions and checklist
+photo: /newsite/screens/job.webp
+alt: Similar work orders for the same intermittent signal fault on a mixer
 ---
 ## Start with the evidence
 

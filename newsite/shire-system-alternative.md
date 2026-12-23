@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/shire-system-alternative/
 canonical_url: https://www.smartspanner.com/shire-system-alternative/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Smartspanner as a ShireSystem alternative
 description: Compare how your maintenance team would plan a shutdown, document permits and account for work left open.
 heading: Comparing ShireSystem and Smartspanner

@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/contact/
 canonical_url: https://www.smartspanner.com/contact/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Contact us
 description: Talk to our UK team about a maintenance job, a subscription or an existing account.
 no_sales: true

@@ -4,7 +4,7 @@ permalink: /newsite/blog/condition-based-vs-time-based-maintenance/
 canonical_url: https://www.smartspanner.com/blog/condition-based-vs-time-based-maintenance/
 title: Condition-based or time-based maintenance?
 description: Should you schedule a service by date or wait for a change in condition? Compare the records, equipment and decisions each approach needs.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

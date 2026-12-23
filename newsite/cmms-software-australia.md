@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/cmms-software-australia/
 canonical_url: https://www.smartspanner.com/cmms-software-australia/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: CMMS software for Australia
 description: Before sending an engineer to a remote pump station, check earlier readings, open repairs and the spares held at the site.
 currency: AUD

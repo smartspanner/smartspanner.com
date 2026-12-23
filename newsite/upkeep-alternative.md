@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/upkeep-alternative/
 canonical_url: https://www.smartspanner.com/upkeep-alternative/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Smartspanner as an UpKeep alternative
 description: Follow a fault from the person who reports it to the person who picks it up on the next shift.
 heading: Comparing UpKeep and Smartspanner

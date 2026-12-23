@@ -4,7 +4,7 @@ permalink: /newsite/blog/what-is-predictive-maintenance/
 canonical_url: https://www.smartspanner.com/blog/what-is-predictive-maintenance/
 title: What is predictive maintenance?
 description: Learn how teams use changes in machine readings to anticipate faults and what data they need before they can plan repairs around a prediction.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

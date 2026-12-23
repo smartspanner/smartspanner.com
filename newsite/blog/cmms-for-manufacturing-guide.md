@@ -4,7 +4,7 @@ permalink: /newsite/blog/cmms-for-manufacturing-guide/
 canonical_url: https://www.smartspanner.com/blog/cmms-for-manufacturing-guide/
 title: A guide to CMMS for manufacturing
 description: How to fit servicing around production, keep repair notes with the right machine and plan the work to do during a shutdown.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

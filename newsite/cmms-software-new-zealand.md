@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/cmms-software-new-zealand/
 canonical_url: https://www.smartspanner.com/cmms-software-new-zealand/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: CMMS software for New Zealand
 description: A processing plant can use a seasonal shutdown to service several machines. Review the work due before production starts again and assign each job to
   an engineer.

@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/spare-part-inventory-software/
 canonical_url: https://www.smartspanner.com/spare-part-inventory-software/
 sitemap: false
-image: /assets/img/features/spare-part-thumb.webp
+image: /newsite/screens/spares.webp
 title: Spare parts and inventory
 description: Check which store holds a part, how many are available and which machines use it.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /asset-management-software/
 - title: Inventory reports
   url: /reporting/
-photo: /assets/img/features/spare-part-thumb.webp
-alt: Spare part record and stock details
+photo: /newsite/screens/spares.webp
+alt: Spare parts with current and minimum stock levels by site
 ---
 ## Find a spare during a breakdown
 

@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/fiix-alternative/
 canonical_url: https://www.smartspanner.com/fiix-alternative/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Smartspanner as a Fiix alternative
 description: Compare how a technician finds a spare, records the repair and leaves a useful history for the next shift.
 heading: Comparing Fiix and Smartspanner

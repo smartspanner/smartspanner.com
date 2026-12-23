@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/cmms-software/
 canonical_url: https://www.smartspanner.com/cmms-software/
 sitemap: false
-image: /newsite/work-order.webp
+image: /newsite/screens/job.webp
 title: CMMS software
 description: A computerised maintenance management system (CMMS) brings your assets, jobs and service schedules into one shared record.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /switching-from-spreadsheets-to-cmms/
 - title: Case studies
   url: /case-studies/
-photo: /newsite/work-order.webp
-alt: Work order showing the assigned technician, instructions and checklist
+photo: /newsite/screens/job.webp
+alt: High-priority work order for a mixer fault with an assignee and due date
 ---
 ## When is a spreadsheet enough?
 

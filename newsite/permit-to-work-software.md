@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/permit-to-work-software/
 canonical_url: https://www.smartspanner.com/permit-to-work-software/
 sitemap: false
-image: /newsite/work-order.webp
+image: /newsite/screens/job.webp
 title: Permits to work
 description: Keep the permit and the maintenance job together so the people reviewing the work can find the same record.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /maintenance-procedure-software/
 - title: Audit records
   url: /maintenance-compliance-software/
-photo: /newsite/work-order.webp
-alt: Work order showing the assigned technician, instructions and checklist
+photo: /newsite/screens/job.webp
+alt: Mixer work order with the option to mark a work permit as required
 ---
 ## Before the job
 

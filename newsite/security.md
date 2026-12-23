@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/security/
 canonical_url: https://www.smartspanner.com/security/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Security and hosting
 description: Control who can access each site and add a second sign-in check on every plan. See how Smartspanner handles updates, backups and exports.
 no_sales: true

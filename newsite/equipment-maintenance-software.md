@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/equipment-maintenance-software/
 canonical_url: https://www.smartspanner.com/equipment-maintenance-software/
 sitemap: false
-image: /newsite/asset-record.webp
+image: /newsite/screens/mixer.webp
 title: Equipment maintenance software
 description: Plan each service around the equipment, its workload and the time you can take it out of use.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /condition-based-monitoring/
 - title: Root cause analysis
   url: /root-cause-analysis-software/
-photo: /newsite/asset-record.webp
-alt: Forklift record with its location, model and service details
+photo: /newsite/screens/mixer.webp
+alt: Sand mixer record showing its criticality, location, photograph and service history tab
 ---
 ## Follow the service requirements
 

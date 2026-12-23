@@ -1,11 +1,13 @@
 const narrow = matchMedia("(max-width: 760px)")
 const views = {
-  asset: ['asset-record.png', 'Forklift asset record with location, model and photograph',
-    'Every service, repair and inspection in one asset record.', 'asset-management-software', 'Asset management'],
-  schedule: ['work-order-calendar.png', 'Monthly calendar of planned work orders',
-    'See what’s due, what’s overdue and what’s coming next.', 'maintenance-scheduling-software', 'Maintenance scheduling'],
-  work: ['work-order.png', 'Work order for fire call point testing',
-    'Assign work, record findings and close the job.', 'work-order-management-software', 'Work orders'],
+  asset: ['screens/assets.webp', 'Asset cards showing machine photos, locations and criticality',
+    'Find a machine by its photo and open its service history.', 'asset-management-software', 'Asset management'],
+  schedule: ['screens/week.webp', 'Weekly calendar with preventive work and breakdowns',
+    'See where an urgent repair fits around planned work.', 'maintenance-scheduling-software', 'Maintenance scheduling'],
+  work: ['screens/job.webp', 'High-priority mixer fault with details of similar jobs on the same machine',
+    'Check who’s handling the fault and when it last happened.', 'work-order-management-software', 'Work orders'],
+  report: ['screens/report.webp', 'Daily totals for work orders created, completed and cancelled',
+    'Compare the jobs raised and completed each day.', 'reporting', 'Maintenance reports'],
   mobile: ['mobile.webp', 'Mobile app showing assigned jobs and due dates',
     'Update jobs and check asset history on the workshop floor.', 'mobile-cmms', 'Mobile app']
 }
@@ -13,8 +15,6 @@ const views = {
 const controls = document.querySelector('#product')
 const screenLink = document.querySelector('.screen')
 const image = screenLink.querySelector('img')
-const previews = new URL('.', image.src)
-const originals = new URL('.', screenLink.href)
 const featureLink = document.querySelector('figcaption a')
 const siteRoot = new URL("./", document.baseURI)
 
@@ -23,10 +23,9 @@ function showView(name) {
   for (const button of controls.children) {
     button.setAttribute('aria-pressed', String(button.dataset.view === name))
   }
-  const preview = new URL(file.replace('.png', '.webp'), previews)
-  screenLink.href = name === 'mobile' ? preview : new URL(file, originals)
-  image.width = name === 'mobile' ? 420 : 1600
-  image.height = name === 'mobile' ? 910 : 1000
+  const preview = new URL(file, siteRoot)
+  screenLink.href = preview
+  image.classList.toggle('mobile-view', name === 'mobile')
   image.alt = alt
   image.src = preview
   document.querySelector('figcaption span').textContent = caption

@@ -4,7 +4,7 @@ permalink: /newsite/blog/preventive-maintenance-checklist/
 canonical_url: https://www.smartspanner.com/blog/preventive-maintenance-checklist/
 title: Preventive maintenance checklist and template
 description: Build a preventive maintenance checklist for one machine, with daily, weekly, monthly and annual examples and a record of what to do with failed items.
-image: /assets/img/features/checklists-thumb.webp
+image: /newsite/screens/templates.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

@@ -4,7 +4,7 @@ permalink: /newsite/blog/iot-condition-monitoring-guide/
 canonical_url: https://www.smartspanner.com/blog/iot-condition-monitoring-guide/
 title: IoT condition monitoring for maintenance teams
 description: See how readings travel from a sensor to the maintenance team, which changes to investigate and when a manual reading may be enough.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

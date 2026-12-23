@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintenance-management-software/
 canonical_url: https://www.smartspanner.com/maintenance-management-software/
 sitemap: false
-image: /assets/img/features/dashboard-thumb.webp
+image: /newsite/screens/jobs.webp
 title: Maintenance management software
 description: Know what’s due, who owns it and which work is still waiting for a decision.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /maintenance-scheduling-software/
 - title: Reports
   url: /reporting/
-photo: /assets/img/features/dashboard-thumb.webp
-alt: Maintenance dashboard with outstanding jobs
+photo: /newsite/screens/jobs.webp
+alt: High-priority work orders with assignees, sites, status and due dates
 ---
 ## Start the shift with the exceptions
 

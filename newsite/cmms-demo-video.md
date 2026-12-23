@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/cmms-demo-video/
 canonical_url: https://www.smartspanner.com/cmms-demo-video/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Watch the Smartspanner demo
 description: Follow a maintenance request from the first report through to the completed work order in this recorded demo.
 links:

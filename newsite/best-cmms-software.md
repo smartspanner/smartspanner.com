@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/best-cmms-software/
 canonical_url: https://www.smartspanner.com/best-cmms-software/
 sitemap: false
-image: /assets/img/features/asset-record.png
+image: /newsite/screens/assets.webp
 title: Choosing the best CMMS for your team
 description: Give each supplier the same job. Ask a planner to set it up, a technician to finish it and a manager to find the evidence.
 links:

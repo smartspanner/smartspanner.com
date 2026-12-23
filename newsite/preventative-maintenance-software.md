@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/preventative-maintenance-software/
 canonical_url: https://www.smartspanner.com/preventative-maintenance-software/
 sitemap: false
-image: /newsite/work-order-calendar.webp
+image: /newsite/screens/week.webp
 title: Preventive maintenance software
 description: Set a service interval once. Each time the job comes round, the team can see which machine needs attention and what to do.
 product: true
@@ -16,8 +16,8 @@ links:
   url: /compliance-software/
 - title: Maintenance reports
   url: /reporting/
-photo: /newsite/work-order-calendar.webp
-alt: Work orders on a monthly calendar
+photo: /newsite/screens/week.webp
+alt: Weekly schedule of preventive work, breakdowns and faults
 ---
 ## Turn a service list into a schedule
 

@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/multi-language-cmms-software/
 canonical_url: https://www.smartspanner.com/multi-language-cmms-software/
 sitemap: false
-image: /newsite/work-order.webp
+image: /newsite/screens/job.webp
 title: Maintenance in multiple languages
 description: Let technicians read maintenance information in their chosen language while your team maintains one original record.
 product: true
@@ -14,8 +14,8 @@ links:
   url: /maintenance-procedure-software/
 - title: Multiple sites
   url: /multi-site-maintenance-software/
-photo: /newsite/work-order.webp
-alt: Work order showing the assigned technician, instructions and checklist
+photo: /newsite/screens/job.webp
+alt: High-priority work order for a mixer fault with an assignee and due date
 ---
 ## Write the procedure once
 

@@ -4,7 +4,7 @@ permalink: /newsite/blog/facility-maintenance-guide/
 canonical_url: https://www.smartspanner.com/blog/facility-maintenance-guide/
 title: A guide to facilities maintenance
 description: Plan repairs, recurring inspections and contractor visits across buildings. See how to organise records by site and follow up outstanding work.
-image: /newsite/asset-record.webp
+image: /newsite/screens/assets.webp
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false

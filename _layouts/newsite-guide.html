@@ -8,7 +8,11 @@ layout: newsite
     <p>{{ page.intro | default: page.description | escape }}</p>
     {% if page.product %}{% include newsite/actions.html %}{% endif %}
   </div>
-  {% if page.photo %}<img src="{{ page.photo | relative_url }}" alt="{{ page.alt | escape }}" fetchpriority="high">{% endif %}
+  {% if page.photo %}
+    {% if page.photo contains '/newsite/screens/' %}<a class="job-preview" href="{{ page.photo | relative_url }}" aria-label="View full size — {{ page.alt | escape }}">{% endif %}
+    <img src="{{ page.photo | relative_url }}" alt="{{ page.alt | escape }}" fetchpriority="high">
+    {% if page.photo contains '/newsite/screens/' %}</a>{% endif %}
+  {% endif %}
 </section>
 <section class="guide-body">
   <article class="guide-copy">{{ content }}</article>

@@ -4,7 +4,9 @@ permalink: /newsite/blog/maintenance-kpis/
 canonical_url: https://www.smartspanner.com/blog/maintenance-kpis/
 title: Maintenance KPIs and how to calculate them
 description: Calculate MTBF, MTTR, downtime and planned maintenance completion. Use a worked example to decide which repairs to investigate first.
-image: /assets/img/features/dashboard-thumb.webp
+image: /newsite/screens/pm.webp
+photo: /newsite/screens/pm.webp
+alt: Preventive maintenance completed on time by month and site
 parent: Maintenance guides
 parent_url: /blog/
 sitemap: false
