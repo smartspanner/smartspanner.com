@@ -34,7 +34,7 @@ function showView(name) {
 }
 
 function resetLayout() {
-  showView(narrow.matches ? 'mobile' : 'asset')
+  showView(narrow.matches ? 'mobile' : controls.firstElementChild.dataset.view)
 }
 
 // The picture element selects the initial download before the script runs.
