@@ -23,6 +23,12 @@ alt: Work order checklist showing a failed signal check and a follow-up inspecti
 
 Choose a response that suits the check. A condition question may need a comment or photograph. A reading needs a value the next engineer can compare.
 
+{% include newsite/mobile-example.html
+  screen="lighting-checklist"
+  heading="Which light failed?"
+  text="The light at reception passed. The one by the east stairwell failed. Add a note or photo to that fitting so the next engineer knows exactly where to look."
+  alt="Emergency lighting checklist on a phone showing four of twelve checks recorded" %}
+
 ## Follow up a failed item
 
 Set a negative response to flag a finding or raise a work order. Assign the repair and track it separately so finishing an inspection doesn’t hide an outstanding fault.

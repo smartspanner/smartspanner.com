@@ -1,0 +1,10 @@
+{% assign screenshot = '/newsite/screens/mobile-' | append: include.screen | append: '.webp' | relative_url %}
+<section class="mobile-example" id="mobile-{{ include.screen }}">
+  <div>
+    <h2>{{ include.heading | escape }}</h2>
+    <p>{{ include.text | escape }}</p>
+  </div>
+  <a class="job-preview" href="{{ screenshot }}" aria-label="View full size — {{ include.alt | escape }}">
+    <img src="{{ screenshot }}" alt="{{ include.alt | escape }}" width="921" height="2000" loading="lazy">
+  </a>
+</section>
