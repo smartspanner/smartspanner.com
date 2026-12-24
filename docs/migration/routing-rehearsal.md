@@ -55,3 +55,50 @@ The audit loads sitemap pages and four deliberately unindexed routes in Chromium
 The December 2026 run covered 84 routes at both widths. Eight tables previously failed keyboard access on mobile. The repeat run with axe-core 4.10.3 reported zero violations. Deferring the two inactive homepage photos saved about 206 KB of initial requests at both widths. The separate browser test exercises keyboard interaction, trial link destinations, contact links, on-demand photos and mocked form submissions.
 
 Before launch, test with a screen reader and real touch devices, check third-party video playback and measure performance on the staged host. Automated checks cannot establish full accessibility conformance or live delivery.
+
+## Rehearse cutover and rollback privately
+
+Use the commit that corresponds to the deployed site as the baseline. Verify its
+identity in the deployment history first. For a dry run, the example uses the
+local origin/main reference. Run from the repository root in Bash.
+
+```bash
+set -euo pipefail
+baseline=$(git rev-parse origin/main)
+echo "Baseline $baseline"
+candidate=$(sh _tests/build-candidate.sh | tail -1)
+test -f "$candidate/index.html"
+dir=$(docker exec websites mktemp -d /tmp/ss-cutover.XXXXXX)
+git archive "$baseline" | docker exec -i websites sh -ec '
+  mkdir "$1/source"
+  tar -xf - -C "$1/source"
+  cd "$1/source"
+  JEKYLL_ENV=production bundle exec jekyll build --destination "$1/baseline"
+' sh "$dir"
+docker cp "$candidate" "websites:$dir/candidate"
+git show HEAD:docs/migration/register.csv | docker exec -i websites sh -c 'cat > "$1/register.csv"' sh "$dir"
+docker exec -i websites python3 - "$dir" < _tests/rehearse-cutover.py
+```
+
+The check starts a separate nginx process on a private Unix socket. It switches
+a temporary symlink between the two builds, checks the candidate sitemap,
+redirect destinations and selected private paths, then compares restored HTTP
+response bodies with the baseline. It leaves the build directories in temporary
+storage for inspection. Keep them private. No requests reach the form services.
+
+The December 2026 rehearsal used origin/main at `91e34f7` as a proxy for the
+live release. All 124 registered paths plus the extra metadata check returned
+identical bodies after rollback. All 80 sitemap URLs resolved. The 26 static
+redirects returned HTTP 200 and passed the separate browser navigation checks.
+
+### Hosting checks still required
+
+- Confirm the live deployment revision and publishing source. Save the current
+  deployment artifact and edge rules. Test restoring both on staging, including
+  cache invalidation. The local symlink test covers files only.
+- Configure permanent HTTP redirects for the 26 aliases. Check the Location
+  header with query parameters on both hostnames. A live non-www request to
+  `/shire-system-alternative/?check=1` lost its query on the way to www.
+- Repeat homepage and pricing checks from a normal visitor connection. The
+  Cloudflare responses from the rehearsal environment were HTTP 403. Verify
+  access before measuring cold and repeat visits on mobile and desktop.
