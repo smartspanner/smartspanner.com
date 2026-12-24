@@ -50,3 +50,18 @@
   .currencies button { flex: 1; padding: 0; min-height: 44px }
 }
 .price-heading a { color: inherit; font-size: 14px }
+.price-unit { font-size: 13px }
+.comparison .plan-features { margin-top: 12px; font-weight: 500 }
+.estimate { margin-top: 22px; background: white; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); font-size: 15px }
+.estimate summary { padding: 14px 20px; cursor: pointer; font-weight: 500 }
+.estimate-body, .estimate output { display: flex; align-items: center; gap: 24px }
+.estimate-body { padding: 4px 20px 20px }
+.estimate input { margin-left: 8px; width: 6em; border: 1px solid var(--muted); border-radius: 4px; padding: 8px; font: inherit; font-size: 16px }
+.estimate output { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.estimate output span { flex: 1; min-width: 0; font-size: 14px; color: var(--copy) }
+.estimate output b { display: block; font-size: 20px; font-weight: 500 }
+@media (max-width: 900px) {
+  .estimate-body, .estimate output { display: grid; gap: 12px }
+  .estimate output span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px }
+  .estimate input { width: 5em }
+}

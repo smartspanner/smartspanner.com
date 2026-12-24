@@ -43,6 +43,15 @@ image: /newsite/screens/assets.webp
       {% endfor %}
     </div>
   </div>
+  <details class="estimate" hidden>
+    <summary>Estimate your team’s monthly cost (ex VAT)</summary>
+    <div class="estimate-body">
+      <label>Number of users
+        <input type="text" inputmode="numeric" id="users" value="5" autocomplete="off">
+      </label>
+      <output for="users" aria-live="polite" aria-atomic="true"></output>
+    </div>
+  </details>
   <div class="examples">
     {% for plan in pricing.plans %}
     <div>
@@ -50,9 +59,12 @@ image: /newsite/screens/assets.webp
       <strong aria-live="polite" aria-atomic="true">
         {% for code in currencies %}
           {% assign key = code | downcase %}
-          <b data-price="{{ code }}"{% unless forloop.first %} hidden{% endunless %}><span>{{ symbols[forloop.index0] }}</span>{% if forloop.first %}{{ plan.price }}{% else %}{{ plan.price | times: pricing.exchange_rates[key] | divided_by: pricing.exchange_rates.gbp | ceil }}{% endif %}</b>
+          {% assign rate = plan.price %}
+          {% unless forloop.first %}{% assign rate = plan.price | times: pricing.exchange_rates[key] | divided_by: pricing.exchange_rates.gbp | ceil %}{% endunless %}
+          <b data-price="{{ code }}" data-rate="{{ rate }}" data-plan="{{ plan.name }}"{% unless forloop.first %} hidden{% endunless %}><span>{{ symbols[forloop.index0] }}</span>{{ rate }}</b>
         {% endfor %}
       </strong>
+      <span class="price-unit">per user per month, ex VAT</span>
       <a class="ss-demo" data-ss-form-type="trial_signup" href="{{ site.signup_url }}">Start free trial</a>
       <div class="comparison">
         {% if forloop.first %}
@@ -77,6 +89,7 @@ image: /newsite/screens/assets.webp
         {% endfor %}
         {% endif %}
         </ul>
+        <a class="plan-features" href="{{ '/newsite/all-features/' | relative_url }}?plan={{ plan.name | url_encode }}">See all {{ plan.name }} features →</a>
       </div>
     </div>
     {% endfor %}
@@ -91,6 +104,29 @@ image: /newsite/screens/assets.webp
 </section>
 <script>
   const currencies = document.querySelector('.currencies');
+  const estimate = document.querySelector('.estimate');
+  const users = estimate.querySelector('input');
+  const totals = estimate.querySelector('output');
+  function updateEstimate() {
+    const count = users.value.trim();
+    if (!/^[0-9]+$/.test(count) || !Number.isSafeInteger(Number(count)) || Number(count) < 1) {
+      totals.textContent = 'Enter a whole number of users, starting at 1.';
+      return;
+    }
+    const prices = document.querySelectorAll('[data-price]:not([hidden])');
+    totals.replaceChildren();
+    for (const price of prices) {
+      const row = document.createElement('span');
+      const cost = document.createElement('b');
+      const amount = BigInt(count) * BigInt(price.dataset.rate);
+      cost.textContent = price.querySelector('span').textContent + amount.toLocaleString('en-GB');
+      row.append(price.dataset.plan, cost);
+      totals.append(row);
+    }
+  }
+  users.addEventListener('input', updateEstimate);
+  estimate.addEventListener('toggle', updateEstimate);
+  estimate.hidden = false;
   currencies.addEventListener('click', event => {
     const code = event.target.dataset.code;
     if (!code) return;
@@ -100,6 +136,7 @@ image: /newsite/screens/assets.webp
     document.querySelectorAll('[data-price]').forEach(price => {
       price.hidden = price.dataset.price !== code;
     });
+    if (estimate.open) updateEstimate();
   });
   currencies.hidden = false;
   const requestedCurrency = new URLSearchParams(location.search).get('currency');

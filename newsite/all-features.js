@@ -41,6 +41,8 @@
   });
   search.addEventListener('input', filter);
   plan.addEventListener('change', filter);
+  const requestedPlan = new URLSearchParams(location.search).get('plan');
+  if (tiers.includes(requestedPlan)) plan.value = requestedPlan;
   root.querySelector('.catalogue-tools').hidden = false;
   filter();
 })();
