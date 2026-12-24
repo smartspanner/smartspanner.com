@@ -3,9 +3,11 @@ layout: newsite-guide
 permalink: /newsite/risk-assessment-software/
 canonical_url: https://www.smartspanner.com/risk-assessment-software/
 sitemap: false
-image: /newsite/screens/assets.webp
+image: /newsite/screens/risk-assessment.webp
+photo: /newsite/screens/risk-assessment.webp
+alt: Work order 2003 showing a stop-work warning because the hydraulic press ram support is missing
 title: Maintenance risk assessments
-description: Keep a record of the risks involved in a maintenance task and the controls your team has agreed.
+description: Record hazards and controls on the work order. See which assessments need approval and which jobs are marked “Stop work”.
 product: true
 parent: Features
 parent_url: /features/
@@ -17,13 +19,17 @@ links:
 - title: Fire risk assessments
   url: /fire-risk-assessment-software/
 ---
-## What makes this job different?
+## See why a job is on hold
 
-Two conveyors need the same repair. One is in a quiet workshop. The other crosses a busy dispatch area shared by drivers and warehouse staff. The repair instructions may be identical, but the people affected by the work are different.
+At Oiltech Bearings, the team planned to service a hydraulic press. The specified ram support was missing. Anyone opening the risk assessment on work order 2003 can see the warning and the reason the job is on hold pending engineering review.
 
-## Record the decisions behind the job
+The assessment records who could be harmed, the hazards and the controls. Open the history to compare it with the previous assessment.
 
-Describe the task and location, who could be affected and what controls the team has agreed. When the job comes round again, the person reviewing the assessment can see which conditions informed those decisions.
+## Find assessments across sites
+
+Search by work order, asset, title or site. Filter by status to find jobs awaiting approval or marked “Stop work”. The register shows the residual risk and who last updated each assessment. You can also print a PDF.
+
+{% include newsite/guide-screen.html screen="risk-register" alt="Risk assessment register showing work order 2003 marked Stop work with high residual risk and two jobs awaiting approval" %}
 
 ## Which plan?
 
