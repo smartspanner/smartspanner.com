@@ -1,0 +1,13 @@
+<div class="guide-summary regional-prices">
+  <h2>Monthly prices in {{ page.currency }}</h2>
+  <p>Per user, excluding tax</p>
+  <dl>
+    {% for plan in site.data.pricing.plans %}
+    <div>
+      <dt>{{ plan.name }}</dt>
+      <dd>{{ page.symbol }}{% include newsite/plan-rate.html price=plan.price currency=page.currency %}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+  <a href="{{ '/newsite/pricing/' | relative_url }}?currency={{ page.currency }}">Compare plans in {{ page.currency }} →</a>
+</div>

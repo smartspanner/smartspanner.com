@@ -58,9 +58,7 @@ image: /newsite/screens/assets.webp
       <h2>{{ plan.name }}</h2>
       <strong aria-live="polite" aria-atomic="true">
         {% for code in currencies %}
-          {% assign key = code | downcase %}
-          {% assign rate = plan.price %}
-          {% unless forloop.first %}{% assign rate = plan.price | times: pricing.exchange_rates[key] | divided_by: pricing.exchange_rates.gbp | ceil %}{% endunless %}
+          {% capture rate %}{% include newsite/plan-rate.html price=plan.price currency=code %}{% endcapture %}
           <b data-price="{{ code }}" data-rate="{{ rate }}" data-plan="{{ plan.name }}"{% unless forloop.first %} hidden{% endunless %}><span>{{ symbols[forloop.index0] }}</span>{{ rate }}</b>
         {% endfor %}
       </strong>

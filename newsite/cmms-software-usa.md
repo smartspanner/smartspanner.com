@@ -7,6 +7,7 @@ image: /newsite/screens/assets.webp
 title: CMMS software for the United States
 description: A facilities team covering several buildings can record each contractor visit against the right unit and keep the service report with it.
 currency: USD
+symbol: US$
 links:
 - title: See a practical example
   url: /facility-management-software/
@@ -19,9 +20,9 @@ links:
 
 Use a separate asset record for each air handling unit. When a contractor sends a service report, attach it to the correct job. The next facilities manager can see what was done without looking through the previous manager’s email.
 
-## Pricing in USD
+## Support and billing
 
-[Compare monthly prices in US dollars](/pricing/?currency=USD) for each user. Every plan includes UK support and initial training for one administrator. Confirm local taxes and billing arrangements when you request a quote.
+Every plan includes UK support and initial training for one administrator. Confirm local taxes and billing arrangements when you request a quote.
 
 ## Arrange a walkthrough
 

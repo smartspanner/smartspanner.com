@@ -3,7 +3,9 @@ layout: newsite-guide
 permalink: /newsite/shire-system-alternative/
 canonical_url: https://www.smartspanner.com/shire-system-alternative/
 sitemap: false
-image: /newsite/screens/assets.webp
+image: /newsite/screens/permit-to-work.webp
+photo: /newsite/screens/permit-to-work.webp
+alt: Smartspanner — Draft permit for ultrasonic washer 04 linked to work order 2064 with proposed access from 15:00 to 19:00
 title: Smartspanner as a ShireSystem alternative
 description: Compare how your maintenance team would plan a shutdown, document permits and account for work left open.
 heading: Comparing ShireSystem and Smartspanner

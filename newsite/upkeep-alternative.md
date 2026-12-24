@@ -3,7 +3,9 @@ layout: newsite-guide
 permalink: /newsite/upkeep-alternative/
 canonical_url: https://www.smartspanner.com/upkeep-alternative/
 sitemap: false
-image: /newsite/screens/assets.webp
+image: /newsite/screens/mobile-record.webp
+photo: /newsite/screens/mobile-record.webp
+alt: Smartspanner — Mobile asset record with a parts washer photo, model and links to work orders and spares
 title: Smartspanner as an UpKeep alternative
 description: Follow a fault from the person who reports it to the person who picks it up on the next shift.
 heading: Comparing UpKeep and Smartspanner

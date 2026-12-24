@@ -147,3 +147,19 @@ test('preview product guides cover the catalogue and link to retained destinatio
     if (name === 'llms-full.txt') for (const feature of features) assert.ok(guide.includes(feature), feature);
   }
 });
+
+test('regional guides show the same three monthly rates as the pricing page', () => {
+  const pricing = read('pricing');
+  for (const [region, code, symbol] of [
+    ['uk', 'GBP', '£'], ['usa', 'USD', 'US$'], ['australia', 'AUD', 'A$'], ['new-zealand', 'NZD', 'NZ$']
+  ]) {
+    const guide = read('cmms-software-' + region);
+    const prices = [...pricing.matchAll(new RegExp('data-price="' + code + '" data-rate="(\\d+)" data-plan="([^"]+)"', 'g'))];
+    assert.equal(prices.length, 3);
+    for (const [, rate, plan] of prices) {
+      assert.ok(guide.includes('<dt>' + plan + '</dt>'), plan);
+      assert.ok(guide.includes('<dd>' + symbol + rate + '</dd>'), region);
+    }
+    assert.ok(guide.includes('/newsite/pricing/?currency=' + code));
+  }
+});

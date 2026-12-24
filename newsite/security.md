@@ -7,6 +7,7 @@ image: /newsite/screens/assets.webp
 title: Security and hosting
 description: Control who can access each site and add a second sign-in check on every plan. See how Smartspanner handles updates, backups and exports.
 no_sales: true
+site_access_example: true
 links:
 - title: Privacy policy
   url: /privacy-policy/
@@ -21,7 +22,7 @@ links:
 
 Multi-factor authentication (MFA) is included on every plan. It adds a second check at sign-in to help protect your account if someone learns your password.
 
-For organisations with several sites, administrators can give each person access to the locations they work at. Review those permissions when people move between teams.
+Administrators choose which sites each person can access. If an engineer moves from the foundry to the warehouse, review both sites so they keep only the access they need.
 
 ## Hosting and backups
 

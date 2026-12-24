@@ -1,0 +1,7 @@
+{%- assign key = include.currency | downcase -%}
+{%- assign rates = site.data.pricing.exchange_rates -%}
+{%- if key == 'gbp' -%}
+  {{- include.price -}}
+{%- else -%}
+  {{- include.price | times: rates[key] | divided_by: rates.gbp | ceil -}}
+{%- endif -%}

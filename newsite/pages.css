@@ -338,3 +338,26 @@ main dl, main dd { margin: 0 }
   .api-example label { flex-direction:column; gap:4px; padding:10px 0; font-size:13px }
   #api-json:checked ~ .api-report pre { font-size:11px }
 }
+
+/* Quick reference alongside the guide introduction */
+.guide-summary {
+  width:min(100%, 450px); justify-self:center; padding:clamp(18px, 3vw, 32px);
+  border:1px solid #393b3e; background:#1b1d1f; border-radius:10px;
+}
+.guide-summary :is(h2,caption) { font-size:20px; font-weight:500; color:white; text-align:left }
+.regional-prices p { margin:6px 0 0; font-size:14px }
+.regional-prices dl { margin:20px 0 }
+.regional-prices dl div { display:flex; align-items:center; justify-content:space-between; border-top:1px solid #393b3e; padding:10px 0 }
+.regional-prices dd { margin:0; color:white; font-size:20px; font-variant-numeric:tabular-nums }
+.guide-head .regional-prices a { color:var(--amber); font-size:14px }
+.site-access table { width:100%; border-collapse:collapse; font-size:14px }
+.site-access caption { padding-bottom:14px }
+.site-access :is(th,td) { padding:12px 0; font-weight:400; text-align:center }
+.site-access th[scope=row] { text-align:left; color:white; padding-right:8px }
+.site-access th[scope=col] { padding-inline:5px }
+.site-access tbody tr { border-top:1px solid #393b3e }
+@media (max-width: 400px), (min-width:761px) and (max-width:960px) {
+  .site-access { padding:12px }
+  .site-access table { font-size:12px }
+  .site-access th[scope=col] { padding-inline:3px }
+}

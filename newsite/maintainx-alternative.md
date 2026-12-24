@@ -3,7 +3,9 @@ layout: newsite-guide
 permalink: /newsite/maintainx-alternative/
 canonical_url: https://www.smartspanner.com/maintainx-alternative/
 sitemap: false
-image: /newsite/screens/assets.webp
+image: /newsite/screens/checklist.webp
+photo: /newsite/screens/checklist.webp
+alt: Smartspanner — Work order checklist showing a failed signal check and a follow-up inspection still to complete
 title: Smartspanner as a MaintainX alternative
 description: What happens when an inspection fails? Compare the steps from the first negative response to the completed repair.
 heading: Comparing MaintainX and Smartspanner

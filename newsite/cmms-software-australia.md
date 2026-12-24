@@ -7,6 +7,7 @@ image: /newsite/screens/assets.webp
 title: CMMS software for Australia
 description: Before sending an engineer to a remote pump station, check earlier readings, open repairs and the spares held at the site.
 currency: AUD
+symbol: A$
 links:
 - title: See a practical example
   url: /energy-and-resources-maintenance/
@@ -19,9 +20,9 @@ links:
 
 Check the site calendar for other work due while the engineer is there. Confirm the parts available on site and who will be available to meet them. After the visit, log the readings against the pump for comparison next time.
 
-## Pricing in AUD
+## Support and billing
 
-[Compare monthly prices in Australian dollars](/pricing/?currency=AUD) for each user. Every plan includes UK support and initial training for one administrator. Confirm local taxes and billing arrangements when you request a quote.
+Every plan includes UK support and initial training for one administrator. Confirm local taxes and billing arrangements when you request a quote.
 
 ## Arrange a walkthrough
 
