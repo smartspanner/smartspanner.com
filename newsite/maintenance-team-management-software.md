@@ -3,7 +3,7 @@ layout: newsite-guide
 permalink: /newsite/maintenance-team-management-software/
 canonical_url: https://www.smartspanner.com/maintenance-team-management-software/
 sitemap: false
-image: /newsite/screens/jobs.webp
+image: /newsite/screens/team-assignment.webp
 title: Maintenance team assignments
 description: Send a job to the right trade or shift when you know who can handle it but not yet which engineer is free.
 product: true
@@ -14,16 +14,20 @@ links:
   url: /work-order-management-software/
 - title: Multi-site access
   url: /multi-site-maintenance-software/
-photo: /newsite/screens/jobs.webp
-alt: High-priority work orders with assignees, sites, status and due dates
+photo: /newsite/screens/team-assignment.webp
+alt: Six work orders filtered by Electrical, with three assigned to the team and three to individual technicians
 ---
-## Assign the trade first
+## Assign the job to a team first
 
-A fault arrives before handover. Assign it to the electrical team so the incoming shift can see it. Add the asset, due date and the operator’s description.
+A coolant pump relay cuts out under load just before handover. The supervisor assigns work order 1974 to Electrical. Once the incoming shift knows who is available, the supervisor can assign a technician on the same work order.
 
-## Name the person doing the work
+Filter the work order list by Electrical to see which jobs still need a technician and which already have someone assigned.
 
-When the supervisor knows who is available, assign the technician. The team and individual have different roles on the same job. You don’t need to create a second work order.
+## See who belongs to each team
+
+Oiltech Bearings has four teams covering Electrical, Facilities, Instrumentation and Mechanical work. Each team has a description and a list of members. A technician who works across trades can belong to more than one team.
+
+{% include newsite/guide-screen.html screen="teams" alt="Oiltech’s four maintenance teams, showing responsibilities, members and active status" %}
 
 ## Which plan?
 
