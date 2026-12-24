@@ -97,7 +97,8 @@ groups:
     </ul>
   </div>
   <a class="feature-screen" href="{{ group.screen | relative_url }}" aria-label="View full size — {{ group.alt }}">
-    <img src="{{ group.screen | relative_url }}" alt="{{ group.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+    {% assign size = site.data.guide_images[group.screen] %}
+    <img src="{{ group.screen | relative_url }}" width="{{ size[0] }}" height="{{ size[1] }}" alt="{{ group.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
   </a>
 </section>
 {% endfor %}

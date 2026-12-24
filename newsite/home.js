@@ -58,11 +58,17 @@ overview.addEventListener('click', event => {
 })
 dialog.addEventListener('close', () => player.removeAttribute('src'))
 
-const practicePhotos = document.querySelectorAll('.practice-photos img')
+const practicePhotos = document.querySelector('.practice-photos')
 for (const question of document.querySelectorAll('.practice details')) {
   question.addEventListener('toggle', () => {
     if (!question.open) return
-    for (const photo of practicePhotos) {
+    const selected = document.getElementById(question.dataset.photo)
+    if (selected instanceof HTMLTemplateElement) {
+      const photo = selected.content.querySelector('img')
+      photo.id = selected.id
+      selected.replaceWith(photo)
+    }
+    for (const photo of practicePhotos.querySelectorAll('img')) {
       photo.setAttribute('aria-hidden', String(photo.id !== question.dataset.photo))
     }
   })

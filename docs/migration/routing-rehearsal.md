@@ -41,3 +41,17 @@ node _tests/candidate-browser.mjs "$SITE_OUTPUT"
 ```
 
 The browser test serves the candidate from disk, mocks submissions and blocks external requests. Browser redirects preserve query strings and fragments with JavaScript enabled. HTTP status codes, host redirects, live delivery and rollback still need verification on a controlled host. A normal Jekyll build does not promote the candidate.
+
+## Accessibility and page weight
+
+Set AXE_PATH to the installed axe-core browser bundle (axe.min.js). Use the same SITE_OUTPUT and PLAYWRIGHT_MODULE as the candidate checks above.
+
+```bash
+node _tests/candidate-audit.mjs "$SITE_OUTPUT" > /tmp/smartspanner-audit.jsonl
+```
+
+The audit loads sitemap pages and four deliberately unindexed routes in Chromium at 320 and 1440 pixels. It checks headings, document overflow, page titles, descriptions, canonical URLs, indexing, local resources and JSON-LD parsing. It runs automated WCAG A and AA checks with axe-core. The byte counts are uncompressed local resources requested during initial rendering. They vary with browser lazy loading and do not measure production network speed.
+
+The December 2026 run covered 84 routes at both widths. Eight tables previously failed keyboard access on mobile. The repeat run with axe-core 4.10.3 reported zero violations. Deferring the two inactive homepage photos saved about 206 KB of initial requests at both widths. The separate browser test exercises keyboard interaction, trial link destinations, contact links, on-demand photos and mocked form submissions.
+
+Before launch, test with a screen reader and real touch devices, check third-party video playback and measure performance on the staged host. Automated checks cannot establish full accessibility conformance or live delivery.

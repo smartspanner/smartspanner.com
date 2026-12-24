@@ -29,6 +29,49 @@ try {
     ['demo_request','guide_download','checklist_download'].includes(x[1])).map(x => x[1]));
   await page.goto(origin+'/');
   await page.click('#cookie-banner [data-cookie-action="accept"]');
+  // Follow the public entry points without opening the external signup service.
+  for (const width of [1440,320]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto(origin+'/');
+    const trial = page.locator('main [data-ss-form-type="trial_signup"]').first();
+    assert.equal(await trial.getAttribute('href'),'https://app.smartspanner.com/signup');
+    if (width === 320) {
+      await page.focus('.ss-menu');
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      assert.ok(await page.locator('#ss-navigation summary:focus').count());
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#ss-navigation details[open]').count(),0);
+      await page.keyboard.press('Escape');
+      assert.ok(await page.locator('.ss-menu:focus').count());
+    }
+    assert.equal(await page.locator('.practice-photos img').count(),1);
+    for (const id of ['machine','building','inspection']) {
+      await page.click('[data-photo="'+id+'"] summary');
+      await page.waitForFunction(id => {
+        const image = document.querySelector('.practice-photos img[aria-hidden=false]');
+        return image?.id === id && image.naturalWidth > 0;
+      },id);
+    }
+    await page.locator('main a[href="/book-a-demo/"]').first().click();
+    await page.waitForSelector('#demo-request');
+    if (width === 320) await page.locator('.ss-directory summary').last().click();
+    await page.click('.ss-directory a[href="/contact/"]');
+    for (const href of ['tel:+441913001217','mailto:sales@smartspanner.com','mailto:support@smartspanner.com']) {
+      await page.waitForSelector('main a[href="'+href+'"]');
+    }
+    assert.deepEqual(await events(),[]);
+  }
+  await page.goto(origin+'/blog/cmms-benefits/');
+  const table = page.locator('.guide-copy table').first();
+  await page.waitForSelector('.guide-copy table[tabindex="0"]');
+  await table.focus();
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(()=>document.querySelector('.guide-copy table').scrollLeft>0);
+  await page.setViewportSize({width:1440,height:900});
+  await page.waitForSelector('.guide-copy table[tabindex="0"]',{state:'detached'});
+  console.log('Keyboard, image loading and buyer journeys passed');
   for (const [slug, target, type] of [
     ['book-a-demo','book-a-demo-thank-you','demo_request'],
     ['maintenance-compliance-software','maintenance-compliance-software/thank-you','checklist_download'],

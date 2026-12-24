@@ -13,12 +13,27 @@ layout: newsite
   {% if page.integration_example %}{% include newsite/integration-example.html %}{% endif %}
   {% if page.photo %}
     {% if page.photo contains '/newsite/screens/' %}<a class="job-preview" href="{{ page.photo | relative_url }}" aria-label="View full size — {{ page.alt | escape }}">{% endif %}
-    <img src="{{ page.photo | relative_url }}" alt="{{ page.alt | escape }}" fetchpriority="high">
+    {% assign size = site.data.guide_images[page.photo] %}
+    <img src="{{ page.photo | relative_url }}" width="{{ size[0] }}" height="{{ size[1] }}" alt="{{ page.alt | escape }}" fetchpriority="high">
     {% if page.photo contains '/newsite/screens/' %}</a>{% endif %}
   {% endif %}
 </section>
 <section class="guide-body">
   <article class="guide-copy">{{ content }}</article>
+  {% if content contains '<table' %}
+  <script>
+    // Make wide tables reachable by keyboard only while they need scrolling.
+    (() => {
+      const observer = new ResizeObserver(entries => {
+        for (const {target} of entries) {
+          if (target.scrollWidth > target.clientWidth) target.tabIndex = 0
+          else target.removeAttribute('tabindex')
+        }
+      })
+      document.querySelectorAll('.guide-copy table').forEach(table => observer.observe(table))
+    })()
+  </script>
+  {% endif %}
   <aside>
     <h2>{{ page.aside | default: 'Explore further' }}</h2>
     {% for item in page.links %}
