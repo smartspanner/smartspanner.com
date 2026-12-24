@@ -105,6 +105,7 @@ try {
     const intro = await demo.locator('.check-intro').boundingBox();
     const card = await demo.locator('.check-demo').boundingBox();
     assert.ok(card.width <= 620);
+    assert.ok(card.height < (width === 320 ? 510 : 440));
     assert.ok(width === 320 ? intro.y + intro.height <= card.y : intro.x + intro.width <= card.x);
     const layout = () => demo.evaluate(el => {
       const panel = el.querySelector('.check-demo');
@@ -119,10 +120,11 @@ try {
     await checkLayout();
     assert.equal(await demo.locator('textarea:visible').count(),0);
     assert.ok((await demo.locator('img').boundingBox()).width > 200);
-    if (width !== 320) {
+    {
       await demo.locator('input[type=file]').setInputFiles(path.join(root,'pump-seal.webp'));
       await demo.locator('[data-complete]:enabled').waitFor();
       assert.ok((await demo.locator('img').getAttribute('src')).startsWith('blob:'));
+      await checkLayout();
     }
     await demo.locator('[data-complete]').click();
     await checkLayout();
