@@ -1,0 +1,24 @@
+<fieldset class="api-example">
+  <legend>Choose an example report format</legend>
+  <input type="radio" name="format" id="api-chart" checked>
+  <label for="api-chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21v-8h4v8zm7 0V8h4v13zm7 0V3h4v18z"/></svg>Power BI</label>
+  <input type="radio" name="format" id="api-table">
+  <label for="api-table"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M11 9v11"/></svg>Excel</label>
+  <input type="radio" name="format" id="api-json">
+  <label for="api-json"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>JSON</label>
+  <div class="api-report">
+    <h2>Overdue work orders</h2>
+    <div class="api-bars">
+      {% for row in page.sites %}
+      <div>{{ row.site }}<span style="width:{{ row.overdue | times: 10 }}%"></span>{{ row.overdue }}</div>
+      {% endfor %}
+    </div>
+    <table><thead><tr><th>Site</th><th>Overdue</th></tr></thead>
+      <tbody>{% for row in page.sites %}<tr><td>{{ row.site }}</td><td>{{ row.overdue }}</td></tr>{% endfor %}</tbody>
+    </table>
+    <pre>[{% for row in page.sites %}
+  {{ row | jsonify | escape }}{% unless forloop.last %},{% endunless %}{% endfor %}
+]</pre>
+    <small>Illustrative report · Sample data</small>
+  </div>
+</fieldset>

@@ -306,3 +306,36 @@ main dl, main dd { margin: 0 }
   .guide-copy .mobile-example { grid-template-columns: minmax(0, 1fr) }
   .mobile-example .job-preview { width: min(220px, 100%); justify-self: center }
 }
+
+/* One example report, three views */
+.api-example {
+  position:relative; min-width:0; width:100%; max-width:490px; margin:0 auto; padding:0;
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); border:1px solid #393b3e;
+  border-radius:10px; background:#1b1d1f; font-size:14px;
+}
+.api-example :is(legend,input) { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+.api-example label {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:16px 0; cursor:pointer; border-bottom:2px solid transparent;
+}
+.api-example svg { width:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round }
+.api-example input:checked + label { color:var(--amber); border-color:currentColor }
+.api-example input:focus-visible + label { outline:2px solid white; outline-offset:-4px }
+.api-example label:hover { background:#ffffff08 }
+.api-report { grid-column:1/-1; background:white; color:var(--ink); padding:24px; border-radius:0 0 9px 9px }
+.api-report h2 { font-size:19px; margin-bottom:18px }
+.api-report small { display:block; margin-top:18px; color:var(--copy) }
+.api-report :is(.api-bars,table,pre) { display:none; margin:0; width:100%; min-height:130px }
+#api-chart:checked ~ .api-report .api-bars { display:grid; align-items:center }
+.api-bars div { display:grid; grid-template-columns:6em 1fr 1.4em; gap:8px; align-items:center }
+.api-bars span { height:16px; background:var(--amber); border-radius:0 3px 3px 0 }
+#api-table:checked ~ .api-report table { display:table; border-collapse:collapse; text-align:left }
+.api-report :is(th,td) { border-bottom:1px solid var(--rule); padding-inline:8px }
+.api-report th { background:var(--surface) }
+.api-report :is(th,td):last-child { text-align:right }
+#api-json:checked ~ .api-report pre { display:block; font-size:13px; line-height:2; white-space:pre-wrap; overflow-wrap:anywhere }
+@media (max-width: 950px) {
+  .api-report { padding:16px }
+  .api-example label { flex-direction:column; gap:4px; padding:10px 0; font-size:13px }
+  #api-json:checked ~ .api-report pre { font-size:11px }
+}

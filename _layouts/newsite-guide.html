@@ -1,13 +1,14 @@
 ---
 layout: newsite
 ---
-<section class="guide-head{% if page.photo %} guide-picture{% endif %}">
+<section class="guide-head{% if page.photo or page.integration_example %} guide-picture{% endif %}">
   <div>
     {% if page.parent %}<a class="back" href="https://www.smartspanner.com{{ page.parent_url }}">← {{ page.parent }}</a>{% endif %}
     <h1>{{ page.heading | default: page.title | escape }}</h1>
     <p>{{ page.intro | default: page.description | escape }}</p>
     {% if page.product %}{% include newsite/actions.html %}{% endif %}
   </div>
+  {% if page.integration_example %}{% include newsite/integration-example.html %}{% endif %}
   {% if page.photo %}
     {% if page.photo contains '/newsite/screens/' %}<a class="job-preview" href="{{ page.photo | relative_url }}" aria-label="View full size — {{ page.alt | escape }}">{% endif %}
     <img src="{{ page.photo | relative_url }}" alt="{{ page.alt | escape }}" fetchpriority="high">
