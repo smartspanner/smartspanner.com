@@ -75,19 +75,19 @@ small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .11em
 .story small::before { content: ''; display: inline-block; background: var(--ink); width: 28px; height: 4px; margin: 0 12px 3px 0 }
 .places, .plans { background: var(--surface) }
 .examples { margin-top: clamp(40px, 4vw, 58px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px) }
-.practice { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px }
+.practice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px }
 .practice a {
   display: grid;
   grid-template-columns: 32% 1fr;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 36px);
-  padding: clamp(16px, 2vw, 30px);
+  gap: clamp(14px, 1.5vw, 22px);
+  padding: clamp(14px, 1.5vw, 22px);
   border-radius: 12px;
   background: white;
   text-decoration: none;
 }
 .practice img { width: 100%; height: auto; border-radius: 9px }
-.practice h3 { font-size: clamp(18px, 1.65vw, 23px) }
+.practice h3 { font-size: clamp(18px, 1.5vw, 21px) }
 .practice p { margin: 14px 0 22px; color: var(--copy); font-size: 15px }
 .practice span { display: inline-flex; gap: 10px; align-items: center; font-weight: 500; font-size: 14px }
 .practice span::before {
@@ -98,9 +98,9 @@ small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .11em
   background: var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13 10L24 17L13 24Z'/%3E%3C/svg%3E") center/contain;
 }
 .practice a:hover span { text-decoration: underline; text-underline-offset: 4px }
-@media (max-width: 930px) {
+@media (max-width: 1020px) {
   .practice { grid-template-columns: 1fr; gap: 18px; margin-top: 30px }
-  .practice a { grid-template-columns: min(32%, 140px) 1fr }
+  .practice a { grid-template-columns: min(32%, 114px) 1fr; gap: 20px }
 }
 @media (max-width: 420px) {
   .practice p { font-size: 14px; line-height: 1.45 }
@@ -192,4 +192,4 @@ html:has(#screenshot[open]) { overflow: hidden }
 #overview.portrait iframe { aspect-ratio: 9 / 16 }
 #overview.portrait form { text-align: left; gap: 12px }
 #overview.portrait h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-#overview .vimeo-link { font-size: 14px }
+#overview .video-link { font-size: 14px }

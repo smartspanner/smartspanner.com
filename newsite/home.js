@@ -55,14 +55,16 @@ for (const link of document.querySelectorAll('a[aria-controls="overview"]')) {
   link.addEventListener('click', event => {
     if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    const portrait = link.hostname === 'vimeo.com'
+    const vimeo = link.hostname === 'vimeo.com'
+    const portrait = link.closest('.practice') !== null
     dialog.classList.toggle('portrait', portrait)
     videoTitle.textContent = player.title = portrait ? link.querySelector('h3').textContent : overviewTitle
-    const directLink = dialog.querySelector('.vimeo-link')
+    const directLink = dialog.querySelector('.video-link')
+    directLink.textContent = vimeo ? 'Open on Vimeo ↗' : 'Open video ↗'
     directLink.hidden = !portrait
     directLink.href = link.href
     dialog.showModal()
-    player.src = portrait
+    player.src = vimeo
       ? 'https://player.vimeo.com/video' + link.pathname + '?dnt=1&autoplay=1'
       : link.href.replace('/play/', '/embed/') + '?autoplay=true'
   })

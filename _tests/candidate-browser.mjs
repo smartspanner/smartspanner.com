@@ -48,16 +48,26 @@ try {
     }
     const player = page.locator('#overview iframe');
     assert.equal(await player.getAttribute('src'), null);
+    const workOrder = page.locator('.practice a').first();
+    await workOrder.click();
+    assert.equal(await player.getAttribute('src'),
+      'https://player.mediadelivery.net/embed/770161/bcce5eaf-8c19-48bd-a919-27106c2bbd50?autoplay=true');
+    assert.equal(await player.getAttribute('title'),'Complete a work order');
+    assert.equal(await page.locator('#overview.portrait .video-link:visible').getAttribute('href'),
+      await workOrder.getAttribute('href'));
+    await page.click('#overview button');
+    await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
     for (const id of ['1218697105','1212778543']) {
       const link = page.locator('.practice a[href="https://vimeo.com/'+id+'"]');
       await link.click();
       assert.equal(await player.getAttribute('src'),'https://player.vimeo.com/video/'+id+'?dnt=1&autoplay=1');
-      assert.equal(await page.locator('#overview .vimeo-link:visible').getAttribute('href'),await link.getAttribute('href'));
+      assert.equal(await page.locator('#overview .video-link:visible').getAttribute('href'),await link.getAttribute('href'));
       assert.equal(await player.getAttribute('title'),await link.locator('h3').textContent());
       await page.keyboard.press('Escape');
       await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
     }
     await page.click('.overview');
+    assert.equal(await page.locator('#overview.portrait').count(),0);
     assert.ok((await player.getAttribute('src')).startsWith('https://player.mediadelivery.net/embed/'));
     await page.click('#overview button');
     await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
