@@ -39,7 +39,7 @@ html:has(.ss-preferences[open]) { overflow: hidden }
   background: transparent;
   border: none;
   padding: 8px 0;
-  font: 500 13px/1.6 var(--ss-font);
+  font: inherit;
   cursor: pointer;
 }
 .ss-choice-actions { display: flex; flex-shrink: 0; gap: 10px; align-items: center }
