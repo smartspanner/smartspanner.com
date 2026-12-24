@@ -268,6 +268,15 @@ main dl, main dd { margin: 0 }
 .guide-copy :is(th,td) { text-align:left; vertical-align:top; min-width:9em; padding:12px; border-bottom:1px solid var(--rule) }
 .guide-copy summary { cursor:pointer; padding:12px 0 }
 .guide-copy blockquote { margin:32px 0; padding-left:22px; border-left:2px solid var(--amber) }
+.guide-body.checklist-guide { grid-template-columns: minmax(0,1fr); gap: 48px }
+.checklist-guide aside { grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); column-gap: 24px }
+.checklist-guide aside h2 { grid-column: 1 / -1 }
+.checklist-guide .guide-copy table { display: table; width: 100%; table-layout: fixed }
+.checklist-guide .guide-copy :is(th,td) { min-width: 0 }
+@media (max-width: 600px) {
+  .checklist-guide .guide-copy table { display: block; table-layout: auto }
+  .checklist-guide .guide-copy :is(th,td) { min-width: 8em }
+}
 .guide-body + .start { background:var(--surface) }
 @media (max-width:760px) {
   .guide-picture, .guide-body { grid-template-columns:minmax(0,1fr); gap:38px }
