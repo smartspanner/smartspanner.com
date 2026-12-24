@@ -7,10 +7,10 @@
   scroll-margin-top: 85px;
 }
 .guide-copy .check-intro h2 { margin: 0 0 14px; max-width: 22ch; font-size: clamp(26px, 2.5vw, 32px) }
-.check-intro p { max-width: 42ch; line-height: 1.6 }
+#check-prompt { max-width: 42ch; line-height: 1.6 }
 @media (max-width: 820px) {
   #try-checklist:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 620px }
-  .guide-copy .check-intro h2, .check-intro p { max-width: none }
+  .guide-copy .check-intro h2, #check-prompt { max-width: none }
 }
 .check-demo {
   background: #171819;
@@ -22,7 +22,17 @@
   min-width: 0;
 }
 #try-checklist [data-alerts] { grid-column: -2 / -1; justify-self: center }
-.check-demo [hidden] { display: none }
+/* Let every step size the same grid area without exposing inactive controls. */
+#check-prompt, .check-stack, .check-content { display:grid; grid-template-columns:minmax(0,1fr) }
+#check-prompt > span, .check-stack > span { grid-area:1 / 1 }
+.check-content > .check-meta { grid-row:1 }
+.check-content > h2 { grid-row:2 }
+.check-content > [data-state="check complete"] { grid-area:3 / 1 }
+.check-content > :is([data-state="check"],[data-state="complete"]) { grid-area:4 / 1 }
+.check-content > :is([data-state="photo"],[data-state="job"],[data-state="alerts"]) { grid-area:3 / 1 / 5 }
+#try-checklist [data-state][hidden] { display:block; visibility:hidden }
+.check-content { grid-template-rows:auto auto max-content auto }
+.check-bar .check-stack { flex:1 }
 .check-demo strong, .check-demo #seal-question { display:block; font-size:17px; color:white; margin:16px 0 10px }
 .check-bar, .check-line, .check-options { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
 .check-bar { color:var(--amber); font-weight:500; margin:-8px 0 12px }
@@ -34,7 +44,8 @@
 .check-demo .secondary { border:1px solid #777 }
 .check-panel { background:#242526; padding:clamp(12px,2vw,20px); border-radius:9px }
 .check-evidence { margin: 12px 0; background:#171819; border-radius:8px; overflow:hidden }
-.check-evidence img { display:block; width:100%; height:auto; aspect-ratio:4/3; max-height: min(36dvh, 310px); object-fit:contain }
+.check-evidence img { display:block; width:100%; height:auto; aspect-ratio:4/3; max-height: min(36svh, 310px); object-fit:contain }
+[data-feedback] { min-height:1.5em }
 .check-meta { color:#c9cacc; font-size:14px; margin:6px 0 }
 .check-panel .check-content h2 { color:white; margin:0 0 8px; font-size:21px }
 .check-line { padding:7px 0; border-bottom:1px solid #48494a }
@@ -57,9 +68,8 @@
 @media(max-width: 500px) {
   .check-options button { padding-inline:4px; font-size:14px }
   .check-options { gap:6px }
-  .check-bar span { flex:1 }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .check-demo [data-state]:not([hidden]) { animation:check-reveal .28s ease-out }
+  .check-content > div[data-state]:not([hidden]) { animation:check-reveal .28s ease-out }
   @keyframes check-reveal { from { opacity:0; transform:translateY(8px) } }
 }

@@ -106,10 +106,17 @@ try {
     const card = await demo.locator('.check-demo').boundingBox();
     assert.ok(card.width <= 620);
     assert.ok(width === 320 ? intro.y + intro.height <= card.y : intro.x + intro.width <= card.x);
+    const layout = () => demo.evaluate(el => {
+      const panel = el.querySelector('.check-demo');
+      return [el.offsetHeight, panel.offsetHeight, panel.offsetTop - el.offsetTop];
+    });
+    const initialLayout = await layout();
+    const checkLayout = async () => assert.deepEqual(await layout(), initialLayout);
     await demo.locator('[data-result=fail]').click();
     assert.match(await prompt.innerText(), /Select Record photo/);
     await page.waitForFunction(() => document.querySelector('#try-checklist img').naturalWidth > 0);
     assert.ok(await demo.locator('img').isVisible());
+    await checkLayout();
     assert.equal(await demo.locator('textarea:visible').count(),0);
     assert.ok((await demo.locator('img').boundingBox()).width > 200);
     if (width !== 320) {
@@ -118,6 +125,7 @@ try {
       assert.ok((await demo.locator('img').getAttribute('src')).startsWith('blob:'));
     }
     await demo.locator('[data-complete]').click();
+    await checkLayout();
     assert.ok(await demo.locator('img').isHidden());
     assert.equal(await demo.locator('.check-line:visible').count(),3);
     assert.equal(await demo.locator('.check-panel button:visible').count(),0);
@@ -127,6 +135,7 @@ try {
     assert.ok(action.y >= completed.y + completed.height);
     assert.ok(Math.abs(action.x + action.width / 2 - completed.x - completed.width / 2) < 1);
     await alertsButton.click();
+    await checkLayout();
     assert.ok(await demo.locator('img').isHidden());
     const alerts = demo.locator('.check-alerts li');
     assert.equal(await alerts.count(),3);
@@ -134,12 +143,14 @@ try {
     assert.equal(await alerts.locator('button').count(),1);
     await alerts.filter({hasText:'Pending'}).getByRole('button',{name:/Raise WO/}).press('Enter');
     assert.equal(await demo.locator('[data-title]').innerText(),'Work order raised');
+    await checkLayout();
     assert.ok(await demo.locator('img').isHidden());
     const description = await demo.locator('[data-description]').textContent();
     assert.ok(description.includes('Step 3') && description.includes('Water dripping from the shaft seal.'));
     assert.ok(description.includes(await demo.locator('#seal-question').textContent()));
     assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth));
     await demo.locator('[data-reset]').click();
+    await checkLayout();
     assert.match(await prompt.innerText(), /Select No · Fail/);
     assert.ok(await demo.locator('img').isHidden());
     assert.ok(await demo.locator('[data-result=fail]').isVisible());

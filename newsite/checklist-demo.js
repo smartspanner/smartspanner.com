@@ -8,34 +8,16 @@
   const file = find('input')
   const question = find('#seal-question').textContent
   find('[data-question]').textContent = question
-  const prompt = find('#check-prompt')
-  const instructions = {
-    check: [...prompt.childNodes],
-    photo: ['Select Record photo to attach the evidence and complete the checklist.'],
-    complete: ['The failed seal check raised an alert. Find it alongside the other checklist results.'],
-    alerts: ['Select Raise WO on the pending pump alert to create a repair job.'],
-    job: ['The repair is now linked to the original inspection. Reset to try again.']
-  }
-  const stages = {
-    check: 'Daily inspection',
-    photo: 'Photo required · Seal leak',
-    complete: 'Checklist complete',
-    alerts: 'Checklist alerts',
-    job: 'Work order raised'
-  }
+  find('[data-description]').textContent =
+    'Daily inspection · Step 3 — ' + question + '\nNo · Failed\n' + find('[data-finding]').textContent
+
   function show(state) {
     if (state === 'photo') photo.src = sample
-    demo.querySelectorAll('[data-state]').forEach(panel => panel.hidden = panel.dataset.state !== state)
-    find('[data-checks]').hidden = state !== 'check' && state !== 'complete'
-    find('[data-alerts]').hidden = state !== 'complete'
-    find('[data-asset]').hidden = state === 'alerts'
-    find('[data-bar]').textContent = state === 'alerts' ? 'Packing hall' :
-      state === 'job' ? 'Repair work' : 'Report the leaking pump seal'
-    prompt.replaceChildren(...instructions[state])
-    find('[data-title]').textContent = stages[state]
+    demo.querySelectorAll('[data-state]').forEach(panel => {
+      panel.hidden = !panel.dataset.state.split(' ').includes(state)
+    })
     const focusTarget = state === 'complete' ? '[data-alerts]' : '[data-title]'
     find(focusTarget).focus({preventScroll:true})
-    if (demo.getBoundingClientRect().top < 0) demo.scrollIntoView({block:'start'})
   }
   let revision = 0
   function attach(url, message) {
@@ -77,10 +59,6 @@
   })
   on('complete', () => show('complete'))
   on('alerts', () => show('alerts'))
-  on('raise', () => {
-    find('[data-description]').textContent =
-      'Daily inspection · Step 3 — ' + question + '\nNo · Failed\n' + find('[data-finding]').textContent
-    show('job')
-  })
+  on('raise', () => show('job'))
   demo.hidden = false
 })()

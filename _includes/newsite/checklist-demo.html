@@ -1,18 +1,34 @@
 <div id="try-checklist" hidden>
   <div class="check-intro">
     <h2>What happens when a check fails?</h2>
-    <p id="check-prompt" aria-live="polite">The pump seal is leaking. Select <strong>No · Fail</strong> to see how the fault becomes a work order.</p>
+    <div id="check-prompt" aria-live="polite">
+      <span data-state="check">The pump seal is leaking. Select <strong>No · Fail</strong> to see how the fault becomes a work order.</span>
+      <span data-state="photo" hidden>Select Record photo to attach the evidence and complete the checklist.</span>
+      <span data-state="complete" hidden>The failed seal check raised an alert. Find it alongside the other checklist results.</span>
+      <span data-state="alerts" hidden>Select Raise WO on the pending pump alert to create a repair job.</span>
+      <span data-state="job" hidden>The repair is now linked to the original inspection. Reset to try again.</span>
+    </div>
   </div>
   <div class="check-demo">
     <div class="check-bar">
-      <span data-bar>Report the leaking pump seal</span>
+      <div class="check-stack">
+        <span data-state="check photo complete">Report the leaking pump seal</span>
+        <span data-state="alerts" hidden>Packing hall</span>
+        <span data-state="job" hidden>Repair work</span>
+      </div>
       <button type="button" data-reset>↺ Reset</button>
     </div>
     <div class="check-panel">
       <div class="check-content">
-        <div class="check-meta" data-asset>Packing hall · Pump P-04</div>
-        <h2 tabindex="-1" data-title>Daily inspection</h2>
-        <div data-checks>
+        <div class="check-meta" data-state="check photo complete job">Packing hall · Pump P-04</div>
+        <h2 tabindex="-1" data-title class="check-stack">
+          <span data-state="check">Daily inspection</span>
+          <span data-state="photo" hidden>Photo required · Seal leak</span>
+          <span data-state="complete" hidden>Checklist complete</span>
+          <span data-state="alerts" hidden>Checklist alerts</span>
+          <span data-state="job" hidden>Work order raised</span>
+        </h2>
+        <div data-state="check complete">
           <div class="check-line">Guard in place <span>✓ Pass</span></div>
           <div class="check-line">No unusual vibration <span>✓ Pass</span></div>
         </div>
@@ -67,6 +83,6 @@
       </div>
     </div>
   </div>
-  <button type="button" data-alerts hidden>See checklist alerts →</button>
+  <button type="button" data-alerts data-state="complete" hidden>See checklist alerts →</button>
 </div>
 <script defer src="{{ site.baseurl }}/newsite/checklist-demo.js"></script>
