@@ -23,7 +23,7 @@ topics:
     <a href="{{ site.baseurl }}/newsite/cmms-demo-video/">Watch the recorded demo →</a>
   </div>
   <div class="demo-panel" id="book">
-    <form id="demo-request" method="dialog" data-ss-form-type="demo_request">
+    <form id="demo-request" {% if site.release_candidate %}class="js-hubspot-demo-form" data-hs-do-not-collect="true" data-lead-type="demo_request" data-hubspot-portal-id="9191859" data-hubspot-form-id="ed9fc0f7-5a44-4ab0-8247-5575594b188d" data-hubspot-redirect="/book-a-demo-thank-you/"{% endif %} method="dialog" data-ss-form-type="demo_request">
       <h2>Request a demo</h2>
       <p>Our UK team will email you to agree a time. Only your first name and email are required.</p>
       <label>First name<input name="FirstName" autocomplete="given-name" required pattern=".*\S.*" maxlength="80"></label>
@@ -69,15 +69,15 @@ topics:
       <input type="hidden" name="Message">
       <p class="demo-privacy"><a href="{{ '/newsite/privacy-policy/' | relative_url }}">How we use your details</a></p>
       <button class="demo-submit" type="submit" disabled>Request a demo</button>
-      <p class="demo-note">Test form · Nothing is sent or saved.</p>
+      {% unless site.release_candidate %}<p class="demo-note">Test form · Nothing is sent or saved.</p>{% endunless %}
       <noscript>Enable JavaScript to try the form.</noscript>
     </form>
-    <div id="demo-result" hidden>
+    {% unless site.release_candidate %}<div id="demo-result" hidden>
       <h2 tabindex="-1">Demo request preview</h2>
       <p>Nothing has been sent. On the live site, our team would email you to confirm a time.</p>
       <dl></dl>
       <button type="button" class="demo-submit">Edit request</button>
-    </div>
+    </div>{% endunless %}
   </div>
 </section>
 <script src="{{ site.baseurl }}/newsite/demo.js" defer></script>

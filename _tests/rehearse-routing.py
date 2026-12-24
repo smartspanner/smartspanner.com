@@ -101,3 +101,30 @@ for error in sorted(errors)[:12]:
     print(error)
 assert not errors, len(errors)
 print('Offline route checks passed. Forms, indexing and HTTP redirects are not live.')
+
+if sys.argv[2:] == ['--candidate']:
+    assert 'js-hubspot-demo-form' in file('/book-a-demo/').read_text()
+    assert 'data-portal-id="9191859"' in file('/maintenance-assessment/').read_text()
+    sitemap = ElementTree.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for route in sorted(pages):
+        html = file(route).read_text()
+        assert 'Forms disabled' not in html and 'Nothing is sent or saved' not in html, route
+        if route in excluded:
+            continue
+        html = html.replace('<meta name="robots" content="noindex, nofollow">', '')
+        assert 'noindex' not in html, route
+        file(route).write_text(html)
+        ElementTree.SubElement(ElementTree.SubElement(sitemap, 'url'), 'loc').text = origin + route
+    ElementTree.ElementTree(sitemap).write(root/'sitemap.xml', encoding='utf-8', xml_declaration=True)
+    for old, new in redirects.items():
+        file(old).write_text(f'''<!doctype html><html lang="en"><meta charset="utf-8">
+<title>Redirecting</title><link rel="canonical" href="{origin}{new}">
+<meta name="robots" content="noindex">
+<script>location.replace("{new}" + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url={new}">
+<a href="{new}">Continue</a></html>''')
+    (root/'redirects.json').write_text(json.dumps({old: origin+new for old,new in redirects.items()}))
+    candidate = out / 'candidate'
+    root.rename(candidate)
+    print('Isolated release candidate with active forms. Use mocked requests only.')
+    print(candidate)

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">
+  {% unless site.release_candidate %}<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">{% endunless %}
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.canonical_url }}">
@@ -20,7 +20,7 @@
   {% include newsite/consent-head.html %}
 </head>
 <body>
-  <header class="ss-header">{% include newsite/logo.html %}<span>Preview · Forms disabled</span></header>
+  <header class="ss-header">{% include newsite/logo.html %}{% unless site.release_candidate %}<span>Preview · Forms disabled</span>{% endunless %}</header>
   {{ content }}
   <footer class="ss-footer"><a href="{{ site.baseurl }}/newsite/privacy-policy/">Privacy</a> · <a href="{{ site.baseurl }}/newsite/terms-of-service/">Terms</a> · <button type="button" class="cookie-settings-button" data-cookie-action="settings" aria-haspopup="dialog">Cookie settings</button></footer>
   {% include newsite/consent.html %}

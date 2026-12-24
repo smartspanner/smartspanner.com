@@ -1,9 +1,20 @@
+{% if site.release_candidate %}
+<form method="dialog" class="resource-preview js-hubspot-lead-form" data-hs-do-not-collect="true"
+  data-hubspot-portal-id="9191859" data-hubspot-form-id="97d7900e-1887-4f57-8ff8-0307aa2e9b25"
+  {% if include.file contains 'CMMS-Vendor-Selection' %}
+  data-lead-type="guide_download" data-hubspot-redirect="/guide-download/" data-lead-gen-name="CMMS Vendor Selection Guide"
+  {% else %}
+  data-lead-type="checklist_download" data-hubspot-redirect="/maintenance-compliance-software/thank-you/" data-lead-gen-name="Audit-Ready Maintenance Checklist"
+  {% endif %}>
+{% else %}
 <form method="dialog" class="resource-preview">
+{% endif %}
   <label>First name<input name="Name" autocomplete="given-name" required></label>
   <label>Email address<input name="Email" type="email" autocomplete="email" required></label>
-  <button type="submit" disabled>{{ include.label }}</button>
-  <p>Test form · Nothing is sent or saved.</p>
+  <button type="submit" {% unless site.release_candidate %}disabled{% endunless %}>{{ include.label }}</button>
+  {% unless site.release_candidate %}<p>Test form · Nothing is sent or saved.</p>{% endunless %}
 </form>
+{% unless site.release_candidate %}
 <p class="resource-result" tabindex="-1" hidden>Preview only · <a href="{{ include.file | relative_url }}">Open the guide</a></p>
 <script>
   (() => {
@@ -19,3 +30,4 @@
     form.querySelector('button').disabled = false;
   })();
 </script>
+{% endunless %}

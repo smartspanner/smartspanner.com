@@ -28,3 +28,16 @@ The script prints the temporary output directory. Review redirects.csv and propo
 - Generate the final sitemap from approved indexable pages. Preserve noindex on the privacy and terms pages, audit assessment, confirmation pages and private resources. Verify shared links, images and the PDF download.
 - Check every legacy address on the actual host, including the non-www ShireSystem address. Inspect status and Location before following redirects. Verify query strings survive, each destination returns 200 and redirects do not chain. Static Jekyll redirects alone do not prove an HTTP 301 or 308.
 - Record the current live release and routing configuration before making changes. Rehearse restoring both on staging. If checks fail after launch, restore the previous release and routing together and repeat the homepage, login, pricing, demo and redirect checks.
+
+## Test the isolated release candidate
+
+Run `sh _tests/build-candidate.sh` from the repository root. The last line names a temporary candidate directory. The script uses a separate configuration overlay and leaves the development output alone. Keep the intermediate build private. Only the final directory has the new root pages, updated sitemap, indexing rules and redirects.
+
+The candidate uses real form endpoints and consent settings. Do not publish it or submit forms manually. Set SITE_OUTPUT to the printed candidate directory and PLAYWRIGHT_MODULE to the installed Playwright module. Run these checks with those variables exported.
+
+```bash
+node --test _tests/site-output.test.cjs
+node _tests/candidate-browser.mjs "$SITE_OUTPUT"
+```
+
+The browser test serves the candidate from disk, mocks submissions and blocks external requests. Browser redirects preserve query strings and fragments with JavaScript enabled. HTTP status codes, host redirects, live delivery and rollback still need verification on a controlled host. A normal Jekyll build does not promote the candidate.

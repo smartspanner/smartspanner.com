@@ -1,8 +1,8 @@
-// Local preview only. Never submit the form or store answers outside this page.
+// Prepare the same brief for the local preview and the release form.
 (() => {
   const form = document.querySelector('#demo-request');
   const result = document.querySelector('#demo-result');
-  const list = result.querySelector('dl');
+  const list = result?.querySelector('dl');
 
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -16,6 +16,7 @@
     ].filter(([, value]) => value);
     // Keep the existing Message and ExpectedUsers fields separate.
     form.elements.Message.value = brief.map(([label, value]) => label + ': ' + value).join('\n');
+    if (!result) return;
     list.replaceChildren();
     for (const [label, value] of [
       ['First name', data.get('FirstName').trim()],
@@ -33,9 +34,9 @@
     form.hidden = true;
     result.hidden = false;
     result.querySelector('h2').focus();
-  });
+  }, true);
 
-  result.querySelector('button').addEventListener('click', () => {
+  result?.querySelector('button').addEventListener('click', () => {
     result.hidden = true;
     form.hidden = false;
     form.elements.FirstName.focus();
