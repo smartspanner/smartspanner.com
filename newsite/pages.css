@@ -324,7 +324,6 @@ main dl, main dd { margin: 0 }
 .api-example label:hover { background:#ffffff08 }
 .api-report { grid-column:1/-1; background:white; color:var(--ink); padding:24px; border-radius:0 0 9px 9px }
 .api-report h2 { font-size:19px; margin-bottom:18px }
-.api-report small { display:block; margin-top:18px; color:var(--copy) }
 .api-report :is(.api-bars,table,pre) { display:none; margin:0; width:100%; min-height:130px }
 #api-chart:checked ~ .api-report .api-bars { display:grid; align-items:center }
 .api-bars div { display:grid; grid-template-columns:6em 1fr 1.4em; gap:8px; align-items:center }
