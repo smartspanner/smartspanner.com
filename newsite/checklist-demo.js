@@ -6,32 +6,35 @@
   const sample = photo.dataset.src
   const alt = photo.alt
   const file = find('input')
-  const description = find('#check-description')
-  const assignee = find('select')
   const question = find('#seal-question').textContent
+  find('[data-question]').textContent = question
   const prompt = find('#check-prompt')
   const instructions = {
     check: [...prompt.childNodes],
     photo: ['Select Record photo to attach the evidence and complete the checklist.'],
-    complete: ['Open Inspection alerts to see the fault that needs attention.'],
-    alerts: ['Create a work order from the alert. The failed check and photo carry over.'],
-    draft: ['Review the description, choose who will repair the pump and create the work order.'],
+    complete: ['The failed seal check raised an alert. Find it alongside the other checklist results.'],
+    alerts: ['Select Raise WO on the pending pump alert to create a repair job.'],
     job: ['The repair is now linked to the original inspection. Reset to try again.']
   }
   const stages = {
     check: 'Daily inspection',
     photo: 'Photo required · Seal leak',
-    complete: 'Inspection complete',
-    alerts: 'Inspection alerts',
-    draft: 'New work order',
-    job: 'Work order created'
+    complete: 'Checklist complete',
+    alerts: 'Checklist alerts',
+    job: 'Work order raised'
   }
   function show(state) {
     if (state === 'photo') photo.src = sample
     demo.querySelectorAll('[data-state]').forEach(panel => panel.hidden = panel.dataset.state !== state)
+    find('[data-checks]').hidden = state !== 'check' && state !== 'complete'
+    find('[data-alerts]').hidden = state !== 'complete'
+    find('[data-asset]').hidden = state === 'alerts'
+    find('[data-bar]').textContent = state === 'alerts' ? 'Packing hall' :
+      state === 'job' ? 'Repair work' : 'Report the leaking pump seal'
     prompt.replaceChildren(...instructions[state])
     find('[data-title]').textContent = stages[state]
-    find('[data-title]').focus({preventScroll:true})
+    const focusTarget = state === 'complete' ? '[data-alerts]' : '[data-title]'
+    find(focusTarget).focus({preventScroll:true})
     if (demo.getBoundingClientRect().top < 0) demo.scrollIntoView({block:'start'})
   }
   let revision = 0
@@ -48,9 +51,6 @@
   function reset() {
     show('check')
     attach(null, 'Photos stay on this device.')
-    description.value = ''
-    assignee.selectedIndex = 0
-    for (const selector of ['[data-description]', '[data-finding]', '[data-owner]']) find(selector).textContent = ''
   }
   on('reset', reset)
   find('[data-result=fail]').onclick = () => show('photo')
@@ -75,21 +75,11 @@
       if (current === revision) attach(null, 'Unable to open this photo. Try the sample photo.')
     }
   })
-  on('complete', () => {
-    find('[data-question]').textContent = question
-    find('[data-finding]').textContent = 'Water dripping from the shaft seal.'
-    show('complete')
-  })
+  on('complete', () => show('complete'))
   on('alerts', () => show('alerts'))
   on('raise', () => {
-    description.value = 'Daily inspection · Step 3 — ' + question + '\nNo · Failed\n' + find('[data-finding]').textContent
-    show('draft')
-  })
-  on('save', () => {
-    if (!description.value.trim()) description.value = ''
-    if (!description.reportValidity()) return
-    find('[data-description]').textContent = description.value
-    find('[data-owner]').textContent = 'Assigned to ' + assignee.value + ' · Due today'
+    find('[data-description]').textContent =
+      'Daily inspection · Step 3 — ' + question + '\nNo · Failed\n' + find('[data-finding]').textContent
     show('job')
   })
   demo.hidden = false
