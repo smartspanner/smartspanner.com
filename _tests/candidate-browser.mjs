@@ -85,6 +85,20 @@ try {
     for (const href of ['tel:+441913001217','mailto:sales@smartspanner.com','mailto:support@smartspanner.com']) {
       await page.waitForSelector('main a[href="'+href+'"]');
     }
+    await page.goto(origin+'/maintenance-checklists/#try-checklist');
+    const demo = page.locator('#try-checklist');
+    await demo.locator('[data-result=pass]').click();
+    assert.equal(await demo.locator('[data-count]').innerText(),'3 of 3');
+    assert.ok(await demo.locator('[data-state=pass]').isVisible());
+    await demo.locator('[data-result=fail]').click();
+    await demo.locator('[data-raise]').press('Enter');
+    assert.ok(await demo.locator('[data-state=job]').isVisible());
+    assert.equal(await demo.locator('[data-result=fail]').getAttribute('aria-pressed'),'true');
+    assert.ok(await demo.locator('[data-result=pass]').isDisabled());
+    assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth));
+    await demo.locator('[data-reset]').click();
+    assert.equal(await demo.locator('[data-count]').innerText(),'2 of 3');
+    assert.equal(await demo.locator('[aria-pressed=true]').count(),0);
     for (const [slug,clip] of [
       ['work-order-management-software','bcce5eaf-8c19-48bd-a919-27106c2bbd50'],
       ['asset-management-software','1218697105'],

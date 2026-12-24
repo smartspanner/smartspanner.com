@@ -1,0 +1,37 @@
+<div id="try-checklist" class="check-demo" hidden>
+  <div class="check-bar">
+    <span>Try a checklist</span>
+    <button type="button" data-reset>↺ Reset</button>
+  </div>
+  <div class="check-panel">
+    <div class="check-line"><strong>Pump P-04</strong><span>Packing hall</span></div>
+    <div class="check-line check-meta">Daily inspection <span data-count>2 of 3</span></div>
+    <div class="check-track"><div></div></div>
+    <div class="check-line check-done">Guard in place <span>✓ Pass</span></div>
+    <div class="check-line check-done">No unusual vibration <span>✓ Pass</span></div>
+    <div role="group" aria-labelledby="seal-question">
+      <div id="seal-question">Is the pump seal free from leaks?</div>
+      <div class="check-options">
+        <button type="button" data-result="pass" aria-pressed="false">Pass</button>
+        <button type="button" data-result="fail" aria-pressed="false">Fail</button>
+      </div>
+    </div>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+    <div class="check-outcome" data-state="waiting">Choose Pass or Fail to see what the next shift will see.</div>
+    <div class="check-outcome" data-state="pass" hidden>
+      <strong>✓ All three checks passed</strong>
+      No follow-up work for this inspection.
+    </div>
+    <div class="check-outcome" data-state="fail" hidden>
+      <strong>Seal leak recorded · Pump P-04</strong>
+      <button type="button" data-raise>+ Create follow-up work order</button>
+    </div>
+    <div class="check-outcome" data-state="job" hidden>
+      <strong>WO-1842 · Repair leaking pump seal</strong>
+      Pump P-04 · Assigned to Jo · Due today
+      <div class="check-source">Linked inspection · Seal check failed</div>
+    </div>
+  </div>
+</div>
+<script defer src="{{ site.baseurl }}/newsite/checklist-demo.js"></script>

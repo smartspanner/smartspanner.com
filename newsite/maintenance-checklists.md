@@ -6,12 +6,15 @@ title: Maintenance checklists and examples
 description: Choose a checklist for a service, inspection or pre-use check. Use a sample record to capture findings and follow a defect through to repair.
 image: /newsite/screens/templates.webp
 sitemap: false
+checklist_demo: true
 no_sales: true
 links:
   - { title: Preventive maintenance checklist, url: /blog/preventive-maintenance-checklist/ }
   - { title: Equipment checks, url: /equipment-check-software/ }
   - { title: Inspection records, url: /maintenance-compliance-software/ }
 ---
+{% include newsite/checklist-demo.html %}
+
 ## What makes a checklist useful?
 {: #what-is}
 

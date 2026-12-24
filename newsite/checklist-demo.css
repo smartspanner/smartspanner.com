@@ -1,0 +1,43 @@
+.check-demo {
+  --pass: #58df98;
+  --fail: #ff887c;
+  background: #171819;
+  color: #fafafa;
+  border-radius: 14px;
+  padding: clamp(14px, 3vw, 26px);
+  font-size: 15px;
+  line-height: 1.5;
+  scroll-margin-top: 90px;
+}
+.check-demo strong { color: white; font-size: 17px; font-weight: 500 }
+.check-bar, .check-line, .check-options { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.check-bar { color: var(--amber); font-weight: 500; margin: -8px 0 10px }
+.check-demo button { min-height: 44px; padding: 6px 12px; border-radius: 7px; font-weight: 500 }
+.check-demo button:focus-visible { outline: 2px solid white; outline-offset: 3px }
+.check-demo button:enabled:hover { filter: brightness(1.15); text-decoration: underline }
+.check-bar button { color: #ddd; font-size: 14px }
+.check-panel { background: #242526; padding: clamp(14px, 3vw, 24px); border-radius: 9px }
+.check-line { flex-wrap: wrap; color: #c9cacc; font-size: 14px }
+.check-meta { margin: 14px 0 6px }
+.check-track { height: 5px; background: #494a4b; border-radius: 4px; margin-bottom: 12px }
+.check-track div { background: var(--amber); width: 66.667%; height: 100%; border-radius: inherit }
+.answered .check-track div { width: 100% }
+.check-done { padding-block: 10px; border-bottom: 1px solid #404142 }
+.check-done span, [data-result=pass] { color: var(--pass) }
+#seal-question { margin: 20px 0 12px; font-weight: 500 }
+.check-options button { flex: 1; border: 1px solid currentColor }
+.check-options [data-result=fail] { color: var(--fail) }
+.check-options [aria-pressed=true] { background: var(--pass); color: #121212; border-color: transparent }
+.check-options [data-result=fail][aria-pressed=true] { background: var(--fail) }
+.check-options button:disabled { cursor: default }
+.check-outcome { color: #d3d4d5; margin-top: 18px; font-size: 14px }
+.check-outcome strong { display: block; margin-bottom: 4px }
+.check-outcome[data-state=pass] strong { color: var(--pass) }
+.check-outcome[data-state=fail] strong { color: var(--fail) }
+.check-outcome button { background: var(--amber); color: #121212; margin-top: 10px }
+.check-source { padding-top: 10px; margin-top: 12px; border-top: 1px solid #404142 }
+@media (prefers-reduced-motion: no-preference) {
+  .check-track div { transition: width .35s ease-out }
+  .check-outcome:not([hidden]) { animation: check-reveal .25s ease-out }
+  @keyframes check-reveal { from { opacity: 0; transform: translateY(8px) } }
+}
