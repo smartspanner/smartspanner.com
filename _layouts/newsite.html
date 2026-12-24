@@ -29,6 +29,7 @@
   <script defer src="{{ site.baseurl }}/newsite/home.js?v={{ site.time | date: '%s' }}"></script>
   {% else %}
   <link rel="stylesheet" href="{{ site.baseurl }}/newsite/pages.css?v={{ site.time | date: '%s' }}">
+  {% if page.checklist_demo %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/checklist-demo.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% if page.catalogue %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/all-features.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% if page.pricing_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/pricing.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% if page.demo_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/demo.css?v={{ site.time | date: '%s' }}">{% endif %}

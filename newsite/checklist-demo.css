@@ -1,0 +1,48 @@
+.check-demo {
+  background: #171819;
+  color: #fafafa;
+  border-radius: 14px;
+  padding: clamp(12px, 2vw, 20px);
+  font-size: 15px;
+  line-height: 1.5;
+  scroll-margin-top: 85px;
+  max-width: 620px;
+  margin: 0 auto 38px;
+}
+.check-demo [hidden] { display: none }
+.check-demo strong, .check-demo #seal-question { display:block; font-size:17px; color:white; margin:16px 0 10px }
+.check-bar, .check-line, .check-options { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+.check-bar { color:var(--amber); font-weight:500; margin:-8px 0 12px }
+.check-demo button { min-height:44px; padding:9px 16px; border-radius:7px; font-weight:600; background:var(--amber); color:#121212 }
+.check-demo button:disabled { opacity:.55; cursor:default }
+.check-demo :focus-visible { outline:2px solid white; outline-offset:3px }
+.check-demo button:enabled:hover { text-decoration:underline }
+.check-demo .check-bar button, .check-demo .secondary { color:#eee; background:none }
+.check-demo .secondary { border:1px solid #777 }
+.check-panel { background:#242526; padding:clamp(12px,2vw,20px); border-radius:9px }
+.check-evidence { display:grid; grid-template-columns: minmax(0, 164px) 1fr; gap:14px; align-items:center }
+.check-evidence img { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; border-radius:6px; background:#171819 }
+.check-evidence button { display:block; width:100% }
+.check-evidence button + button { margin-top:8px }
+.check-meta { color:#c9cacc; font-size:14px; margin:6px 0 }
+.check-panel .check-content h2 { color:white; margin:0 0 8px; font-size:21px }
+.check-line { padding:7px 0; border-bottom:1px solid #48494a }
+.check-line span { color:#58df98 }
+.check-demo .failure { color:#ff9489 }
+.check-options button { flex:1 }
+.check-demo .check-options button:disabled { background:#393a3b; color:#ccc; opacity:1 }
+.check-demo [data-result=fail] { background:#ff887c }
+.check-demo label { display:block; margin-bottom:6px }
+.check-demo :is(textarea,select) { display:block; width:100%; background:#151617; color:white; padding:10px; font:inherit; font-size:16px; border:1px solid #777; border-radius:6px; margin-bottom:14px; resize:vertical }
+.check-demo p { white-space:pre-line; margin:12px 0 18px }
+@media(max-width: 500px) {
+  .check-evidence { grid-template-columns: 35% 1fr; gap:8px }
+  .check-evidence button { padding:5px; font-size:14px }
+  .check-options button { padding-inline:4px; font-size:14px }
+  .check-options { gap:6px }
+  .check-bar span { flex:1 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .check-demo [data-state]:not([hidden]) { animation:check-reveal .28s ease-out }
+  @keyframes check-reveal { from { opacity:0; transform:translateY(8px) } }
+}

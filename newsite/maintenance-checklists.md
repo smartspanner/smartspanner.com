@@ -7,12 +7,15 @@ description: Choose a checklist for a service, inspection or pre-use check. Use 
 image: /newsite/screens/templates.webp
 sitemap: false
 full_width_guide: true
+checklist_demo: true
 no_sales: true
 links:
   - { title: Preventive maintenance checklist, url: /blog/preventive-maintenance-checklist/ }
   - { title: Equipment checks, url: /equipment-check-software/ }
   - { title: Inspection records, url: /maintenance-compliance-software/ }
 ---
+{% include newsite/checklist-demo.html %}
+
 ## What makes a checklist useful?
 {: #what-is}
 
