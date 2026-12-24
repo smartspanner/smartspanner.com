@@ -50,7 +50,7 @@
   }
   function reset() {
     show('check')
-    attach(null, 'Photos stay on this device.')
+    attach(null, '')
   }
   on('reset', reset)
   find('[data-result=fail]').onclick = () => show('photo')
@@ -68,7 +68,7 @@
     preview.src = url
     try {
       await preview.decode()
-      if (current === revision) attach(url, 'Photo selected. It stays on this device.')
+      if (current === revision) attach(url, 'Photo selected.')
       else URL.revokeObjectURL(url)
     } catch {
       URL.revokeObjectURL(url)
