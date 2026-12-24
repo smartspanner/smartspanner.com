@@ -176,3 +176,13 @@ test('work order and fire risk assessments are available on Advanced across publ
     assert.ok(guide.includes('/' + feature + '/) (Advanced)'), feature);
   }
 });
+
+test('registered office appears on Contact and stays out of the footer', () => {
+  const contact = read('contact');
+  assert.match(contact, /Registered office<\/h2>\s*<p>Smartspanner Ltd, Unit 6 Queens Court, Gateshead, NE11 0BU/);
+  assert.match(contact, /Registered in England and Wales under company number 08592005/);
+  const footer = contact.split('<footer id="footer"')[1].split('</footer>')[0];
+  assert.doesNotMatch(footer, /<address|Queens Court|NE11/);
+  assert.match(footer, /mailto:sales@smartspanner.com/);
+  assert.match(footer, /tel:\+441913001217/);
+});

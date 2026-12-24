@@ -51,7 +51,6 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   gap: 5px;
 }
 .ss-company .ss-logo { filter: brightness(0); width: min(165px, 100%); margin-bottom: 12px }
-.ss-company address { margin-bottom: 6px; font-style: normal; line-height: 1.6 }
 .ss-company .ss-demo { margin-top: 14px }
 .ss-directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 4%; align-content: start }
 .ss-directory summary { font-weight: 550; color: var(--ink); cursor: pointer; list-style: none; margin-bottom: 12px }

@@ -27,6 +27,8 @@ To see a particular task in Smartspanner, [request a demo](/book-a-demo/) and te
 
 Log in to Smartspanner to open the support guides in the app. You can also email [support@smartspanner.com](mailto:support@smartspanner.com). Include the screen you were using and what you expected to happen. Please leave out passwords and customer records.
 
-## Our office
-
-Smartspanner Ltd<br>{{ site.company.address.line1 }}<br>{{ site.company.address.line2 }}<br>{{ site.company.address.city }} {{ site.company.address.postcode }}<br>{{ site.company.address.country }}
+<div class="company-registration">
+  <h2>Registered office</h2>
+  <p>{{ site.company.name }} Ltd, {{ site.company.address.line1 }}, {{ site.company.address.city }}, {{ site.company.address.postcode }}, {{ site.company.address.country }}<br>
+  Registered in England and Wales under company number 08592005.</p>
+</div>

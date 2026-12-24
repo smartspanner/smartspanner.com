@@ -258,6 +258,8 @@ main dl, main dd { margin: 0 }
 .guide-copy h3 { font-size:20px }
 .guide-copy > :first-child { margin-top:0 }
 .guide-copy p + p { margin-top:1em }
+.company-registration { margin-top:40px; padding-top:20px; border-top:1px solid var(--rule); font-size:14px }
+.guide-copy .company-registration h2 { margin:0 0 8px; font-size:15px }
 .guide-copy img { max-width:100%; height:auto }
 .guide-copy .qr-label { display:block; max-width:480px; margin:24px 0 }
 .guide-copy .qr-label img { border-color:var(--rule) }

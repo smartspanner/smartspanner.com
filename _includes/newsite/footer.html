@@ -2,13 +2,6 @@
   <div class="ss-footer-main">
     <div class="ss-company">
       {% include newsite/logo.html %}
-      <address>
-        {{ site.company.name }} Ltd<br>
-        {{ site.company.address.line1 }}<br>
-        {{ site.company.address.line2 }}<br>
-        {{ site.company.address.city }}, {{ site.company.address.postcode }}<br>
-        {{ site.company.address.country }}
-      </address>
       <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>
       <a href="tel:+441913001217">{{ site.company.phone }}</a>
       {% include newsite/demo.html %}

@@ -24,7 +24,7 @@ Smartspanner is a UK-based CMMS software company founded in 2013 and based in Ga
 - Company name: Smartspanner
 - Product name: Smartspanner CMMS
 - Category: Computerized Maintenance Management System (CMMS)
-- Address: Unit 3 Queens Court, Team Valley Industrial Estate, Gateshead, NE11 0BU, United Kingdom
+- Registered office: {{ site.company.address.line1 }}, {{ site.company.address.city }}, {{ site.company.address.postcode }}, {{ site.company.address.country }}
 - Sales email: sales@smartspanner.com
 - Phone: +44 (0) 191 300 1217
 - LinkedIn: https://www.linkedin.com/company/smartspanner
