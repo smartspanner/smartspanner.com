@@ -23,6 +23,12 @@ alt: Sand mixer record showing its criticality, location, photograph and service
 
 A forklift is back in the workshop. Before calling the supplier, open its record. Check which part was replaced, read the engineer’s notes and look up the warranty. The record stays with the truck when the person who repaired it changes.
 
+## Trace a component back to its machine
+
+Two dust collectors stand in the same foundry bay. Expand the first collector in the asset tree to see its filter bank and extraction fan. Expand the fan to find its 15 kW drive motor and check the asset ID before raising a job.
+
+{% include newsite/guide-screen.html screen="asset-tree" alt="Asset tree showing the filter sets and fan motors under separate Oiltech dust collectors" %}
+
 ## Find the right machine
 
 Group assets by site and location. Give identical machines distinct references and link the spares each one uses. Filter by criticality to find the machines that matter most to production. Select Unrated to find assets that still need a rating.

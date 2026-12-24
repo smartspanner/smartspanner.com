@@ -3,25 +3,27 @@ layout: newsite-guide
 permalink: /newsite/permit-to-work-software/
 canonical_url: https://www.smartspanner.com/permit-to-work-software/
 sitemap: false
-image: /newsite/screens/job.webp
+image: /newsite/screens/permit-to-work.webp
 title: Permits to work
 description: Keep the permit and the maintenance job together so the people reviewing the work can find the same record.
 product: true
 parent: Features
 parent_url: /features/
 links:
+- title: Risk assessments
+  url: /risk-assessment-software/
 - title: Asset lockout
   url: /lockout-tagout/
 - title: Procedures
   url: /maintenance-procedure-software/
 - title: Audit records
   url: /maintenance-compliance-software/
-photo: /newsite/screens/job.webp
-alt: Mixer work order with the option to mark a work permit as required
+photo: /newsite/screens/permit-to-work.webp
+alt: Permit for ultrasonic washer 04 linked to work order 2064 with access from 15:00 to 19:00
 ---
 ## Before the job
 
-Use the permit record to document the location, scope and agreed controls. The people responsible for authorisation should follow your site’s permit procedure.
+Oiltech’s permit for ultrasonic washer 04 covers a four-hour window, from 15:00 to 19:00. It names the contractor and links to work order 2064 for cleaning the bath and servicing the transducer bank. The people responsible for authorisation should follow your site’s permit procedure.
 
 ## At handover
 
