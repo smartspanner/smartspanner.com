@@ -35,35 +35,44 @@ a.ss-demo {
 a.ss-demo:hover { background: #ffc43c; color: var(--ink) }
 a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
 .ss-footer {
-  --rule: #deddd6;
   background: #f8f8f6;
-  padding: 48px var(--gutter) 32px;
-  color: #565651;
-  font: 400 14px/1.6 var(--ss-font);
+  padding: 48px var(--gutter) 24px;
+  color: #51514d;
+  font: 400 14px/1.5 var(--ss-font);
 }
-.ss-footer a:hover { color: #8a6500; text-decoration: underline; text-underline-offset: 4px }
-.ss-directory {
-  display: grid;
-  grid-template-columns: 26% 1fr;
-  gap: 4%;
-  padding: 56px 0;
-  border-block: 1px solid var(--rule);
+.ss-footer a:not(.ss-demo):hover { color: #805800; text-decoration: underline; text-underline-offset: 3px }
+.ss-footer-main { display: grid; grid-template-columns: 24% 1fr; gap: 4% }
+.ss-company {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-right: 1px solid #c5c9cb;
+  padding-right: 16px;
+  gap: 5px;
 }
-.ss-company { border-right: 1px solid var(--rule) }
-.ss-company > a { display: inline-block }
-.ss-company .ss-logo { filter: brightness(0); width: 184px }
-.ss-company address { margin: 24px 0 16px; font-style: normal; line-height: 1.75 }
-.ss-footer strong { color: var(--ink); font-weight: 580 }
-.ss-directory nav {
-  display: grid;
-  grid-template-columns: 1fr 1.25fr 1fr 1fr;
-  gap: 24px;
+.ss-company .ss-logo { filter: brightness(0); width: min(165px, 100%); margin-bottom: 12px }
+.ss-company address { margin-bottom: 6px; font-style: normal; line-height: 1.6 }
+.ss-company .ss-demo { margin-top: 14px }
+.ss-directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 4%; align-content: start }
+.ss-directory summary { font-weight: 550; color: var(--ink); cursor: pointer; list-style: none; margin-bottom: 12px }
+.ss-directory summary::-webkit-details-marker { display: none }
+.ss-directory details a { display: block; width: fit-content; padding-block: 5px }
+.ss-directory summary::after { content: '+'; float: right; color: var(--muted) }
+.ss-directory details[open] summary::after { content: '−' }
+@media (min-width: 541px) {
+  .ss-directory details[open] summary:not(:hover, :focus-visible)::after { visibility: hidden }
 }
-.ss-directory nav div { display: grid; align-content: start; justify-items: start; gap: 11px }
-.ss-directory nav strong { margin-bottom: 8px; font-size: 15px }
-.ss-legal, .ss-legal nav { display: flex; flex-wrap: wrap; gap: 12px 24px }
-.ss-legal { padding-top: 28px; font-size: 13px }
-.ss-legal nav { margin-left: auto }
+.ss-legal {
+  border-top: 1px solid var(--rule);
+  margin-top: 36px;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 12px;
+}
+.ss-legal span { margin-right: auto }
 @media (max-width: 1150px) {
   .ss-header { padding-block: 12px; flex-wrap: wrap }
   .ss-menu { font: inherit; color: white; border: 0; background: none; padding: 11px 0 11px 20px }
@@ -74,13 +83,21 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   #ss-navigation .ss-demo { justify-self: start; margin: 16px 0 28px }
 }
 @media (max-width: 1050px) {
-  .ss-directory { grid-template-columns: 34% 1fr; gap: 6% }
-  .ss-directory nav { grid-template-columns: repeat(2, 1fr); gap: 36px 16px }
-  .ss-legal { flex-direction: column }
-  .ss-legal nav { margin: 8px 0 0 }
+  .ss-footer-main { grid-template-columns: 30% 1fr; gap: 6% }
+  .ss-directory { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (max-width: 760px) {
-  .ss-footer { padding-block: 24px 36px }
-  .ss-directory { grid-template-columns: 1fr; gap: 36px; padding: 36px 0 }
-  .ss-company { border-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 32px }
+  .ss-footer-main { display: flex; flex-direction: column; gap: 28px }
+  .ss-company { border: none; padding: 0 }
+  .ss-legal span { width: 100% }
+}
+@media (max-width: 540px) {
+  .ss-footer { padding-block: 36px 22px }
+  .ss-directory { grid-template-columns: 1fr; row-gap: 0 }
+  .ss-directory details { border-bottom: 1px solid var(--rule) }
+  .ss-directory details[open] { padding-bottom: 14px }
+  .ss-directory summary { margin: 0; padding-block: 14px }
+  .ss-directory details a { padding-block: 10px }
+  .ss-legal { border: none; margin-top: 8px; gap: 6px 16px }
+  .ss-legal a { padding-block: 8px }
 }

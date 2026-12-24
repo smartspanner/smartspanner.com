@@ -1,47 +1,73 @@
-<footer class="ss-footer">
-  <div class="ss-directory">
+<footer id="footer" class="ss-footer">
+  <div class="ss-footer-main">
     <div class="ss-company">
       {% include newsite/logo.html %}
       <address>
-        <strong>{{ site.company.name }} Ltd</strong><br>
+        {{ site.company.name }} Ltd<br>
         {{ site.company.address.line1 }}<br>
         {{ site.company.address.line2 }}<br>
         {{ site.company.address.city }}, {{ site.company.address.postcode }}<br>
         {{ site.company.address.country }}
       </address>
       <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>
+      <a href="tel:+441913001217">{{ site.company.phone }}</a>
+      {% include newsite/demo.html %}
     </div>
-    <nav aria-label="Footer">
-      <div><strong>Software</strong>
+    <nav class="ss-directory" aria-label="Footer">
+      <details open>
+        <summary>Software</summary>
         <a href="https://www.smartspanner.com/features/">Features</a>
+        <a href="https://www.smartspanner.com/all-features/">All features by plan</a>
+        <a href="https://www.smartspanner.com/work-order-management-software/">Work orders</a>
+        <a href="https://www.smartspanner.com/preventative-maintenance-software/">Preventive maintenance</a>
+        <a href="https://www.smartspanner.com/asset-management-software/">Asset management</a>
         <a href="https://www.smartspanner.com/mobile-cmms/">Mobile app</a>
-        <a href="https://www.smartspanner.com/integrations-api/">Integrations</a>
         <a href="https://www.smartspanner.com/pricing/">Pricing</a>
-      </div>
-      <div><strong>Industries</strong>
-        <a href="https://www.smartspanner.com/case-studies/oiltech-bearings/">Engineering</a>
-        <a href="https://www.smartspanner.com/case-studies/ames-goldsmith-uk/">Manufacturing</a>
+      </details>
+      <details open>
+        <summary>Industries</summary>
+        <a href="https://www.smartspanner.com/cmms-for-manufacturing/">Manufacturing</a>
         <a href="https://www.smartspanner.com/facility-management-software/">Facilities management</a>
+        <a href="https://www.smartspanner.com/cmms-for-injection-moulding/">Injection moulding</a>
+        <a href="https://www.smartspanner.com/energy-and-resources-maintenance/">Energy and resources</a>
+        <a href="https://www.smartspanner.com/distribution-fleet-maintenance/">Distribution and fleet</a>
         <a href="https://www.smartspanner.com/industries/">All industries</a>
-      </div>
-      <div><strong>Comparisons</strong>{% include newsite/comparisons.html %}</div>
-      <div><strong>Company</strong>
+      </details>
+      <details open>
+        <summary>Resources</summary>
+        <a href="https://www.smartspanner.com/blog/">Maintenance guides</a>
+        <a href="https://www.smartspanner.com/maintenance-checklists/">Checklists</a>
+        <a href="https://www.smartspanner.com/maintenance-assessment/" data-assessment-placement="footer">Maintenance assessment</a>
+        <a href="https://www.smartspanner.com/best-cmms-software/">CMMS comparisons</a>
+        <a href="https://www.smartspanner.com/case-studies/">Case studies</a>
+      </details>
+      <details open>
+        <summary>Company</summary>
         <a href="https://www.smartspanner.com/about/">About</a>
-        <a href="https://www.smartspanner.com/case-studies/">Customers</a>
-        <a href="https://www.smartspanner.com/blog/">Resources</a>
-        <a href="https://www.smartspanner.com/support-and-training/">Support and training policy</a>
         <a href="https://www.smartspanner.com/contact/">Contact</a>
-      </div>
+        <a href="https://www.smartspanner.com/onboarding/">Getting started</a>
+        <a href="https://www.smartspanner.com/security/">Security and hosting</a>
+        <a href="https://www.smartspanner.com/support-and-training/">Support and training policy</a>
+        <a href="{{ site.linkedin }}">LinkedIn</a>
+      </details>
     </nav>
   </div>
   <div class="ss-legal">
-    <span>© {{ site.time | date: "%Y" }} {{ site.company.name }} Ltd</span>
+    <span>© {{ site.time | date: "%Y" }} {{ site.company.name }} Ltd · Company No. 08592005</span>
+    <a href="https://www.smartspanner.com/terms-of-service/">Terms of service</a>
+    <a href="https://www.smartspanner.com/privacy-policy/">Privacy policy</a>
+    <a href="https://www.smartspanner.com/cookie-policy/">Cookie policy</a>
     <button type="button" class="cookie-settings-button" data-cookie-action="settings" aria-haspopup="dialog">Cookie settings</button>
-    <span>Smartspanner® is a product of {{ site.company.name }} Ltd · Company No. 08592005</span>
-    <nav aria-label="Legal">
-      <a href="https://www.smartspanner.com/terms-of-service/">Terms</a>
-      <a href="https://www.smartspanner.com/privacy-policy/">Privacy</a>
-      <a href="https://www.smartspanner.com/cookie-policy/">Cookie policy</a>
-    </nav>
   </div>
 </footer>
+<script>
+  (() => {
+    const mobile = matchMedia('(max-width: 540px)')
+    const groups = document.querySelectorAll('.ss-directory details')
+    function setFooterLayout() {
+      for (const group of groups) group.open = !mobile.matches
+    }
+    mobile.addEventListener('change', setFooterLayout)
+    setFooterLayout()
+  })()
+</script>
