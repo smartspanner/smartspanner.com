@@ -13,6 +13,8 @@ def export(root, output):
     if (root / 'CNAME').read_text().strip() != host:
         raise ValueError('Unexpected publishing host')
     mapping = json.loads((root / 'redirects.json').read_text())
+    # The first live Single Redirect already handles these on both hosts.
+    manufacturing = {'/manufacturing-maintenance-software' + suffix for suffix in ('', '/', '.html')}
     rows = csv.writer(output, lineterminator='\n')
     for path, target in sorted(mapping.items()):
         url = urlsplit(target)
@@ -26,10 +28,12 @@ def export(root, output):
             destination /= 'index.html'
         if not destination.is_file():
             raise ValueError(f'Missing destination {url.path}')
+        if path in manufacturing:
+            if url.path != '/cmms-for-manufacturing/':
+                raise ValueError('Candidate conflicts with live manufacturing redirect')
+            continue
         for name in (host, apex):
             rows.writerow([name + path, target, 301, 'TRUE', 'FALSE', 'FALSE', 'FALSE'])
-    # Keep paths and query strings for non-alias requests on the bare domain.
-    rows.writerow([apex + '/', f'https://{host}/', 301, 'TRUE', 'FALSE', 'TRUE', 'TRUE'])
 
 
 if __name__ == '__main__':

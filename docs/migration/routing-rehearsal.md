@@ -114,25 +114,30 @@ set -euo pipefail
 candidate=$(sh _tests/build-candidate.sh | tail -1)
 rules=$(mktemp -d)/smartspanner-redirects.csv
 python3 _tests/cloudflare-redirects.py "$candidate" > "$rules"
-python3 _tests/check-cloudflare-redirects.py "$candidate" "$rules"
-echo "$rules"
+python3 _tests/check-cloudflare-redirects.py "$candidate" "$rules" "$rules.apex.txt"
+echo "$rules" "$rules.apex.txt"
 ```
 
 The [Cloudflare CSV](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/csv-file-format/)
-has no header. The December candidate produces 52 exact source URLs for 26
-aliases across both hosts, plus one bare-domain rule preserving the path.
-All rows use 301 and preserve the query string. Both schemes match. Other
-subdomains are excluded. The offline check verifies the file against the
-candidate. Provider behaviour still needs staging verification.
+has no header. The December candidate adds 24 exact aliases across two
+hostnames (48 rows). Both schemes match. All rows use 301 and preserve query
+strings. The existing manufacturing Single Redirect covers two more aliases
+and their slashless variant. Keep it first. The existing bare-domain Single
+Redirect preserves queries as of 24 December. Discard earlier 53-row exports.
 
-1. Confirm both hosts are proxied and the account has room for the list.
-   Export existing redirects and record their order and enabled state. Check
-   Single Redirects, Bulk Redirects, Page Rules and any Workers for overlapping
-   rules. An earlier redirect that strips the query must be corrected at source.
-2. Import into a new inactive list. Review any conflicts with existing entries.
-   On staging use a separate list with staging hosts substituted throughout.
-   Restrict the rule to GET and HEAD. Test exact aliases before the general
-   apex redirect. Verify the destination pages are available before activation.
+[Single Redirects run before Bulk Redirects](https://developers.cloudflare.com/rules/url-forwarding/).
+The companion expression excludes only GET and HEAD requests for those 24 paths
+from the bare-domain rule. Without this exception, those requests would take
+two hops. The expression assumes the existing condition is exactly
+`http.host eq "smartspanner.com"`. Stop and review if the live rules differ.
+
+1. Save current settings and confirm both hosts are proxied. Use a separate
+   list and rules on staging, replacing both hosts throughout. Check for
+   overlaps with other redirects and Workers.
+2. Import the CSV into an inactive list. Once the destinations are available,
+   activate the Bulk Redirect rule for GET and HEAD. Verify www aliases first.
+   Only then replace the bare-domain rule's condition with the companion
+   expression. Retain the target, 301 status and query preservation.
 3. Check both hostnames with and without query parameters. For example,
    `/work-order-software/?utm_source=test&item=a%2Bb&item=c` should return
    a single 301 to the www host at `/work-order-management-software/` with the
@@ -140,5 +145,6 @@ candidate. Provider behaviour still needs staging verification.
    way. Its www version should serve the page without redirecting. Verify
    unrelated subdomains and paths below an exact alias are unaffected.
 4. Only activate production rules as part of the approved release. To revert,
-   disable the new rule, restore the saved rules and site build, then recheck
+   restore the original bare-domain condition first, disable the bulk rule,
+   restore the previous build and recheck
    in a fresh browser profile. Browsers may retain previously cached 301s.
