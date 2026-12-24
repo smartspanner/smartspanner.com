@@ -58,27 +58,17 @@ Before launch, test with a screen reader and real touch devices, check third-par
 
 ## Rehearse cutover and rollback privately
 
-Use the commit that corresponds to the deployed site as the baseline. Verify its
-identity in the deployment history first. For a dry run, the example uses the
-local origin/main reference. Run from the repository root in Bash.
+Run `bash _tests/rehearse-release.sh origin/main` from the repository root.
+For the final rehearsal replace origin/main with the verified live deployment
+commit. The script uses Git archives of that revision and HEAD, so uncommitted
+edits stay out. Confirm both hashes against the remote and deployment history.
 
-```bash
-set -euo pipefail
-baseline=$(git rev-parse origin/main)
-echo "Baseline $baseline"
-candidate=$(sh _tests/build-candidate.sh | tail -1)
-test -f "$candidate/index.html"
-dir=$(docker exec websites mktemp -d /tmp/ss-cutover.XXXXXX)
-git archive "$baseline" | docker exec -i websites sh -ec '
-  mkdir "$1/source"
-  tar -xf - -C "$1/source"
-  cd "$1/source"
-  JEKYLL_ENV=production bundle exec jekyll build --destination "$1/baseline"
-' sh "$dir"
-docker cp "$candidate" "websites:$dir/candidate"
-git show HEAD:docs/migration/register.csv | docker exec -i websites sh -c 'cat > "$1/register.csv"' sh "$dir"
-docker exec -i websites python3 - "$dir" < _tests/rehearse-cutover.py
-```
+The first line identifies a private temporary directory. It contains two
+static archives, the redirect CSV, the proposed apex condition and the source
+revisions. Run `sha256sum -c SHA256SUMS` inside that directory to verify them
+before use. Keep the directory private and save the actual deployed artifact
+separately. A fresh build of main cannot establish what is currently live.
+The last line gives the extracted candidate for the browser checks above.
 
 The check starts a separate nginx process on a private Unix socket. It switches
 a temporary symlink between the two builds, checks the candidate sitemap,
