@@ -83,11 +83,11 @@ canonical_url: https://www.smartspanner.com/
       <h2>Simple pricing</h2>
       <p>Per user, per month, ex VAT. 14-day free trial. Available in multiple currencies.</p>
       <div class="examples">
-        <div><h3>Essential</h3><strong><span>£</span>18</strong>
+        <div><h3>Essential</h3><strong>{% assign plan = site.data.pricing.plans[0] %}{% include newsite/plan-prices.html plan=plan %}</strong>
           <p>Manage work orders, schedule <a href="https://www.smartspanner.com/preventative-maintenance-software/">preventive maintenance</a> and keep <a href="https://www.smartspanner.com/asset-management-software/">asset records</a>.</p></div>
-        <div><h3>Professional</h3><strong><span>£</span>25</strong>
+        <div><h3>Professional</h3><strong>{% assign plan = site.data.pricing.plans[1] %}{% include newsite/plan-prices.html plan=plan %}</strong>
           <p>Everything in Essential, plus procedures, checklists, subcontractors and failure codes.</p></div>
-        <div><h3>Advanced</h3><strong><span>£</span>35</strong>
+        <div><h3>Advanced</h3><strong>{% assign plan = site.data.pricing.plans[2] %}{% include newsite/plan-prices.html plan=plan %}</strong>
           <p>Everything in Professional, plus team assignment, equipment checks, permits to work and API access.</p></div>
       </div>
       <p><a href="{{ '/newsite/pricing/' | relative_url }}">Compare plans and estimate your monthly cost →</a></p>

@@ -63,16 +63,40 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   .ss-directory details[open] summary:not(:hover, :focus-visible)::after { visibility: hidden }
 }
 .ss-legal {
+  margin-top: 30px;
   border-top: 1px solid var(--rule);
-  margin-top: 36px;
-  padding-top: 18px;
+  padding-top: 12px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 24px;
   font-size: 12px;
 }
-.ss-legal span { margin-right: auto }
+.ss-legal > span { flex-grow:1 }
+.ss-market { position:relative; margin-left:auto }
+.ss-market summary { display:flex; gap:8px; align-items:center; padding:10px 0; cursor:pointer; color:var(--ink); list-style:none }
+.ss-market summary::-webkit-details-marker { display:none }
+.ss-market summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); margin:-3px 3px 0 2px }
+.ss-market[open] summary::after { transform:rotate(225deg); margin-top:3px }
+.ss-market-options {
+  position:absolute; z-index:5; right:0; bottom:100%; width:min(268px,88vw);
+  background:white; padding:10px; border-radius:8px; border:1px solid var(--rule);
+  box-shadow:0 8px 26px #0002; color:var(--ink);
+}
+.ss-market-options strong { display:block; font-weight:550; padding:6px 10px 10px }
+.ss-market-options div { display:flex; align-items:center }
+.ss-market-options button { flex:1; text-align:left; font:inherit; border:0; background:none; cursor:pointer }
+.ss-market-options :is(button,a) { border-radius:4px; padding:11px 10px }
+.ss-market-options a { width:40px; text-align:center }
+.ss-market-options button[aria-pressed=true] { background:#fff3ce }
+.ss-market-options button[aria-pressed=true]::after { content:"✓"; float:right }
+.ss-market-options :is(button,a):hover { background:#f1f2f2 }
+@media (max-width:1100px) {
+  .ss-legal { column-gap:10px }
+}
+@media (max-width:1050px) {
+  .ss-legal > span { width:100% }
+}
 @media (max-width: 1150px) {
   .ss-header { padding-block: 12px; flex-wrap: wrap }
   .ss-menu { font: inherit; color: white; border: 0; background: none; padding: 11px 0 11px 20px }
@@ -89,7 +113,6 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
 @media (max-width: 760px) {
   .ss-footer-main { display: flex; flex-direction: column; gap: 28px }
   .ss-company { border: none; padding: 0 }
-  .ss-legal span { width: 100% }
 }
 @media (max-width: 540px) {
   .ss-footer { padding-block: 36px 22px }
@@ -98,6 +121,6 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   .ss-directory details[open] { padding-bottom: 14px }
   .ss-directory summary { margin: 0; padding-block: 14px }
   .ss-directory details a { padding-block: 10px }
-  .ss-legal { border: none; margin-top: 8px; gap: 6px 16px }
+  .ss-legal { margin-top: 0; border-top:0; gap: 6px 16px }
   .ss-legal a { padding-block: 8px }
 }

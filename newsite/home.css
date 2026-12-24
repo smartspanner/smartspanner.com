@@ -200,3 +200,4 @@ html:has(#screenshot[open]) { overflow: hidden }
 .viewer-image { display: flex; overflow: auto; overscroll-behavior: contain }
 .viewer-image img { margin: auto; max-width: 100%; max-height: 100%; flex: none; cursor: zoom-in }
 .viewer-image.expanded img { max-width: none; max-height: none; cursor: zoom-out }
+.examples strong [data-price] { font-weight:inherit }

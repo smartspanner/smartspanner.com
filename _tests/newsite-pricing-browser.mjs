@@ -42,6 +42,18 @@ try {
       assert.ok(await page.locator('.catalogue li:visible').count());
       await page.goBack();
     }
+    await page.goto(base + 'index.html');
+    await page.click('.ss-market summary');
+    await page.click('[data-currency=AUD]');
+    assert.equal(await page.locator('[data-price=AUD]:visible').count(), 3);
+    await page.goto(base + 'pricing/');
+    assert.equal(await page.locator('[data-price=AUD]:visible').count(), 3);
+    await page.click('[data-code=NZD]');
+    await page.reload();
+    assert.equal(await page.locator('[data-price=NZD]:visible').count(), 3);
+    await page.goto(base + 'index.html');
+    assert.match(await page.innerText('.ss-market summary'), /New Zealand/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     console.log('Pricing and plan links passed at', width);
   }
   assert.deepEqual(errors, []);

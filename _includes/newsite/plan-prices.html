@@ -1,0 +1,4 @@
+{% for market in site.data.markets %}
+  {% capture rate %}{% include newsite/plan-rate.html price=include.plan.price currency=market.code %}{% endcapture %}
+  <b data-price="{{ market.code }}" data-rate="{{ rate }}" data-plan="{{ include.plan.name }}"{% unless forloop.first %} hidden{% endunless %}><span>{{ market.symbol }}</span>{{ rate }}</b>
+{% endfor %}

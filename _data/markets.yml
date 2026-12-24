@@ -1,0 +1,5 @@
+- {code: GBP, symbol: '£', name: United Kingdom, slug: uk}
+- {code: USD, symbol: 'US$', name: United States, slug: usa}
+- {code: EUR, symbol: '€', name: Europe}
+- {code: AUD, symbol: 'A$', name: Australia, slug: australia}
+- {code: NZD, symbol: 'NZ$', name: New Zealand, slug: new-zealand}

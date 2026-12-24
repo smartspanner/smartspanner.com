@@ -27,8 +27,6 @@ description: Estimate monthly costs for your team in five currencies. Compare Es
 image: /newsite/screens/assets.webp
 ---
 {% assign pricing = site.data.pricing %}
-{% assign currencies = 'GBP USD EUR AUD NZD' | split: ' ' %}
-{% assign symbols = '£ US$ € A$ NZ$' | split: ' ' %}
 <section class="plans pricing" aria-labelledby="price-title">
   <div class="price-heading">
     <div>
@@ -38,8 +36,8 @@ image: /newsite/screens/assets.webp
       <p><a href="{{ '/newsite/all-features/' | relative_url }}">See all features by plan →</a></p>
     </div>
     <div class="currencies" role="group" aria-label="Display currency" hidden>
-      {% for code in currencies %}
-      <button type="button" aria-pressed="{{ forloop.first }}" data-code="{{ code }}">{{ code }}</button>
+      {% for market in site.data.markets %}
+      <button type="button" aria-pressed="{{ forloop.first }}" data-code="{{ market.code }}">{{ market.code }}</button>
       {% endfor %}
     </div>
   </div>
@@ -57,10 +55,7 @@ image: /newsite/screens/assets.webp
     <div>
       <h2>{{ plan.name }}</h2>
       <strong aria-live="polite" aria-atomic="true">
-        {% for code in currencies %}
-          {% capture rate %}{% include newsite/plan-rate.html price=plan.price currency=code %}{% endcapture %}
-          <b data-price="{{ code }}" data-rate="{{ rate }}" data-plan="{{ plan.name }}"{% unless forloop.first %} hidden{% endunless %}><span>{{ symbols[forloop.index0] }}</span>{{ rate }}</b>
-        {% endfor %}
+        {% include newsite/plan-prices.html plan=plan %}
       </strong>
       <span class="price-unit">per user per month, ex VAT</span>
       <a class="ss-demo" data-ss-form-type="trial_signup" href="{{ site.signup_url }}">Start free trial</a>
@@ -101,7 +96,6 @@ image: /newsite/screens/assets.webp
   </div>
 </section>
 <script>
-  const currencies = document.querySelector('.currencies');
   const estimate = document.querySelector('.estimate');
   const users = estimate.querySelector('input');
   const totals = estimate.querySelector('output');
@@ -126,20 +120,7 @@ image: /newsite/screens/assets.webp
   estimate.addEventListener('toggle', updateEstimate);
   estimate.hidden = false;
   if (location.hash === '#team-cost') estimate.open = true;
-  currencies.addEventListener('click', event => {
-    const code = event.target.dataset.code;
-    if (!code) return;
-    currencies.querySelectorAll('button').forEach(button => {
-      button.setAttribute('aria-pressed', button.dataset.code === code);
-    });
-    document.querySelectorAll('[data-price]').forEach(price => {
-      price.hidden = price.dataset.price !== code;
-    });
+  document.addEventListener('smartspanner:currency', () => {
     if (estimate.open) updateEstimate();
   });
-  currencies.hidden = false;
-  const requestedCurrency = new URLSearchParams(location.search).get('currency');
-  for (const button of currencies.querySelectorAll('button')) {
-    if (button.dataset.code === requestedCurrency) button.click();
-  }
 </script>
