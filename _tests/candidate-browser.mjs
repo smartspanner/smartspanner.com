@@ -121,7 +121,12 @@ try {
     assert.ok(await demo.locator('img').isHidden());
     assert.equal(await demo.locator('.check-line:visible').count(),3);
     assert.equal(await demo.locator('.check-panel button:visible').count(),0);
-    await demo.locator('.check-intro [data-alerts]').click();
+    const alertsButton = demo.locator('[data-alerts]');
+    const action = await alertsButton.boundingBox();
+    const completed = await demo.locator('.check-demo').boundingBox();
+    assert.ok(action.y >= completed.y + completed.height);
+    assert.ok(Math.abs(action.x + action.width / 2 - completed.x - completed.width / 2) < 1);
+    await alertsButton.click();
     assert.ok(await demo.locator('img').isHidden());
     const alerts = demo.locator('.check-alerts li');
     assert.equal(await alerts.count(),3);
