@@ -73,13 +73,13 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   font-size: 12px;
 }
 .ss-legal > span { flex-grow:1 }
-.ss-market { position:relative; margin-left:auto }
+.ss-market { position:relative; margin-top:8px; font-size:13px }
 .ss-market summary { display:flex; gap:8px; align-items:center; padding:10px 0; cursor:pointer; color:var(--ink); list-style:none }
 .ss-market summary::-webkit-details-marker { display:none }
 .ss-market summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); margin:-3px 3px 0 2px }
 .ss-market[open] summary::after { transform:rotate(225deg); margin-top:3px }
 .ss-market-options {
-  position:absolute; z-index:5; right:0; bottom:100%; width:min(268px,88vw);
+  position:absolute; z-index:5; left:0; bottom:100%; width:min(268px,88vw);
   background:white; padding:10px; border-radius:8px; border:1px solid var(--rule);
   box-shadow:0 8px 26px #0002; color:var(--ink);
 }
@@ -91,10 +91,7 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
 .ss-market-options button[aria-pressed=true] { background:#fff3ce }
 .ss-market-options button[aria-pressed=true]::after { content:"✓"; float:right }
 .ss-market-options :is(button,a):hover { background:#f1f2f2 }
-@media (max-width:1100px) {
-  .ss-legal { column-gap:10px }
-}
-@media (max-width:1050px) {
+@media (max-width:900px) {
   .ss-legal > span { width:100% }
 }
 @media (max-width: 1150px) {

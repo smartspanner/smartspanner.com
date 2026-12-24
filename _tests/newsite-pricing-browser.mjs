@@ -43,7 +43,9 @@ try {
       await page.goBack();
     }
     await page.goto(base + 'index.html');
-    await page.click('.ss-market summary');
+    await page.click('.ss-company .ss-demo + .ss-market summary');
+    const menu = await page.locator('.ss-market-options').boundingBox();
+    assert.ok(menu.x >= 0 && menu.x + menu.width <= width, 'Currency options fit the viewport');
     await page.click('[data-currency=AUD]');
     assert.equal(await page.locator('[data-price=AUD]:visible').count(), 3);
     await page.goto(base + 'pricing/');
