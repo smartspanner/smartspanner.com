@@ -163,3 +163,16 @@ test('regional guides show the same three monthly rates as the pricing page', ()
     assert.ok(guide.includes('/newsite/pricing/?currency=' + code));
   }
 });
+
+test('work order and fire risk assessments are available on Advanced across public summaries', () => {
+  for (const file of ['pricing/index.html', 'shire-system-alternative/index.html', 'llms.txt', 'llms-full.txt',
+    'newsite/pricing/index.html', 'newsite/all-features/index.html', 'newsite/llms-full.txt']) {
+    const text = fs.readFileSync(path.join(dir, '..', file), 'utf8').replace(/<[^>]*>/g, ' ');
+    assert.match(text, /risk assessments/i, file);
+    assert.doesNotMatch(text, /risk assessments?[^.\n]{0,80}coming soon/i, file);
+  }
+  const guide = fs.readFileSync(path.join(dir, 'llms-full.txt'), 'utf8');
+  for (const feature of ['risk-assessment-software', 'fire-risk-assessment-software']) {
+    assert.ok(guide.includes('/' + feature + '/) (Advanced)'), feature);
+  }
+});

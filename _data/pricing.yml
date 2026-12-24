@@ -48,7 +48,7 @@ plans:
       - Asset Lockout
       - API Access
       - Fire Risk Assessments
-      - "Risk Assessments *coming soon"
+      - Risk Assessments
 
 all_plans_include:
   - name: Works order management

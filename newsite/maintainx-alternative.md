@@ -29,7 +29,7 @@ Professional includes checklists attached to jobs. Advanced adds separate equipm
 
 MaintainX Essential lists unlimited recurring work orders but limits jobs with attached procedures. Premium lifts the procedure limit. If every weekly inspection needs a procedure, ask how that limit is counted.
 
-[Review the supplier’s published details](https://www.getmaintainx.com/pricing) · Checked 21 December 2026.
+[Review the supplier’s published details](https://www.getmaintainx.com/pricing) · Checked 24 December 2026.
 
 ## Questions for MaintainX and Smartspanner
 

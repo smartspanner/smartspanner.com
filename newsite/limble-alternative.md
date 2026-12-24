@@ -29,7 +29,7 @@ Essential covers multiple sites, asset records and preventive maintenance. Initi
 
 Limble lists offline mobile use under Premium+ and multi-location tools and reporting under Enterprise. Smartspanner needs a connection on mobile. If your plant rooms have poor coverage, include one in your trial.
 
-[Review the supplier’s published details](https://limble.com/pricing) · Checked 21 December 2026.
+[Review the supplier’s published details](https://limble.com/pricing) · Checked 24 December 2026.
 
 ## Questions for Limble and Smartspanner
 

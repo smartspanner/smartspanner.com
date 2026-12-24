@@ -23,7 +23,7 @@ rows:
   - {capability: Condition monitoring, smart: 'Yes — Advanced', shire: "Yes"}
   - {capability: Purchasing, smart: 'Yes — Advanced', shire: "Yes"}
   - {capability: Permits to work, smart: 'Yes — Advanced', shire: "Yes"}
-  - {capability: Risk assessments, smart: 'Fire risk assessments — Advanced; general risk assessments coming soon', shire: "Yes"}
+  - {capability: Risk assessments, smart: 'Work order and fire risk assessments — Advanced', shire: "Yes"}
   - {capability: API, smart: 'Yes — Advanced', shire: "Yes"}
   - {capability: Reporting & KPIs, smart: 'Excel reporting on all plans; advanced statistics on Advanced', shire: "Yes"}
   - {capability: Multi-language, smart: "Yes", shire: "Yes"}

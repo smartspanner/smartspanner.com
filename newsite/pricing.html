@@ -76,7 +76,7 @@ image: /newsite/screens/assets.webp
         <li><a href="{{ '/newsite/security/' | relative_url }}">Multi-factor authentication (MFA)</a></li>
         {% else %}
         {% for feature in plan.differentiators %}
-        {% assign label = feature | replace: 'Risk Assessments *coming soon', 'Risk Assessments' | downcase | capitalize | replace: 'Api access', 'API access' %}
+        {% assign label = feature | downcase | capitalize | replace: 'Api access', 'API access' %}
         {% assign destination = page.feature_links[label] %}
         <li>{% if destination %}<a href="{{ '/newsite' | append: destination | relative_url }}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</li>
         {% endfor %}

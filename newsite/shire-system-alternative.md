@@ -23,13 +23,13 @@ Choose a job involving a contractor. Follow the service record, supporting docum
 
 ## How Smartspanner handles it
 
-Professional includes subcontractors and procedures. Advanced adds permits, lockout records and API access. Smartspanner is cloud hosted.
+Professional includes subcontractors and procedures. Advanced adds [work order risk assessments](/risk-assessment-software/), permits, lockout records and API access. Smartspanner is cloud hosted.
 
 ## What ShireSystem publishes
 
 Eleco describes a mobile work requester, document control and audit reporting for ShireSystem. Bring an example of a report you depend on and check how each system retrieves the original job and supporting documents.
 
-[Review the supplier’s published details](https://eleco.com/products/shiresystem/features/) · Checked 21 December 2026.
+[Review the supplier’s published details](https://eleco.com/products/shiresystem/features/) · Checked 24 December 2026.
 
 ## Questions for ShireSystem and Smartspanner
 

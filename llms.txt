@@ -34,7 +34,7 @@ Smartspanner is a cloud CMMS alternative to ShireSystem (also searched as “Shi
 
 - Comparison: https://smartspanner.com/shire-system-alternative/
 - Pricing: https://www.smartspanner.com/pricing/ — Essential £18, {{ site.data.pricing.plans[1].name }} £{{ site.data.pricing.plans[1].price }} and Advanced £{{ site.data.pricing.plans[2].price }} per user/month, excluding applicable taxes; reviewed 19 October 2026.
-- Package differences: {{ site.data.pricing.plans[1].name }} adds procedures, checklists and inspections, contractors and labels. Advanced adds equipment checks, condition monitoring, purchasing, permits, asset lockout, API access and fire risk assessments. Dedicated RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}. General risk assessments are coming soon.
+- Package differences: {{ site.data.pricing.plans[1].name }} adds procedures, checklists and inspections, contractors and labels. Advanced adds equipment checks, condition monitoring, purchasing, permits, asset lockout, API access, work order risk assessments and fire risk assessments. Dedicated RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}.
 - Fit matters: ShireSystem may suit organisations needing on-premise deployment, dedicated advanced resource planning, detailed document controls or extensive configuration. Smartspanner requires an internet connection, including its native iOS and Android apps.
 - Switching: available exports can be assessed for migration; transfer of every field or historical record is not guaranteed. Discuss the existing setup with Smartspanner before deciding.
 

@@ -29,7 +29,7 @@ Essential covers the asset, job and spare part. Advanced adds purchase orders an
 
 Fiix lists purchasing, requests for quotation and inventory cycle counts under Professional. Ask both suppliers to walk through a partial delivery and show how the outstanding balance appears.
 
-[Review the supplier’s published details](https://fiixsoftware.com/cmms/pricing/) · Checked 21 December 2026.
+[Review the supplier’s published details](https://fiixsoftware.com/cmms/pricing/) · Checked 24 December 2026.
 
 ## Questions for Fiix and Smartspanner
 

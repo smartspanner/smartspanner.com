@@ -29,7 +29,7 @@ The iOS and Android apps are included in Essential and need an internet connecti
 
 UpKeep lists offline mobile use under Professional. If some sites have no signal, test that mode and check what the technician can see and update before reconnecting.
 
-[Review the supplier’s published details](https://upkeep.com/pricing/) · Checked 21 December 2026.
+[Review the supplier’s published details](https://upkeep.com/pricing/) · Checked 24 December 2026.
 
 ## Questions for UpKeep and Smartspanner
 
