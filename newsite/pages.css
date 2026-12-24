@@ -259,6 +259,8 @@ main dl, main dd { margin: 0 }
 .guide-copy > :first-child { margin-top:0 }
 .guide-copy p + p { margin-top:1em }
 .guide-copy img { max-width:100%; height:auto }
+.guide-copy .qr-label { display:block; max-width:480px; margin:24px 0 }
+.guide-copy .qr-label img { border-color:var(--rule) }
 .guide-copy section { padding:0; margin-bottom:34px }
 .guide-copy table { display:block; overflow-x:auto; border-collapse:collapse; font-size:14px; margin:24px 0 }
 .guide-copy :is(th,td) { text-align:left; vertical-align:top; min-width:9em; padding:12px; border-bottom:1px solid var(--rule) }

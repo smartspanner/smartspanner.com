@@ -1,4 +1,4 @@
 {% assign screen_url = '/newsite/screens/' | append: include.screen | append: '.webp' | relative_url %}
-<a class="job-preview" href="{{ screen_url }}" aria-label="View full size — {{ include.alt | escape }}">
-  <img src="{{ screen_url }}" width="2000" height="1250" loading="lazy" alt="{{ include.alt | escape }}">
+<a class="job-preview{% if include.label %} qr-label{% endif %}" href="{{ screen_url }}" aria-label="View full size — {{ include.alt | escape }}">
+  <img src="{{ screen_url }}" width="{{ include.width | default: 2000 }}" height="{{ include.height | default: 1250 }}" loading="lazy" alt="{{ include.alt | escape }}">
 </a>

@@ -37,7 +37,9 @@ Group assets by site and location. Give identical machines distinct references a
 
 ## Asset labels
 
-Two identical machines stand side by side. Scan the QR label on the machine in front of you to open its record and check its service history before raising a job.
+Oiltech labels each cartridge filter bank with its own asset ID and location. In Foundry Bay 2, a technician can scan the QR code with the [mobile app](/mobile-cmms/) to open the right record and check its service history before raising a job.
+
+{% include newsite/guide-screen.html screen="asset-label" label=true width=1698 height=564 alt="Oiltech Bearings QR label for cartridge filter bank OB-09-04-FLT in Foundry, Bay 2" %}
 
 ## Start with one area
 

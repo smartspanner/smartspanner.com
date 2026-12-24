@@ -31,7 +31,9 @@ Open the machine record and check linked parts. Use the store and bin location t
 
 ## Spare part labels
 
-Create a QR label for each part and put it on the bin. When two seals look alike, scan the label to check the part number and stock level before requesting more.
+The label on bin P-04 identifies the 25T cable gland and shows a minimum stock of three. Scan its QR code to find the same part in the [mobile replenishment screen](#mobile-replenishment) and check how many are in stock before requesting more.
+
+{% include newsite/guide-screen.html screen="spare-label" label=true width=1680 height=525 alt="QR label for cable gland 25T, part OBP-0229, bin P-04, minimum stock 3" %}
 
 ## Keep the stock record useful
 
