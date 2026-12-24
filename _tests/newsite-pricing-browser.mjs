@@ -43,6 +43,11 @@ try {
       await page.goBack();
     }
     await page.goto(base + 'index.html');
+    const gaps = await page.locator('.ss-company > *').evaluateAll(items => {
+      const boxes = items.map(el => el.getBoundingClientRect());
+      return boxes.slice(1).map((box, i) => box.top - boxes[i].bottom);
+    });
+    assert.deepEqual(gaps, [16, 16, 16, 16], 'Even footer spacing at ' + width);
     await page.click('.ss-company .ss-demo + .ss-market summary');
     const menu = await page.locator('.ss-market-options').boundingBox();
     assert.ok(menu.x >= 0 && menu.x + menu.width <= width, 'Currency options fit the viewport');

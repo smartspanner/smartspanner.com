@@ -48,10 +48,9 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   align-items: flex-start;
   border-right: 1px solid #c5c9cb;
   padding-right: 16px;
-  gap: 5px;
+  gap: 16px;
 }
-.ss-company .ss-logo { filter: brightness(0); width: min(165px, 100%); margin-bottom: 12px }
-.ss-company .ss-demo { margin-top: 14px }
+.ss-company .ss-logo { filter: brightness(0); width: min(165px, 100%) }
 .ss-directory { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 4%; align-content: start }
 .ss-directory summary { font-weight: 550; color: var(--ink); cursor: pointer; list-style: none; margin-bottom: 12px }
 .ss-directory summary::-webkit-details-marker { display: none }
@@ -72,8 +71,8 @@ a.ss-demo:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
   font-size: 12px;
 }
 .ss-legal > span { flex-grow:1 }
-.ss-market { position:relative; margin-top:8px; font-size:13px }
-.ss-market summary { display:flex; gap:8px; align-items:center; padding:10px 0; cursor:pointer; color:var(--ink); list-style:none }
+.ss-market { position:relative; font-size:13px }
+.ss-market summary { display:flex; gap:8px; align-items:center; padding:0 0 10px; cursor:pointer; color:var(--ink); list-style:none }
 .ss-market summary::-webkit-details-marker { display:none }
 .ss-market summary::after { content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); margin:-3px 3px 0 2px }
 .ss-market[open] summary::after { transform:rotate(225deg); margin-top:3px }
