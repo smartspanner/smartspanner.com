@@ -6,13 +6,21 @@
   const sample = photo.dataset.src
   const alt = photo.alt
   const file = find('input')
-  const note = find('#check-note')
   const description = find('#check-description')
   const assignee = find('select')
   const question = find('#seal-question').textContent
+  const prompt = find('#check-prompt')
+  const instructions = {
+    check: [...prompt.childNodes],
+    photo: ['Select Record photo to attach the evidence and complete the checklist.'],
+    complete: ['Open Inspection alerts to see the fault that needs attention.'],
+    alerts: ['Create a work order from the alert. The failed check and photo carry over.'],
+    draft: ['Review the description, choose who will repair the pump and create the work order.'],
+    job: ['The repair is now linked to the original inspection. Reset to try again.']
+  }
   const stages = {
     check: 'Daily inspection',
-    photo: 'Record the leak',
+    photo: 'Photo required · Seal leak',
     complete: 'Inspection complete',
     alerts: 'Inspection alerts',
     draft: 'New work order',
@@ -21,6 +29,7 @@
   function show(state) {
     if (state === 'photo') photo.src = sample
     demo.querySelectorAll('[data-state]').forEach(panel => panel.hidden = panel.dataset.state !== state)
+    prompt.replaceChildren(...instructions[state])
     find('[data-title]').textContent = stages[state]
     find('[data-title]').focus({preventScroll:true})
     if (demo.getBoundingClientRect().top < 0) demo.scrollIntoView({block:'start'})
@@ -33,20 +42,18 @@
     else photo.removeAttribute('src')
     photo.alt = !url || url === sample ? alt : 'Selected inspection photo'
     find('[data-feedback]').textContent = message
-    find('[data-complete]').disabled = !url
+    find('[data-complete]').disabled = false
     file.value = ''
   }
   function reset() {
     show('check')
     attach(null, 'Photos stay on this device.')
-    note.value = note.defaultValue
     description.value = ''
     assignee.selectedIndex = 0
     for (const selector of ['[data-description]', '[data-finding]', '[data-owner]']) find(selector).textContent = ''
   }
   on('reset', reset)
   find('[data-result=fail]').onclick = () => show('photo')
-  on('sample', () => attach(sample, '✓ Sample photo attached'))
   on('upload', () => file.click())
   file.addEventListener('change', async () => {
     const image = file.files[0]
@@ -61,7 +68,7 @@
     preview.src = url
     try {
       await preview.decode()
-      if (current === revision) attach(url, '✓ Photo attached on this device')
+      if (current === revision) attach(url, 'Photo selected. It stays on this device.')
       else URL.revokeObjectURL(url)
     } catch {
       URL.revokeObjectURL(url)
@@ -70,7 +77,7 @@
   })
   on('complete', () => {
     find('[data-question]').textContent = question
-    find('[data-finding]').textContent = note.value.trim() || 'Seal leak reported.'
+    find('[data-finding]').textContent = 'Water dripping from the shaft seal.'
     show('complete')
   })
   on('alerts', () => show('alerts'))

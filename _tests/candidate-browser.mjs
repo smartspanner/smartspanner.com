@@ -100,15 +100,19 @@ try {
     assert.ok(await demo.locator('[data-result=pass]').isDisabled());
     assert.ok(await demo.getByRole('button',{name:'N/A'}).isDisabled());
     assert.ok(await demo.locator('img').isHidden());
-    assert.ok(await demo.evaluate(el => el.offsetWidth <= 620));
+    const prompt = demo.locator('#check-prompt');
+    assert.match(await prompt.innerText(), /Select No · Fail/);
+    const intro = await demo.locator('.check-intro').boundingBox();
+    const card = await demo.locator('.check-demo').boundingBox();
+    assert.ok(card.width <= 620);
+    assert.ok(width === 320 ? intro.y + intro.height <= card.y : intro.x + intro.width <= card.x);
     await demo.locator('[data-result=fail]').click();
+    assert.match(await prompt.innerText(), /Select Record photo/);
     await page.waitForFunction(() => document.querySelector('#try-checklist img').naturalWidth > 0);
     assert.ok(await demo.locator('img').isVisible());
-    assert.ok(await demo.locator('[data-complete]').isDisabled());
-    await demo.locator('#check-note').fill('Drip below the shaft.');
-    if (width === 320) {
-      await demo.locator('[data-sample]').click();
-    } else {
+    assert.equal(await demo.locator('textarea:visible').count(),0);
+    assert.ok((await demo.locator('img').boundingBox()).width > 200);
+    if (width !== 320) {
       await demo.locator('input[type=file]').setInputFiles(path.join(root,'pump-seal.webp'));
       await demo.locator('[data-complete]:enabled').waitFor();
       assert.ok((await demo.locator('img').getAttribute('src')).startsWith('blob:'));
@@ -117,11 +121,11 @@ try {
     assert.ok(await demo.locator('img').isHidden());
     await demo.locator('[data-alerts]').click();
     assert.ok(await demo.locator('img').isHidden());
-    assert.equal(await demo.locator('[data-finding]').innerText(),'Drip below the shaft.');
+    assert.equal(await demo.locator('[data-finding]').innerText(),'Water dripping from the shaft seal.');
     await demo.locator('[data-raise]').press('Enter');
     assert.ok(await demo.locator('img').isHidden());
     const description = await demo.locator('#check-description').inputValue();
-    assert.ok(description.includes('Step 3') && description.includes('Drip below the shaft.'));
+    assert.ok(description.includes('Step 3') && description.includes('Water dripping from the shaft seal.'));
     assert.ok(description.includes(await demo.locator('#seal-question').textContent()));
     await demo.locator('select').selectOption('Rachel');
     await demo.locator('[data-save]').click();
@@ -130,6 +134,7 @@ try {
     assert.match(await demo.locator('[data-owner]').innerText(),/Rachel/);
     assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth));
     await demo.locator('[data-reset]').click();
+    assert.match(await prompt.innerText(), /Select No · Fail/);
     assert.ok(await demo.locator('img').isHidden());
     assert.ok(await demo.locator('[data-result=fail]').isVisible());
     assert.equal(await demo.locator('img').getAttribute('src'),null);
