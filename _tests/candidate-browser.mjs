@@ -33,6 +33,11 @@ try {
   for (const width of [1440,320]) {
     await page.setViewportSize({width,height:900});
     await page.goto(origin+'/');
+    assert.equal(await page.locator('#practice-title').innerText(),'Smartspanner on the shop floor');
+    const headerDemo = page.locator('#ss-navigation .ss-demo');
+    assert.equal(await headerDemo.textContent(),'Request a demo');
+    assert.equal(await headerDemo.getAttribute('href'),'/book-a-demo/');
+    assert.equal(await headerDemo.getAttribute('data-ss-form-type'),'demo_request');
     const trial = page.locator('main [data-ss-form-type="trial_signup"]').first();
     assert.equal(await trial.getAttribute('href'),'https://app.smartspanner.com/signup');
     if (width === 320) {
@@ -78,7 +83,9 @@ try {
     assert.ok((await player.getAttribute('src')).startsWith('https://player.mediadelivery.net/embed/'));
     await page.click('#overview button');
     await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
-    await page.locator('main a[href="/book-a-demo/"]').first().click();
+    if (width === 320) await page.click('.ss-menu');
+    await headerDemo.click();
+    assert.equal(await headerDemo.getAttribute('href'),'#demo-request');
     await page.waitForSelector('#demo-request');
     if (width === 320) await page.locator('.ss-directory summary').last().click();
     await page.click('.ss-directory a[href="/contact/"]');

@@ -1,1 +1,1 @@
-<a class="ss-demo" href="{% if page.url contains '/newsite/' %}{{ '/newsite/book-a-demo/' | relative_url }}{% else %}https://www.smartspanner.com/book-a-demo/{% endif %}" data-ss-form-type="demo_request">Request a demo</a>
+<a class="ss-demo" href="{% if page.demo_preview %}#demo-request{% elsif page.url contains '/newsite/' %}{{ '/newsite/book-a-demo/' | relative_url }}{% else %}https://www.smartspanner.com/book-a-demo/{% endif %}" data-ss-form-type="demo_request">Request a demo</a>
