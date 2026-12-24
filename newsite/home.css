@@ -154,12 +154,18 @@ h1, h2, h3 { text-wrap: balance }
 
 }
 .trial-note { margin-top: 14px; color: #b6babd; font-size: 13px }
-.hero .overview { display: inline-block; margin-top: 18px; font-size: 14px }
+.overview { display: inline-block; margin-top: 18px; font-size: 14px }
 .overview::before { content: ''; display: inline-block; margin-right: 9px; border: 5px solid transparent; border-left: 8px solid var(--amber) }
-#overview { width: min(94vw, 940px); border: 1px solid #383b3e; border-radius: 10px; padding: 0; background: var(--ink); color: white }
+#overview {
+  /* Reserve the 60px header, borders and breathing room above and below. */
+  --player-height: calc(100dvh - 100px);
+  width: min(94vw, 940px, var(--player-height) * 16 / 9);
+  max-height: calc(100dvh - 24px);
+  border: 1px solid #383b3e; border-radius: 10px; padding: 0; background: var(--ink); color: white;
+}
 #overview::backdrop { background: rgb(0 0 0 / 80%) }
-#overview form { display: flex; align-items: center; justify-content: space-between; padding: 8px 18px }
-#overview h2 { color: white; font-size: 16px }
+#overview form { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 18px }
+#overview h2 { color: white; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
 #overview button { min-height: 44px; font-size: 14px }
 #overview iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0 }
 .plans .examples h3 { font-size: 17px; font-weight: 500 }
@@ -188,8 +194,9 @@ html:has(#screenshot[open]) { overflow: hidden }
 .viewer-image img { margin: auto; max-width: 100%; max-height: 100%; flex: none; cursor: zoom-in }
 .viewer-image.expanded img { max-width: none; max-height: none; cursor: zoom-out }
 .examples strong [data-price] { font-weight:inherit }
-#overview.portrait { width: min(94vw, 460px, (100dvh - 90px) * .5625) }
+#overview.portrait { width: min(94vw, 460px, var(--player-height) * 9 / 16) }
 #overview.portrait iframe { aspect-ratio: 9 / 16 }
-#overview.portrait form { text-align: left; gap: 12px }
-#overview.portrait h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-#overview .video-link { font-size: 14px }
+@media (max-height: 530px) {
+  #overview.portrait form { justify-content: flex-end; padding-inline: 8px }
+  #overview.portrait h2 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%) }
+}

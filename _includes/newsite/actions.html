@@ -2,3 +2,7 @@
   {% include newsite/demo.html %}
   <a href="{{ site.signup_url }}" data-ss-form-type="trial_signup">Start free trial</a>
 </div>
+{% if page.walkthrough and include.closing != true %}
+  {% assign clip = site.data.walkthroughs[page.walkthrough] %}
+  <a class="overview" href="{{ clip.url }}" data-walkthrough="{{ clip.title | escape }}" aria-haspopup="dialog" aria-controls="overview">Mobile demo · {{ clip.title | escape }} ({{ clip.duration }})</a>
+{% endif %}

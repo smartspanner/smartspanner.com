@@ -1,6 +1,7 @@
 ---
 layout: newsite
 prototype_home: true
+walkthroughs: [work_order, asset, spares]
 social_title: Maintenance management, simplified.
 permalink: /newsite/
 sitemap: false
@@ -31,14 +32,6 @@ canonical_url: https://www.smartspanner.com/
         <figcaption><span>See where an urgent repair fits around planned work.</span> <a href="https://www.smartspanner.com/maintenance-scheduling-software/">Maintenance scheduling →</a></figcaption>
       </figure>
       <a class="overview" href="https://player.mediadelivery.net/play/770161/390b4c65-ee0e-4f56-953b-ebf54baa5929" aria-haspopup="dialog" aria-controls="overview">Watch the 4-minute product overview</a>
-      <dialog id="overview" aria-labelledby="overview-title">
-        <form method="dialog">
-          <h2 id="overview-title">Smartspanner overview</h2>
-          <a class="video-link" target="_blank" rel="noopener noreferrer" hidden>Open video ↗</a>
-          <button>Close</button>
-        </form>
-        <iframe title="Smartspanner product overview" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
-      </dialog>
     </section>
     <section class="story split">
       <div><small>AMES Goldsmith UK</small><h2>8–10 hours saved each week.</h2></div>
@@ -51,30 +44,17 @@ canonical_url: https://www.smartspanner.com/
     <section class="places" id="maintenance-in-practice" aria-labelledby="practice-title">
       <h2 id="practice-title">SmartSpanner on the workshop floor</h2>
       <div class="practice">
-        <a href="https://player.mediadelivery.net/play/770161/bcce5eaf-8c19-48bd-a919-27106c2bbd50" aria-haspopup="dialog" aria-controls="overview">
-          <img loading="lazy" src="{{ site.baseurl }}/newsite/work-order-video.jpg" width="1080" height="1920" alt="">
+        {% for key in page.walkthroughs %}
+        {% assign clip = site.data.walkthroughs[key] %}
+        <a href="{{ clip.url }}" data-walkthrough="{{ clip.title | escape }}" aria-haspopup="dialog" aria-controls="overview">
+          <img loading="lazy" src="{{ site.baseurl }}/newsite/{{ clip.poster }}" width="{{ clip.width }}" height="{{ clip.height }}" alt="">
           <div>
-            <h3>Complete a work order</h3>
-            <p>Take photos of the repair and close the job on your phone.</p>
-            <span>Watch video · 0:57</span>
+            <h3>{{ clip.title | escape }}</h3>
+            <p>{{ clip.description | escape }}</p>
+            <span>Watch video · {{ clip.duration }}</span>
           </div>
         </a>
-        <a href="https://vimeo.com/1218697105" aria-haspopup="dialog" aria-controls="overview">
-          <img loading="lazy" src="{{ site.baseurl }}/newsite/asset-video.jpg" width="640" height="1138" alt="">
-          <div>
-            <h3>Replace a machine</h3>
-            <p>See how Oiltech Bearings added a new grit blaster and retired the old one.</p>
-            <span>Watch video · 1:34</span>
-          </div>
-        </a>
-        <a href="https://vimeo.com/1212778543" aria-haspopup="dialog" aria-controls="overview">
-          <img loading="lazy" src="{{ site.baseurl }}/newsite/spares-video.jpg" width="640" height="1138" alt="">
-          <div>
-            <h3>Add a spare part</h3>
-            <p>Create a stock record while you have the part in front of you.</p>
-            <span>Watch video · 0:47</span>
-          </div>
-        </a>
+        {% endfor %}
       </div>
     </section>
     <section class="switch">

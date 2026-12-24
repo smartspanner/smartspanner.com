@@ -53,21 +53,28 @@ try {
     assert.equal(await player.getAttribute('src'),
       'https://player.mediadelivery.net/embed/770161/bcce5eaf-8c19-48bd-a919-27106c2bbd50?autoplay=true');
     assert.equal(await player.getAttribute('title'),'Complete a work order');
-    assert.equal(await page.locator('#overview.portrait .video-link:visible').getAttribute('href'),
-      await workOrder.getAttribute('href'));
+    assert.equal(await page.locator('#overview a').count(),0);
+    assert.equal(await page.locator('#overview-title').innerText(),'Complete a work order');
+    const checkPlayerFit = async height => {
+      await page.setViewportSize({width,height});
+      assert.ok(await page.locator('#overview').evaluate(dialog =>
+        dialog.scrollHeight <= dialog.clientHeight && dialog.scrollWidth <= dialog.clientWidth));
+      await page.setViewportSize({width,height:900});
+    };
+    await checkPlayerFit(568);
     await page.click('#overview button');
     await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
     for (const id of ['1218697105','1212778543']) {
       const link = page.locator('.practice a[href="https://vimeo.com/'+id+'"]');
       await link.click();
       assert.equal(await player.getAttribute('src'),'https://player.vimeo.com/video/'+id+'?dnt=1&autoplay=1');
-      assert.equal(await page.locator('#overview .video-link:visible').getAttribute('href'),await link.getAttribute('href'));
       assert.equal(await player.getAttribute('title'),await link.locator('h3').textContent());
       await page.keyboard.press('Escape');
       await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
     }
     await page.click('.overview');
     assert.equal(await page.locator('#overview.portrait').count(),0);
+    await checkPlayerFit(390);
     assert.ok((await player.getAttribute('src')).startsWith('https://player.mediadelivery.net/embed/'));
     await page.click('#overview button');
     await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
@@ -77,6 +84,18 @@ try {
     await page.click('.ss-directory a[href="/contact/"]');
     for (const href of ['tel:+441913001217','mailto:sales@smartspanner.com','mailto:support@smartspanner.com']) {
       await page.waitForSelector('main a[href="'+href+'"]');
+    }
+    for (const [slug,clip] of [
+      ['work-order-management-software','bcce5eaf-8c19-48bd-a919-27106c2bbd50'],
+      ['asset-management-software','1218697105'],
+      ['spare-part-inventory-software','1212778543']
+    ]) {
+      await page.goto(origin+'/'+slug+'/');
+      assert.equal(await player.getAttribute('src'),null);
+      await page.locator('a[data-walkthrough]').click();
+      assert.ok((await player.getAttribute('src')).includes(clip));
+      await checkPlayerFit(568);
+      await page.keyboard.press('Escape');
     }
     assert.deepEqual(await events(),[]);
   }

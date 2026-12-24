@@ -39,6 +39,16 @@
   {% include newsite/header.html %}
   <main id="main">
     {{ content }}
+    {% if page.prototype_home or page.walkthrough %}
+      <dialog id="overview" aria-labelledby="overview-title">
+        <form method="dialog">
+          <h2 id="overview-title">Smartspanner overview</h2>
+          <button>Close</button>
+        </form>
+        <iframe title="Smartspanner product overview" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </dialog>
+      <script defer src="{{ site.baseurl }}/newsite/walkthrough.js?v={{ site.time | date: '%s' }}"></script>
+    {% endif %}
     {% unless page.demo_preview or page.no_sales %}
     <section class="split start">
       {% if page.prototype_home %}
@@ -48,7 +58,7 @@
       <h2>Try Smartspanner with one job.</h2>
       <div><p>Bring a job you do regularly to a 45-minute demo with our UK team, or try it yourself with a 14-day free trial.</p>
       {% endif %}
-        {% include newsite/actions.html %}
+        {% include newsite/actions.html closing=true %}
       </div>
     </section>
     {% endunless %}
