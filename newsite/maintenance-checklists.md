@@ -44,8 +44,8 @@ Here’s an example of a completed record. Use your own equipment instructions a
 | --- | --- |
 | Asset and location | Pump P-04, packing hall |
 | Completed by | Jo, day shift, 14 May at 09.20 |
-| Check | Any signs of leakage at the seal? |
-| Response | Yes, photograph attached |
+| Check | Is the pump seal free from leaks? |
+| Response | No, photograph attached |
 | Action taken | Reported to shift supervisor |
 | Follow-up | Work order 1842, assigned to Jo, due 14 May |
 | Review | Supervisor to check the repair record before closing the finding |

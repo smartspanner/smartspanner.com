@@ -1,37 +1,69 @@
 <div id="try-checklist" class="check-demo" hidden>
   <div class="check-bar">
-    <span>Try a checklist</span>
+    <span>Guided demo · Report the leaking pump seal</span>
     <button type="button" data-reset>↺ Reset</button>
   </div>
+  <ol class="check-steps" aria-label="Inspection progress">
+    <li>Checklist</li><li>Photo</li><li>Inspection complete</li><li>Inspection alerts</li><li>Work order</li>
+  </ol>
   <div class="check-panel">
-    <div class="check-line"><strong>Pump P-04</strong><span>Packing hall</span></div>
-    <div class="check-line check-meta">Daily inspection <span data-count>2 of 3</span></div>
-    <div class="check-track"><div></div></div>
-    <div class="check-line check-done">Guard in place <span>✓ Pass</span></div>
-    <div class="check-line check-done">No unusual vibration <span>✓ Pass</span></div>
-    <div role="group" aria-labelledby="seal-question">
-      <div id="seal-question">Is the pump seal free from leaks?</div>
-      <div class="check-options">
-        <button type="button" data-result="pass" aria-pressed="false">Pass</button>
-        <button type="button" data-result="fail" aria-pressed="false">Fail</button>
+    <div class="check-content">
+      <div class="check-meta">Packing hall · Pump P-04</div>
+      <h2 tabindex="-1" data-title>Daily inspection</h2>
+      <div data-state="check">
+        <div class="check-line">Guard in place <span>✓ Pass</span></div>
+        <div class="check-line">No unusual vibration <span>✓ Pass</span></div>
+        <div role="group" aria-labelledby="seal-question">
+          <div id="seal-question">Is the pump seal free from leaks?</div>
+          <div class="check-options">
+            <button type="button" data-result="pass" disabled>Yes · Pass</button>
+            <button type="button" data-result="fail">No · Fail</button>
+            <button type="button" disabled>N/A</button>
+          </div>
+        </div>
+      </div>
+      <div data-state="photo" hidden>
+        <strong class="failure">Step 3 failed · Photo required</strong>
+        <label for="check-note">What did you find?</label>
+        <textarea id="check-note" rows="2" maxlength="240" autocomplete="off">Water dripping from the shaft seal.</textarea>
+        <div class="check-options">
+          <button type="button" data-sample>Attach sample photo</button>
+          <button type="button" class="secondary" data-upload>Choose a photo</button>
+          <input hidden type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="check-meta" role="status" data-feedback>Photos stay on this device.</div>
+        <button type="button" data-complete disabled>Complete checklist</button>
+      </div>
+      <div data-state="complete" hidden>
+        <strong>3 of 3 checks recorded · 1 failure</strong>
+        <p>The failed seal check is now in Inspection alerts.</p>
+        <button type="button" data-alerts>View inspection alerts (1)</button>
+      </div>
+      <div data-state="alerts" hidden>
+        <div class="check-line">Daily inspection · Step 3 <b class="failure">Failed</b></div>
+        <strong data-question></strong>
+        <p data-finding></p>
+        <button type="button" data-raise>+ Create work order</button>
+      </div>
+      <div data-state="draft" hidden>
+        <strong>Repair leaking pump seal</strong>
+        <label for="check-description">Description from inspection</label>
+        <textarea id="check-description" rows="4" required autocomplete="off"></textarea>
+        <label for="check-assignee">Assign to</label>
+        <select id="check-assignee"><option>Jo</option><option>Rachel</option><option>Callum</option></select>
+        <button type="button" data-save>Create work order</button>
+      </div>
+      <div data-state="job" hidden>
+        <strong>WO-1842 · Repair leaking pump seal</strong>
+        <p data-description></p>
+        <div class="check-line" data-owner></div>
+        <div class="check-meta">Linked to daily inspection · Step 3 failed</div>
       </div>
     </div>
-  </div>
-  <div aria-live="polite" aria-atomic="true">
-    <div class="check-outcome" data-state="waiting">Choose Pass or Fail to see what the next shift will see.</div>
-    <div class="check-outcome" data-state="pass" hidden>
-      <strong>✓ All three checks passed</strong>
-      No follow-up work for this inspection.
-    </div>
-    <div class="check-outcome" data-state="fail" hidden>
-      <strong>Seal leak recorded · Pump P-04</strong>
-      <button type="button" data-raise>+ Create follow-up work order</button>
-    </div>
-    <div class="check-outcome" data-state="job" hidden>
-      <strong>WO-1842 · Repair leaking pump seal</strong>
-      Pump P-04 · Assigned to Jo · Due today
-      <div class="check-source">Linked inspection · Seal check failed</div>
-    </div>
+    <figure>
+      <img src="{{ site.baseurl }}/newsite/pump-seal.webp" loading="lazy" alt="Water dripping from the shaft seal on pump P-04" width="1448" height="1086">
+      <figcaption>Sample photo · Water is dripping from the seal.</figcaption>
+    </figure>
   </div>
 </div>
 <script defer src="{{ site.baseurl }}/newsite/checklist-demo.js"></script>

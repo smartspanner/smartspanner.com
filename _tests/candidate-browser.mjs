@@ -87,18 +87,33 @@ try {
     }
     await page.goto(origin+'/maintenance-checklists/#try-checklist');
     const demo = page.locator('#try-checklist');
-    await demo.locator('[data-result=pass]').click();
-    assert.equal(await demo.locator('[data-count]').innerText(),'3 of 3');
-    assert.ok(await demo.locator('[data-state=pass]').isVisible());
-    await demo.locator('[data-result=fail]').click();
-    await demo.locator('[data-raise]').press('Enter');
-    assert.ok(await demo.locator('[data-state=job]').isVisible());
-    assert.equal(await demo.locator('[data-result=fail]').getAttribute('aria-pressed'),'true');
     assert.ok(await demo.locator('[data-result=pass]').isDisabled());
+    assert.ok(await demo.getByRole('button',{name:'N/A'}).isDisabled());
+    await demo.locator('[data-result=fail]').click();
+    assert.ok(await demo.locator('[data-complete]').isDisabled());
+    await demo.locator('#check-note').fill('Drip below the shaft.');
+    if (width === 320) {
+      await demo.locator('[data-sample]').click();
+    } else {
+      await demo.locator('input[type=file]').setInputFiles(path.join(root,'pump-seal.webp'));
+      await demo.locator('[data-complete]:enabled').waitFor();
+      assert.ok((await demo.locator('img').getAttribute('src')).startsWith('blob:'));
+    }
+    await demo.locator('[data-complete]').click();
+    await demo.locator('[data-alerts]').click();
+    assert.equal(await demo.locator('[data-finding]').innerText(),'Drip below the shaft.');
+    await demo.locator('[data-raise]').press('Enter');
+    const description = await demo.locator('#check-description').inputValue();
+    assert.ok(description.includes('Step 3') && description.includes('Drip below the shaft.'));
+    assert.ok(description.includes(await demo.locator('#seal-question').textContent()));
+    await demo.locator('select').selectOption('Rachel');
+    await demo.locator('[data-save]').click();
+    assert.equal(await demo.locator('[data-description]').textContent(),description);
+    assert.match(await demo.locator('[data-owner]').innerText(),/Rachel/);
     assert.ok(await demo.evaluate(el => el.scrollWidth <= el.clientWidth));
     await demo.locator('[data-reset]').click();
-    assert.equal(await demo.locator('[data-count]').innerText(),'2 of 3');
-    assert.equal(await demo.locator('[aria-pressed=true]').count(),0);
+    assert.ok(await demo.locator('[data-result=fail]').isVisible());
+    assert.ok(!(await demo.locator('img').getAttribute('src')).startsWith('blob:'));
     for (const [slug,clip] of [
       ['work-order-management-software','bcce5eaf-8c19-48bd-a919-27106c2bbd50'],
       ['asset-management-software','1218697105'],
