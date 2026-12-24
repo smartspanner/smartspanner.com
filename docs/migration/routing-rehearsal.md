@@ -102,3 +102,43 @@ redirects returned HTTP 200 and passed the separate browser navigation checks.
 - Repeat homepage and pricing checks from a normal visitor connection. The
   Cloudflare responses from the rehearsal environment were HTTP 403. Verify
   access before measuring cold and repeat visits on mobile and desktop.
+
+## Prepare Cloudflare redirects without changing production
+
+Run this in Bash from the repository root. Keep the output private because it
+includes unlisted URLs. Generate it again from the exact release candidate
+before activation.
+
+```bash
+set -euo pipefail
+candidate=$(sh _tests/build-candidate.sh | tail -1)
+rules=$(mktemp -d)/smartspanner-redirects.csv
+python3 _tests/cloudflare-redirects.py "$candidate" > "$rules"
+python3 _tests/check-cloudflare-redirects.py "$candidate" "$rules"
+echo "$rules"
+```
+
+The [Cloudflare CSV](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/reference/csv-file-format/)
+has no header. The December candidate produces 52 exact source URLs for 26
+aliases across both hosts, plus one bare-domain rule preserving the path.
+All rows use 301 and preserve the query string. Both schemes match. Other
+subdomains are excluded. The offline check verifies the file against the
+candidate. Provider behaviour still needs staging verification.
+
+1. Confirm both hosts are proxied and the account has room for the list.
+   Export existing redirects and record their order and enabled state. Check
+   Single Redirects, Bulk Redirects, Page Rules and any Workers for overlapping
+   rules. An earlier redirect that strips the query must be corrected at source.
+2. Import into a new inactive list. Review any conflicts with existing entries.
+   On staging use a separate list with staging hosts substituted throughout.
+   Restrict the rule to GET and HEAD. Test exact aliases before the general
+   apex redirect. Verify the destination pages are available before activation.
+3. Check both hostnames with and without query parameters. For example,
+   `/work-order-software/?utm_source=test&item=a%2Bb&item=c` should return
+   a single 301 to the www host at `/work-order-management-software/` with the
+   full query intact. Check a normal apex path such as `/pricing/` the same
+   way. Its www version should serve the page without redirecting. Verify
+   unrelated subdomains and paths below an exact alias are unaffected.
+4. Only activate production rules as part of the approved release. To revert,
+   disable the new rule, restore the saved rules and site build, then recheck
+   in a fresh browser profile. Browsers may retain previously cached 301s.
