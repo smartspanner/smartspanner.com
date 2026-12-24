@@ -4,8 +4,8 @@ permalink: /newsite/asset-management-software/
 canonical_url: https://www.smartspanner.com/asset-management-software/
 sitemap: false
 image: /newsite/screens/mixer.webp
-title: Asset management software
-description: Scan the QR code on a machine to find its service history, check the manual and see when the next job is due.
+title: Asset management software for maintenance teams
+description: Track machines and components by site, filter by criticality and scan QR labels to check service history, manuals and upcoming work.
 product: true
 parent: Features
 parent_url: /features/

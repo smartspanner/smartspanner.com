@@ -4,8 +4,8 @@ permalink: /newsite/maintenance-scheduling-software/
 canonical_url: https://www.smartspanner.com/maintenance-scheduling-software/
 sitemap: false
 image: /newsite/screens/week.webp
-title: Maintenance scheduling
-description: Look at next week’s jobs together. Decide what can wait for a planned stop and what needs an engineer today.
+title: Maintenance scheduling software
+description: Plan preventive maintenance on a weekly calendar, see who has each job and fit urgent repairs around scheduled work.
 product: true
 parent: Features
 parent_url: /features/

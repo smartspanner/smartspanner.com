@@ -114,3 +114,36 @@ test('visitors can reach public pages from the homepage without the review direc
   const special = ['review/', '404/', 'product-updates/'];
   assert.deepEqual(pages.filter(slug => !special.includes(slug) && !reachable.has(slug)), []);
 });
+
+test('preview page identities use the public canonical URLs', () => {
+  const origin = 'https://www.smartspanner.com';
+  for (const slug of pages) {
+    if (['review/', '404/', 'product-updates/'].includes(slug)) continue;
+    const html = read(slug);
+    const canonical = origin + '/' + slug;
+    assert.ok(html.includes('rel="canonical" href="' + canonical + '"'), slug);
+    if (html.includes('property="og:url"')) assert.ok(html.includes('property="og:url" content="' + canonical + '"'), slug);
+    for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      for (const node of JSON.parse(json)['@graph'] || []) {
+        if (node['@id']) assert.ok(node['@id'].startsWith(origin + '/'), slug);
+        if (node['@type'] === 'BreadcrumbList') assert.equal(node.itemListElement.at(-1).item, canonical);
+        if (node['@type'] === 'SoftwareApplication') assert.equal(node.offers.url, origin + '/pricing/');
+      }
+    }
+  }
+});
+
+test('preview product guides cover the catalogue and link to retained destinations', () => {
+  const catalogue = read('all-features');
+  const graph = JSON.parse(catalogue.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const features = graph.find(node => node['@type'] === 'SoftwareApplication').featureList;
+  assert.ok(features.length >= 36);
+  for (const name of ['llms.txt', 'llms-full.txt']) {
+    const guide = fs.readFileSync(path.join(dir, name), 'utf8');
+    assert.doesNotMatch(guide, /tenx\.fraction|newsite\/|support\.smartspanner|coming soon|\{[%{]/i);
+    for (const [, slug] of guide.matchAll(/https:\/\/www\.smartspanner\.com\/([^\s)]*)/g)) {
+      assert.ok(pages.includes(slug) || slug === 'llms-full.txt', slug);
+    }
+    if (name === 'llms-full.txt') for (const feature of features) assert.ok(guide.includes(feature), feature);
+  }
+});

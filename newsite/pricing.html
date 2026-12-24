@@ -22,8 +22,8 @@ feature_links:
 permalink: /newsite/pricing/
 canonical_url: https://www.smartspanner.com/pricing/
 sitemap: false
-title: CMMS pricing and plans
-description: Compare Smartspanner Essential, Professional and Advanced. View monthly prices per user in five currencies. Try it free for 14 days without a credit card.
+title: CMMS pricing and team cost calculator
+description: Estimate monthly costs for your team in five currencies. Compare Essential, Professional and Advanced plans and try Smartspanner free for 14 days.
 image: /newsite/screens/assets.webp
 ---
 {% assign pricing = site.data.pricing %}
@@ -43,7 +43,7 @@ image: /newsite/screens/assets.webp
       {% endfor %}
     </div>
   </div>
-  <details class="estimate" hidden>
+  <details class="estimate" id="team-cost" hidden>
     <summary>Estimate your team’s monthly cost (ex VAT)</summary>
     <div class="estimate-body">
       <label>Number of users
@@ -127,6 +127,7 @@ image: /newsite/screens/assets.webp
   users.addEventListener('input', updateEstimate);
   estimate.addEventListener('toggle', updateEstimate);
   estimate.hidden = false;
+  if (location.hash === '#team-cost') estimate.open = true;
   currencies.addEventListener('click', event => {
     const code = event.target.dataset.code;
     if (!code) return;

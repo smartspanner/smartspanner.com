@@ -24,7 +24,7 @@ module NewsitePreview
                  else next
                  end
         page = Jekyll::PageWithoutAFile.new(site, site.source, "newsite#{url}", 'index.html')
-        page.data = source.data.slice('title', 'description', 'image', 'meta_title', 'audit_assessment')
+        page.data = source.data.slice('last_modified_at', 'title', 'description', 'image', 'meta_title', 'audit_assessment')
         page.data.merge!('layout' => layout, 'permalink' => "/newsite#{url}", 'sitemap' => false,
           'robots' => 'noindex, nofollow', 'canonical_url' => "https://www.smartspanner.com#{url}",
           'no_sales' => true, 'links' => source.data['related_links'] || [
@@ -54,9 +54,6 @@ module NewsitePreview
     previews = site.pages.select { |p| p.url.start_with?('/newsite/') && p.url.end_with?('/') }
     routes = previews.map(&:url).to_set
     previews.each do |page|
-      if page.data['layout'] == 'assessment'
-        page.output.sub!(%r{<link rel="canonical" href="[^"]+">}, %(<link rel="canonical" href="#{page.data['canonical_url']}">))
-      end
       page.output.gsub!(%r{(<a\b[^>]*?\bhref=")([^"]+)(".*?>)}i) do |tag|
         prefix, href, suffix = $1, $2, $3
         unless tag.include?('data-ss-form-type')

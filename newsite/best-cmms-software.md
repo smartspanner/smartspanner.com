@@ -4,8 +4,9 @@ permalink: /newsite/best-cmms-software/
 canonical_url: https://www.smartspanner.com/best-cmms-software/
 sitemap: false
 image: /newsite/screens/assets.webp
-title: Choosing the best CMMS for your team
-description: Give each supplier the same job. Ask a planner to set it up, a technician to finish it and a manager to find the evidence.
+title: Best CMMS software for your team? A comparison guide
+heading: Choosing the best CMMS for your team
+description: Compare Smartspanner with MaintainX, Limble, Fiix, UpKeep and ShireSystem using the same maintenance job, team size and training needs.
 links:
 - title: MaintainX · recurring inspections
   url: /maintainx-alternative/
@@ -25,7 +26,7 @@ Choose an asset that has needed more than one repair. Ask each supplier to show 
 
 ## Compare the cost of the same work
 
-Ask for a price covering the same users, sites, training and integrations. Record the currency, billing period, taxes and any setup fees. Check which plan includes each task before comparing totals.
+Ask for a price covering the same users, sites, training and integrations. Record the currency, billing period, taxes and any setup fees. Check [which plan includes each task](/all-features/) before comparing totals. Use the [monthly cost calculator](/pricing/#team-cost) to price the same team in Smartspanner.
 
 | Test | What to check in Smartspanner |
 | --- | --- |

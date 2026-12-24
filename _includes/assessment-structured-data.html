@@ -1,5 +1,6 @@
-{% assign assessment_url = page.url | absolute_url %}
+{% assign assessment_url = page.canonical_url | default: page.url | absolute_url %}
 {% assign home_url = '/' | absolute_url %}
+{% if page.url contains '/newsite/' %}{% assign home_url = 'https://www.smartspanner.com/' %}{% endif %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,8 +31,8 @@
       "mainEntity": { "@id": "{{ assessment_url }}#assessment" },
       "breadcrumb": { "@id": "{{ assessment_url }}#breadcrumb" },
       "relatedLink": [
-        "{{ '/blog/what-is-cmms/' | absolute_url }}",
-        "{{ '/blog/how-to-choose-cmms/' | absolute_url }}"
+        "{{ home_url }}blog/what-is-cmms/",
+        "{{ home_url }}blog/how-to-choose-cmms/"
       ]
     },
     {

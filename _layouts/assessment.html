@@ -6,15 +6,17 @@
   <title>{{ page.meta_title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | absolute_url }}" title="LLMs.txt">
-  <link rel="alternate" type="text/plain" href="{{ '/llms-full.txt' | absolute_url }}" title="LLMs Full Context">
+  {% assign context_path = '' %}
+  {% if page.url contains '/newsite/' %}{% assign context_path = '/newsite' %}{% endif %}
+  <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
+  <link rel="alternate" type="text/plain" href="{{ context_path | append: '/llms.txt' | absolute_url }}" title="LLMs.txt">
+  <link rel="alternate" type="text/plain" href="{{ context_path | append: '/llms-full.txt' | absolute_url }}" title="LLMs Full Context">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.title | escape }}">
   <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="{{ page.meta_title | escape }}">
   <meta property="og:description" content="{{ page.description | escape }}">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:url" content="{{ page.canonical_url | default: page.url | absolute_url }}">
   <meta property="og:image" content="{{ page.image | absolute_url }}">
   <meta property="og:image:alt" content="Smartspanner maintenance dashboard">
   <meta name="twitter:card" content="summary_large_image">

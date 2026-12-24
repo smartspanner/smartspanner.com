@@ -4,8 +4,8 @@ permalink: /newsite/mobile-cmms/
 canonical_url: https://www.smartspanner.com/mobile-cmms/
 sitemap: false
 image: /newsite/screens/mobile-record.webp
-title: Mobile maintenance app
-description: Open a job beside the machine. Check what needs doing, add a photo and record the repair before you move on.
+title: Mobile CMMS app for iOS and Android
+description: Scan an asset QR code, check service history and update work orders from your phone. The mobile app is included on every Smartspanner plan.
 product: true
 parent: Features
 parent_url: /features/
@@ -21,7 +21,7 @@ alt: Mobile asset record with a parts washer photo, model and links to work orde
 ---
 ## Start with the QR code
 
-Two pumps look identical. Scan the label on the one in front of you to open its record. Check the latest service notes before you start a new work order.
+Two pumps look identical. Scan the [asset label](/asset-management-software/#asset-labels) on the one in front of you to open its record. Check the latest service notes before you start a new work order.
 
 ## Leave a useful handover
 

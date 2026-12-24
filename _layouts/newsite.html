@@ -8,11 +8,17 @@
   <title>{{ page.title | escape }}{% unless page.title contains 'Smartspanner' %} | Smartspanner{% endunless %}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.canonical_url }}">
-  <meta property="og:type" content="{% if page.customer %}article{% else %}website{% endif %}">
+  <link rel="alternate" type="text/plain" href="{{ '/newsite/llms.txt' | relative_url }}" title="Smartspanner product overview">
+  <link rel="alternate" type="text/plain" href="{{ '/newsite/llms-full.txt' | relative_url }}" title="Smartspanner features and plans">
+  <meta property="og:site_name" content="Smartspanner">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="{% if page.customer or page.parent_url == '/blog/' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ social_title | escape }}{% unless social_title contains 'Smartspanner' %} | Smartspanner{% endunless %}">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:url" content="{{ page.canonical_url }}">
   <meta property="og:image" content="{{ page.image | absolute_url }}">
+  {% if page.alt %}<meta property="og:image:alt" content="{{ page.alt | escape }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
   {% include structured-data.html homepage=page.prototype_home %}
   <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
