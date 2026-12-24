@@ -19,11 +19,17 @@ links:
 - title: Audit records
   url: /maintenance-compliance-software/
 photo: /newsite/screens/permit-to-work.webp
-alt: Permit for ultrasonic washer 04 linked to work order 2064 with access from 15:00 to 19:00
+alt: Draft permit for ultrasonic washer 04 linked to work order 2064 with proposed access from 15:00 to 19:00
 ---
 ## Before the job
 
-Oiltech’s permit for ultrasonic washer 04 covers a four-hour window, from 15:00 to 19:00. It names the contractor and links to work order 2064 for cleaning the bath and servicing the transducer bank. The people responsible for authorisation should follow your site’s permit procedure.
+Oiltech’s draft permit for ultrasonic washer 04 proposes a four-hour window, from 15:00 to 19:00. It names the contractor and links to work order 2064 for cleaning the bath and servicing the transducer bank. The people responsible for authorisation should follow your site’s permit procedure.
+
+## Check which permits have been issued
+
+The register shows each permit’s status and expiry time. At Oiltech, the roller conveyor and electric forklift permits have been issued. The washer permit is still in draft.
+
+{% include newsite/guide-screen.html screen="permit-register" alt="Current permits showing two issued and six in draft, including the permit for ultrasonic washer 04" %}
 
 ## At handover
 
