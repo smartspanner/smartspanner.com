@@ -46,14 +46,21 @@ try {
       await page.keyboard.press('Escape');
       assert.ok(await page.locator('.ss-menu:focus').count());
     }
-    assert.equal(await page.locator('.practice-photos img').count(),1);
-    for (const id of ['machine','building','inspection']) {
-      await page.click('[data-photo="'+id+'"] summary');
-      await page.waitForFunction(id => {
-        const image = document.querySelector('.practice-photos img[aria-hidden=false]');
-        return image?.id === id && image.naturalWidth > 0;
-      },id);
+    const player = page.locator('#overview iframe');
+    assert.equal(await player.getAttribute('src'), null);
+    for (const id of ['1218697105','1212778543']) {
+      const link = page.locator('.practice a[href="https://vimeo.com/'+id+'"]');
+      await link.click();
+      assert.equal(await player.getAttribute('src'),'https://player.vimeo.com/video/'+id+'?dnt=1&autoplay=1');
+      assert.equal(await page.locator('#overview .vimeo-link:visible').getAttribute('href'),await link.getAttribute('href'));
+      assert.equal(await player.getAttribute('title'),await link.locator('h3').textContent());
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
     }
+    await page.click('.overview');
+    assert.ok((await player.getAttribute('src')).startsWith('https://player.mediadelivery.net/embed/'));
+    await page.click('#overview button');
+    await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
     await page.locator('main a[href="/book-a-demo/"]').first().click();
     await page.waitForSelector('#demo-request');
     if (width === 320) await page.locator('.ss-directory summary').last().click();

@@ -75,48 +75,38 @@ small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .11em
 .story small::before { content: ''; display: inline-block; background: var(--ink); width: 28px; height: 4px; margin: 0 12px 3px 0 }
 .places, .plans { background: var(--surface) }
 .examples { margin-top: clamp(40px, 4vw, 58px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 64px) }
-.practice {
+.practice { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px }
+.practice a {
   display: grid;
-  grid-template-columns: 45% 1fr;
+  grid-template-columns: 32% 1fr;
   align-items: center;
-  gap: 6%;
-  margin-top: 44px;
+  gap: clamp(16px, 2.4vw, 36px);
+  padding: clamp(16px, 2vw, 30px);
+  border-radius: 12px;
+  background: white;
+  text-decoration: none;
 }
-.practice-photos { position: relative; aspect-ratio: 3 / 2 }
-.practice-photos img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.practice img { width: 100%; height: auto; border-radius: 9px }
+.practice h3 { font-size: clamp(18px, 1.65vw, 23px) }
+.practice p { margin: 14px 0 22px; color: var(--copy); font-size: 15px }
+.practice span { display: inline-flex; gap: 10px; align-items: center; font-weight: 500; font-size: 14px }
+.practice span::before {
+  content: '';
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--amber) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13 10L24 17L13 24Z'/%3E%3C/svg%3E") center/contain;
 }
-.practice-photos img[aria-hidden=true] { opacity: 0 }
-@media (prefers-reduced-motion: no-preference) {
-  .practice-photos img { transition: opacity .22s ease }
+.practice a:hover span { text-decoration: underline; text-underline-offset: 4px }
+@media (max-width: 930px) {
+  .practice { grid-template-columns: 1fr; gap: 18px; margin-top: 30px }
+  .practice a { grid-template-columns: min(32%, 140px) 1fr }
 }
-.practice-questions { border-bottom: 1px solid var(--rule) }
-.practice details { border-top: 1px solid var(--rule) }
-.practice summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding-block: 22px;
-  color: var(--ink);
-  font-size: clamp(16px, 1.35vw, 20px);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -.02em;
-  cursor: pointer;
-  list-style: none;
+@media (max-width: 420px) {
+  .practice p { font-size: 14px; line-height: 1.45 }
+  .practice span { font-size: 13px; gap: 6px }
+  .practice span::before { width: 26px; height: 26px }
 }
-.practice summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
-.practice summary::-webkit-details-marker { display: none }
-.practice summary::after { content: '+'; font-size: 22px; font-weight: 400 }
-.practice details[open] summary::after { content: '−' }
-.practice summary:hover::after { color: var(--muted) }
-.practice p { max-width: 52ch; text-wrap: pretty }
-.practice a { display: inline-block; margin: 18px 0 26px; font-size: 14px }
 .examples h3 { font-size: clamp(16px, 1.2vw, 18px); letter-spacing: -.015em; line-height: 1.35 }
 .story ul { list-style: none; padding: 18px 0; border-block: 1px solid var(--rule); margin: 0 0 24px; font-size: 16px }
 .story li + li { margin-top: 6px }
@@ -152,9 +142,6 @@ h1, h2, h3 { text-wrap: balance }
   section { padding-block: 64px }
   h2 { font-size: 25px }
   .split, .examples { grid-template-columns: 1fr; gap: 44px }
-  .practice { grid-template-columns: 1fr; gap: 24px; margin-top: 32px }
-  .practice-photos { aspect-ratio: 5 / 2 }
-  .practice summary { padding-block: 16px }
   .hero { padding-block: 62px }
   h1 { font-size: clamp(20px, 6.3vw, 36px) }
   h1 span { display: block }
@@ -201,3 +188,8 @@ html:has(#screenshot[open]) { overflow: hidden }
 .viewer-image img { margin: auto; max-width: 100%; max-height: 100%; flex: none; cursor: zoom-in }
 .viewer-image.expanded img { max-width: none; max-height: none; cursor: zoom-out }
 .examples strong [data-price] { font-weight:inherit }
+#overview.portrait { width: min(94vw, 460px, (100dvh - 90px) * .5625) }
+#overview.portrait iframe { aspect-ratio: 9 / 16 }
+#overview.portrait form { text-align: left; gap: 12px }
+#overview.portrait h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+#overview .vimeo-link { font-size: 14px }

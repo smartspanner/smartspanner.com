@@ -47,29 +47,24 @@ for (const button of controls.children) {
 resetLayout()
 narrow.addEventListener('change', resetLayout)
 
-const overview = document.querySelector('.overview')
 const dialog = document.querySelector('#overview')
 const player = dialog.querySelector('iframe')
-overview.addEventListener('click', event => {
-  if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
-  event.preventDefault()
-  dialog.showModal()
-  player.src = overview.href.replace('/play/', '/embed/') + '?autoplay=true'
-})
-dialog.addEventListener('close', () => player.removeAttribute('src'))
-
-const practicePhotos = document.querySelector('.practice-photos')
-for (const question of document.querySelectorAll('.practice details')) {
-  question.addEventListener('toggle', () => {
-    if (!question.open) return
-    const selected = document.getElementById(question.dataset.photo)
-    if (selected instanceof HTMLTemplateElement) {
-      const photo = selected.content.querySelector('img')
-      photo.id = selected.id
-      selected.replaceWith(photo)
-    }
-    for (const photo of practicePhotos.querySelectorAll('img')) {
-      photo.setAttribute('aria-hidden', String(photo.id !== question.dataset.photo))
-    }
+const videoTitle = dialog.querySelector('h2')
+const overviewTitle = videoTitle.textContent
+for (const link of document.querySelectorAll('a[aria-controls="overview"]')) {
+  link.addEventListener('click', event => {
+    if (!dialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    const portrait = link.hostname === 'vimeo.com'
+    dialog.classList.toggle('portrait', portrait)
+    videoTitle.textContent = player.title = portrait ? link.querySelector('h3').textContent : overviewTitle
+    const directLink = dialog.querySelector('.vimeo-link')
+    directLink.hidden = !portrait
+    directLink.href = link.href
+    dialog.showModal()
+    player.src = portrait
+      ? 'https://player.vimeo.com/video' + link.pathname + '?dnt=1&autoplay=1'
+      : link.href.replace('/play/', '/embed/') + '?autoplay=true'
   })
 }
+dialog.addEventListener('close', () => player.removeAttribute('src'))
