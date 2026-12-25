@@ -4,8 +4,8 @@ demo_preview: true
 permalink: /book-a-demo/
 canonical_url: https://www.smartspanner.com/book-a-demo/
 sitemap: true
-title: Request a CMMS demo
-description: See how Smartspanner works in a 45-minute demo with our UK team. Choose a maintenance task you’d like to see and suggest a time that suits you.
+title: Request a call or CMMS demo
+description: Choose a short discovery call or a 45-minute live Smartspanner demo with our UK team. See how to plan maintenance and record repairs on a phone.
 image: /screens/assets.webp
 topics:
   - Work orders
@@ -17,20 +17,44 @@ topics:
 ---
 <section class="demo-page">
   <div class="demo-intro">
-    <h1>See how to plan your week.</h1>
-    <p>Spend 45 minutes with our UK team. Pick a job you do every week and we’ll show you how to do it in Smartspanner.</p>
-    <p>For example, see how to schedule a service, fit in an urgent repair and check the machine’s history from a phone.</p>
-    <a href="{{ site.baseurl }}/cmms-demo-video/">Watch the recorded demo →</a>
+    <h1>See Smartspanner in action.</h1>
+    <p>Talk through your maintenance needs with our UK team or go straight to a live demo.</p>
+    <a class="demo-jump" href="#book">Request a call or demo ↓</a>
+    <div class="demo-founder">
+      <img src="{{ site.baseurl }}/assets/img/team/patrick.webp" width="72" height="72" alt="">
+      <div><strong>Patrick Chester</strong>Founder, Smartspanner</div>
+    </div>
+    <p>Patrick started Smartspanner when urgent repairs kept pushing planned servicing off the list. His team at Oiltech Bearings still uses it in the workshop.</p>
+    <h2>Start with a short discovery call</h2>
+    <p>Tell us how you track maintenance today and where jobs get missed. We’ll talk through whether Smartspanner would suit your team.</p>
+    <h2>Go straight to a live demo</h2>
+    <p>In 45 minutes, we’ll follow a service from the weekly plan to an engineer’s phone and show you how the completed job appears in the machine’s history.</p>
+    <p>We’ll use our demo account and leave time for questions. You don’t need to prepare anything.</p>
+    <div class="demo-links">
+      <a href="{{ site.baseurl }}/cmms-demo-video/">Watch the recorded demo →</a>
+      <a href="{{ site.baseurl }}/pricing/">View pricing →</a>
+    </div>
+    <div class="demo-links">
+      <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>
+      <a href="tel:+441913001217">{{ site.company.phone }}</a>
+    </div>
   </div>
   <div class="demo-panel" id="book">
     <form id="demo-request" {% if site.release_candidate %}class="js-hubspot-demo-form" data-hs-do-not-collect="true" data-lead-type="demo_request" data-hubspot-portal-id="9191859" data-hubspot-form-id="ed9fc0f7-5a44-4ab0-8247-5575594b188d" data-hubspot-redirect="/book-a-demo-thank-you/"{% endif %} method="dialog" data-ss-form-type="demo_request">
-      <h2>Request a demo</h2>
-      <p>Our UK team will email you to agree a time. Only your first name and email are required.</p>
+      <h2>Request a call or demo</h2>
+      <p>We’ll email you to agree a time.</p>
+      <fieldset>
+        <legend>Which would you prefer?</legend>
+        <div class="demo-topics">
+          <label><input type="radio" name="Session" value="Live demo" checked>Live demo (45 minutes)</label>
+          <label><input type="radio" name="Session" value="Discovery call">Short discovery call</label>
+        </div>
+      </fieldset>
       <label>First name<input name="FirstName" autocomplete="given-name" required pattern=".*\S.*" maxlength="80"></label>
       <label>Email address<input name="Email" type="email" autocomplete="email" required maxlength="254"></label>
       <details>
-        <summary>Help us plan your demo <small>Optional</small></summary>
-        <p>Choose what you’d like to see and we’ll start there.</p>
+        <summary>Help us plan your session <small>Optional</small></summary>
+        <p>Tell us what you’d like to cover and we’ll start there.</p>
         <fieldset>
           <legend>What should we focus on?</legend>
           <div class="demo-topics">
@@ -56,7 +80,7 @@ topics:
             <option>1–5</option><option>6–10</option><option>11–25</option><option>26–50</option><option>51+</option>
           </select>
         </label>
-        <label>Who will join the demo?
+        <label>Who will join you?
           <input name="Audience" placeholder="e.g. Two engineers and our site manager" maxlength="150">
         </label>
         <label>What would you like to work through?
@@ -68,12 +92,12 @@ topics:
       </details>
       <input type="hidden" name="Message">
       <p class="demo-privacy"><a href="{{ '/privacy-policy/' | relative_url }}">How we use your details</a></p>
-      <button class="demo-submit" type="submit" disabled>Request a demo</button>
+      <button class="demo-submit" type="submit" disabled>Send request</button>
       {% unless site.release_candidate %}<p class="demo-note">Test form · Nothing is sent or saved.</p>{% endunless %}
       <noscript>Enable JavaScript to try the form.</noscript>
     </form>
     {% unless site.release_candidate %}<div id="demo-result" hidden>
-      <h2 tabindex="-1">Demo request preview</h2>
+      <h2 tabindex="-1">Request preview</h2>
       <p>Nothing has been sent. On the live site, our team would email you to confirm a time.</p>
       <dl></dl>
       <button type="button" class="demo-submit">Edit request</button>

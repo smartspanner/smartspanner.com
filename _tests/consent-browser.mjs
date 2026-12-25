@@ -147,6 +147,9 @@ try {
       assert.ok(!JSON.stringify(recorded).includes('consent-test@example.invalid'));
       assert.ok(!payload.context.pageUri.includes('?'));
       assert.equal(payload.context.hutk,"test-visitor");
+      if (type === 'demo_request') {
+        assert.equal(payload.fields.find(field=>field.name==='message').value, 'Session: Live demo');
+      }
       assert.ok(!payload.fields.some(field=>field.name==='utm_source'),'Unconfigured HubSpot properties are not submitted');
       await f.page.reload();assert.equal((await events(f.page)).filter(event=>leadNames.includes(event.name)).length,0,'No duplicate on refresh');
       assert.deepEqual(f.errors,[]);await f.context.close();
@@ -157,9 +160,11 @@ try {
       await f.page.goto(base+'/book-a-demo/?utm_source=rejected&fbclid=rejected');
       const form=f.page.locator('form[data-lead-type="demo_request"]');
       assert.equal(await form.locator('input[name="utm_source"]').inputValue(),'');
+      await form.getByLabel('Short discovery call').check();
       await form.locator('input[name="FirstName"]').fill('Browser test');await form.locator('input[type="email"]').fill('consent-test@example.invalid');
       await Promise.all([f.page.waitForURL(url=>url.pathname.replace(/\/$/,'').endsWith('/book-a-demo-thank-you')),form.locator('[type="submit"]').click()]);
       assert.equal(f.requests.length,0);assert.ok(payload.fields.some(field=>field.name==='email'));
+      assert.equal(payload.fields.find(field=>field.name==='message').value, 'Session: Discovery call');
       assert.equal(payload.context.hutk,undefined);assert.equal((await events(f.page)).length,0);
       await f.context.close();
     }

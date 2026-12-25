@@ -8,6 +8,7 @@
     event.preventDefault();
     const data = new FormData(form);
     const brief = [
+      ['Session', data.get('Session')],
       ['Focus', data.getAll('Focus').join(', ')],
       ['Current system', data.get('Current')],
       ['Attendees', data.get('Audience').trim()],
