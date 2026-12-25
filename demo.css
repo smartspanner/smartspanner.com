@@ -1,13 +1,16 @@
 .demo-page {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr);
+  grid-template-columns: minmax(0, 480px) minmax(360px, 540px);
   gap: 5%;
+  justify-content: center;
   align-items: start;
   background: var(--ink);
   color: #d9dcde;
   border-top: 1px solid #2a2c2e;
   padding-block: clamp(40px, 5vw, 72px);
 }
+.demo-watch { max-width: 460px }
+.demo-watch .recorded-demo span { padding: 11px 18px; font-size: 14px }
 .demo-watch h1 { color: white }
 .demo-watch p { margin: 16px 0 24px; max-width: 52ch }
 .demo-page :is(#book, #demo-request) { scroll-margin-top: 100px }
@@ -51,7 +54,6 @@
 .demo-panel .demo-privacy { font-size: 13px; margin: 0 0 16px }
 .demo-submit { color: var(--ink); background: var(--amber); border-radius: 24px; padding: 10px 20px; font-weight: 600 }
 .demo-submit:hover { background: #ffc43c }
-.demo-panel .demo-note { font-size: 12px; margin-top: 16px }
 .demo-panel dl { margin: 28px 0 }
 .demo-panel dd { margin: 0 0 14px; color: var(--ink); overflow-wrap: anywhere; white-space: pre-wrap }
 @media (max-width: 900px) {
