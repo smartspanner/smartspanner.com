@@ -151,7 +151,14 @@ try {
       const frame = f.page.locator('.recorded-player');
       assert.match(await frame.getAttribute('src'),/519444930\?dnt=1&autoplay=1/);
       assert.equal(vimeo.some(url=>url.endsWith('/api/player.js')),analytics);
-      assert.ok(Math.abs((await frame.boundingBox()).height-before.height)<2);
+      const player = await frame.boundingBox();
+      if (slug==='book-a-demo') {
+        const column = await f.page.locator('.demo-watch').boundingBox();
+        assert.equal(before.width,Math.min(460,column.width));
+        assert.equal(player.width,column.width);
+      } else {
+        assert.ok(Math.abs(player.height-before.height)<2);
+      }
       assert.ok(await f.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(f.errors,[]);
       await f.context.close();
