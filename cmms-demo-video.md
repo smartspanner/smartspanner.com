@@ -12,21 +12,7 @@ links:
 - title: Getting started
   url: /onboarding/
 ---
-<button type="button" class="play-demo">Play the recorded demo on Vimeo →</button>
-
-<script>
-document.querySelector('.play-demo').addEventListener('click', function () {
-  const player = document.createElement('iframe');
-  player.title = 'Smartspanner CMMS demo';
-  const url = new URL('https://player.vimeo.com/video/519444930');
-  url.searchParams.set('dnt', '1');
-  url.searchParams.set('autoplay', '1');
-  player.src = url.href;
-  player.allow = 'autoplay; fullscreen';
-  this.replaceWith(player);
-  player.focus();
-});
-</script>
+{% include newsite/recorded-demo.html placement='video-page' %}
 
 ## Have a particular job in mind?
 

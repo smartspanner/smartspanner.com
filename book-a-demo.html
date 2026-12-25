@@ -4,8 +4,8 @@ demo_preview: true
 permalink: /book-a-demo/
 canonical_url: https://www.smartspanner.com/book-a-demo/
 sitemap: true
-title: Request a call or CMMS demo
-description: Choose a short discovery call or a 45-minute live Smartspanner demo with our UK team. See how to plan maintenance and record repairs on a phone.
+title: Watch a CMMS demo or request a call
+description: Watch the recorded Smartspanner demo without signing up, or request a 45-minute live demo or a short discovery call with our UK team.
 image: /screens/assets.webp
 topics:
   - Work orders
@@ -15,11 +15,20 @@ topics:
   - Spare parts
   - Reports
 ---
+<section class="demo-watch">
+  <div>
+    <h1>See Smartspanner in action.</h1>
+    <p>Watch a maintenance request go from the first report to a completed work order. No sign-up needed.</p>
+  </div>
+  {% include newsite/recorded-demo.html placement='booking-page' %}
+  <div class="demo-links">
+    <a href="#book">Request a live demo or call ↓</a>
+    <a href="{{ site.signup_url }}" data-ss-form-type="trial_signup">Start a free trial →</a>
+  </div>
+</section>
 <section class="demo-page">
   <div class="demo-intro">
-    <h1>See Smartspanner in action.</h1>
-    <p>Talk through your maintenance needs with our UK team or go straight to a live demo.</p>
-    <a class="demo-jump" href="#book">Request a call or demo ↓</a>
+    <h2>Talk to our UK team</h2>
     <div class="demo-founder">
       <img src="{{ site.baseurl }}/assets/img/team/patrick.webp" width="72" height="72" alt="">
       <div><strong>Patrick Chester</strong>Founder, Smartspanner</div>
@@ -31,7 +40,6 @@ topics:
     <p>In 45 minutes, we’ll follow a service from the weekly plan to an engineer’s phone and show you how the completed job appears in the machine’s history.</p>
     <p>We’ll use our demo account and leave time for questions. You don’t need to prepare anything.</p>
     <div class="demo-links">
-      <a href="{{ site.baseurl }}/cmms-demo-video/">Watch the recorded demo →</a>
       <a href="{{ site.baseurl }}/pricing/">View pricing →</a>
     </div>
     <div class="demo-links">

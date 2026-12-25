@@ -129,6 +129,29 @@ try {
       assert.equal(await f.page.locator('#smartspanner-tracking-config').count(),0);
       assert.deepEqual(f.errors,[]);await f.context.close();
     }
+    for (const [slug, width, analytics] of [['book-a-demo',320,false],['book-a-demo',1440,true],['cmms-demo-video',390,true]]) {
+      const f = await fixture({analytics,marketing:false},width);
+      const vimeo = [];
+      await f.context.route('https://player.vimeo.com/**', route=>{
+        vimeo.push(route.request().url());
+        return route.fulfill({status:200,body:'',contentType:route.request().resourceType()==='script'?'application/javascript':'text/html'});
+      });
+      await f.page.goto(base+'/'+slug+'/');
+      assert.deepEqual(vimeo,[]);
+      const poster = f.page.getByRole('link',{name:'Watch the recorded demo'});
+      assert.ok(await poster.locator('img').evaluate(img=>img.naturalWidth>0));
+      const before = await poster.boundingBox();
+      if (slug==='book-a-demo') assert.ok(before.y < (await f.page.locator('#demo-request').boundingBox()).y);
+      await poster.click();
+      await f.page.waitForLoadState('networkidle');
+      const frame = f.page.locator('.recorded-player');
+      assert.match(await frame.getAttribute('src'),/519444930\?dnt=1&autoplay=1/);
+      assert.equal(vimeo.some(url=>url.endsWith('/api/player.js')),analytics);
+      assert.ok(Math.abs((await frame.boundingBox()).height-before.height)<2);
+      assert.ok(await f.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(f.errors,[]);
+      await f.context.close();
+    }
     const formPages=[['book-a-demo','demo_request'],['free-guide-choosing-your-cmms-vendors','guide_download'],['lp/replace-spreadsheets-with-cmms','guide_download'],['lp/director/audit-ready-maintenance-checklist','checklist_download'],['maintenance-compliance-software','checklist_download']];
     for(const [slug,type] of formPages) {
       const f=await fixture({analytics:true,marketing:true});let payload;

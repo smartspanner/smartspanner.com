@@ -1,4 +1,4 @@
-.demo-page {
+.demo-watch, .demo-page {
   display: grid;
   grid-template-columns: 1fr 1.05fr;
   gap: 9%;
@@ -8,7 +8,16 @@
   border-top: 1px solid #2a2c2e;
 }
 .demo-intro { max-width: 46ch }
-.demo-intro h1 { color: white; font-size: clamp(30px, 3.4vw, 40px) }
+.demo-watch { align-items: center; grid-template-columns: 2fr 3fr; gap: 0 5%; padding-block: clamp(40px, 5vw, 72px) }
+.demo-watch h1, .demo-watch .demo-links a { color: white }
+.demo-watch p { margin-top: 18px }
+@media (min-width: 901px) {
+  .demo-watch > :first-child { align-self: end }
+  .demo-watch .demo-links { align-self: start }
+  .demo-watch > :is(.recorded-demo, .recorded-player) { grid-area: 1 / 2 / 3 / 3 }
+}
+.demo-watch .demo-links { font-size: 14px }
+.demo-intro h2:first-child { margin-top: 0; font-size: 26px }
 .demo-intro p { margin-top: 12px; font-size: 15px; font-weight: 370 }
 .demo-intro h2 { margin-top: 26px; font-size: 19px; color: white }
 .demo-founder { display: flex; align-items: center; gap: 16px; margin-top: 26px; font-size: 14px }
@@ -17,7 +26,6 @@
 .demo-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px }
 .demo-intro a { font-size: 14px; color: white; text-underline-offset: 4px }
 .demo-intro a:hover { color: var(--amber) }
-.demo-jump { display: none }
 .demo-page #book { scroll-margin-top: 100px }
 .demo-panel {
   background: white;
@@ -63,7 +71,9 @@
 .demo-panel dl { margin: 28px 0 }
 .demo-panel dd { margin: 0 0 14px; color: var(--ink); overflow-wrap: anywhere; white-space: pre-wrap }
 @media (max-width: 900px) {
-  .demo-page { grid-template-columns: 1fr; gap: 36px; padding-block: 44px }
-  .demo-jump { display: inline-block; margin-top: 18px }
+  .demo-watch, .demo-page { grid-template-columns: 1fr; gap: 36px; padding-block: 44px }
+  .demo-watch { gap: 20px }
+  .demo-watch .demo-links { margin: 0 }
+  .demo-panel { grid-row: 1 }
   .demo-panel :is(input:not([type=checkbox],[type=radio],[type=hidden]), textarea, select) { font-size: 16px }
 }

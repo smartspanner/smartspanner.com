@@ -285,7 +285,7 @@ main dl, main dd { margin: 0 }
   .guide-copy { font-size:15px }
 }
 .resource-link { display:block; padding:16px 0; border-top:1px solid var(--rule); text-decoration:none }
-.resource-link:hover, .play-demo { text-decoration:underline; text-underline-offset:5px }
+.resource-link:hover { text-decoration:underline; text-underline-offset:5px }
 .guide-copy iframe { width:100%; aspect-ratio:16/9; border:none }
 .guide-copy .btn { display:inline-block; margin:12px 12px 12px 0 }
 .guide-copy .assessment-cta { margin:24px 0; padding:24px; background:var(--surface) }
@@ -372,3 +372,29 @@ main dl, main dd { margin: 0 }
   .site-access table { font-size:12px }
   .site-access th[scope=col] { padding-inline:3px }
 }
+
+.recorded-demo, .recorded-player {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #101112;
+}
+a.recorded-demo { position: relative; place-items: center; text-decoration: none }
+.recorded-demo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .52 }
+.recorded-demo span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 40px;
+  font-size: clamp(14px, 1.3vw, 17px);
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--amber);
+}
+.recorded-demo span::before { content: ''; border-block: 7px solid transparent; border-left: 11px solid currentColor }
+.recorded-demo:hover span { background: #ffc43c }
