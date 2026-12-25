@@ -8,7 +8,7 @@ const origin = 'https://www.smartspanner.com';
 const routes = [...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)]
   .map(match => new URL(match[1]).pathname);
 const indexable = new Set(routes);
-routes.push('/privacy-policy/', '/terms-of-service/', '/audit-readiness-assessment/', '/404.html');
+routes.push('/privacy-policy/', '/terms-of-service/', '/404.html');
 const browser = await chromium.launch();
 const problems = [];
 const titles = new Set(), descriptions = new Set();

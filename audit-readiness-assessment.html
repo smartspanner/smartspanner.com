@@ -6,8 +6,9 @@ meta_title: "Maintenance Audit Readiness Self-Assessment | Smartspanner"
 description: "Check which maintenance records you can produce for an audit. Get a printable report with practical next steps for any evidence gaps."
 image: /assets/img/features/dashboard-thumb.webp
 permalink: /audit-readiness-assessment/
-robots: noindex
-sitemap: false
+report_hubspot_portal_id: "9191859"
+report_hubspot_form_id: "977dfaef-f796-432e-a5c0-b614ff58d21d"
+sitemap: true
 ---
 {% assign sections = site.data.audit_assessment %}
 {% assign check_count = 0 %}
@@ -19,7 +20,7 @@ sitemap: false
     <a class="aa-return" href="{{ '/maintenance-compliance-software/' | relative_url }}#audit-checklist">← Back to the maintenance checklist</a>
     <h1>Audit readiness <em>self-assessment</em></h1>
     <p class="ma-lead">If someone asked for your maintenance records today, what could you show? Work through {{ check_count }} checks to find gaps and get a printable action list.</p>
-    <p class="ma-small">Your answers stay on this page. Print or save the report to keep a copy.</p>
+    <p class="ma-small">See your summary without signing up. Enter your first name and work email for the printable report. Your answers stay in this tab.</p>
   </header>
 
   <noscript><p>Enable JavaScript to use the assessment or <a href="{{ '/maintenance-compliance-software/' | relative_url }}#audit-checklist">get the downloadable checklist</a>.</p></noscript>
@@ -75,22 +76,34 @@ sitemap: false
       </div>
       {% endfor %}
     </dl>
+    <div id="ma-report-preview" class="ma-report-preview">
+      <h3 id="aa-priorities" hidden>First areas to review</h3>
+      <ul id="aa-gaps"></ul>
+      <p>Get a printable breakdown of every check and practical next steps for each gap. Enter your first name and work email to unlock it.</p>
+      <button id="ma-unlock" class="ma-button" type="button">Get my full report →</button>
+    </div>
     <div class="ma-result-controls">
-      <button id="aa-print" class="ma-button" type="button">Print or save report</button>
       <button id="aa-review" class="ma-text-button" type="button">Review your answers</button>
     </div>
-    <section id="aa-actions" aria-labelledby="aa-actions-title" hidden>
-      <h3 id="aa-actions-title">Actions to close your evidence gaps</h3>
-      <ol id="aa-action-list" class="aa-action-list"></ol>
-    </section>
-    <section class="aa-breakdown" aria-labelledby="aa-breakdown-title">
-      <h3 id="aa-breakdown-title">Answers by evidence area</h3>
-      <div id="aa-answer-list"></div>
-    </section>
-    <p class="ma-small aa-scope">Use this report to plan your evidence review. It reflects the answers you gave.</p>
+    <div id="ma-full-report" hidden>
+      <h3 id="ma-full-report-title" tabindex="-1">Your detailed audit report</h3>
+      <div class="ma-result-controls">
+        <button id="ma-print" class="ma-button" type="button">Print or save as PDF</button>
+      </div>
+      <section id="aa-actions" aria-labelledby="aa-actions-title" hidden>
+        <h3 id="aa-actions-title">Actions to close your evidence gaps</h3>
+        <ol id="aa-action-list" class="aa-action-list"></ol>
+      </section>
+      <section class="aa-breakdown" aria-labelledby="aa-breakdown-title">
+        <h3 id="aa-breakdown-title">Answers by evidence area</h3>
+        <div id="aa-answer-list"></div>
+      </section>
+      <p class="ma-small aa-scope">Use this report to plan your evidence review. It reflects the answers you gave.</p>
+    </div>
     <aside class="aa-contact">
       <p>See how Smartspanner brings work records, inspection evidence and follow-up actions together.</p>
       <a class="ma-text-button" href="{{ '/book-a-demo/' | relative_url }}">Book a demo →</a>
     </aside>
   </section>
+  {% include assessment-report-dialog.html %}
 </main>

@@ -36,7 +36,7 @@ module NewsitePreview
         page.content = source.content.dup
         if site.config['release_candidate']
           page.data.merge!(source.data.slice('report_hubspot_portal_id', 'report_hubspot_form_id'))
-        elsif url == '/maintenance-assessment/'
+        elsif layout == 'assessment'
           page.content.sub!('data-baseurl="{{ site.baseurl }}"', 'data-baseurl="{{ site.baseurl }}/newsite"')
           page.content.sub!(/<button id="ma-unlock".*?<\/button>/, '<button id="ma-unlock" type="button" disabled>Report requests disabled in preview</button>')
           page.content.sub!('Name and email unlock your full report.', 'Report requests are disabled in this preview.')

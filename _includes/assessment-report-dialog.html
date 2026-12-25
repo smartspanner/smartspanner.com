@@ -1,0 +1,14 @@
+  <dialog id="ma-print-dialog" class="ma-print-dialog" aria-labelledby="ma-print-title" aria-describedby="ma-print-description">
+    <button id="ma-print-close" class="ma-dialog-close" type="button" aria-label="Close report form">×</button>
+    <p class="ma-eyebrow">{% if page.audit_assessment %}Your audit evidence report{% else %}Your full maintenance assessment{% endif %}</p>
+    <h2 id="ma-print-title">Your report.<br>Your answers stay private.</h2>
+    <p id="ma-print-description">{% if page.audit_assessment %}Enter your first name and work email to see your answers by area and a recommended action for each gap.{% else %}Enter your name and email to see the reasoning behind your result, your next steps and your Smartspanner fit.{% endif %} Your full report opens here, with an option to save or print it.</p>
+    <form id="ma-print-form" data-portal-id="{{ page.report_hubspot_portal_id }}" data-form-id="{{ page.report_hubspot_form_id }}">
+      <div class="ma-gate-field"><label for="ma-print-name">First name</label><input id="ma-print-name" name="firstname" autocomplete="given-name" maxlength="100" required></div>
+      <div class="ma-gate-field"><label for="ma-print-email">Work email</label><input id="ma-print-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+      <p class="ma-gate-privacy">By continuing, you share your name, email and the fact that you requested this report with Smartspanner through HubSpot. We do not send your answers or recommendations. See our <a href="{{ '/privacy-policy/' | relative_url }}" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
+      <p id="ma-print-error" class="ma-error" role="alert" tabindex="-1"></p>
+      <button id="ma-print-submit" class="ma-button" type="submit">Unlock my full report <span aria-hidden="true">→</span></button>
+    </form>
+    <button id="ma-print-cancel" class="ma-text-button" type="button">Back to my results</button>
+  </dialog>

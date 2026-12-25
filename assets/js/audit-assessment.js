@@ -40,7 +40,7 @@
     });
     chapters[index].setAttribute('aria-current', 'step');
     back.disabled = index === 0;
-    next.textContent = index === stages.length - 1 ? 'View my report →' : 'Continue →';
+    next.textContent = index === stages.length - 1 ? 'View my summary →' : 'Continue →';
     error.hidden = true;
     if (focus) stages[index].querySelector('h2').focus();
   }
@@ -90,7 +90,12 @@
     } else {
       summary.textContent = 'You marked every check as not applicable. Review the evidence areas against the scope of your next audit.';
     }
-    actionList.replaceChildren(...gaps.missing, ...gaps['needs-work']);
+    const orderedGaps = [...gaps.missing, ...gaps['needs-work']];
+    document.getElementById('aa-priorities').hidden = !gapCount;
+    document.getElementById('aa-gaps').replaceChildren(
+      ...orderedGaps.slice(0, 3).map(gap => element('li', gap.querySelector('h4').textContent)),
+    );
+    actionList.replaceChildren(...orderedGaps);
     actions.hidden = gapCount === 0;
     form.hidden = true;
     report.hidden = false;
@@ -116,7 +121,6 @@
     else showStage(currentStage + 1);
   });
   back.addEventListener('click', () => showStage(currentStage - 1));
-  document.getElementById('aa-print').addEventListener('click', () => window.print());
   document.getElementById('aa-review').addEventListener('click', () => {
     report.hidden = true;
     form.hidden = false;

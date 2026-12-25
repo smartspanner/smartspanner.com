@@ -212,8 +212,42 @@ try {
     assert.deepEqual(await events(), []);
     console.log(slug,'passed');
   }
-  await page.goto(origin+'/maintenance-assessment/');
-  assert.equal(await page.locator('#ma-unlock:disabled,script[src*="tracking"],script[src*="cookie-consent"]').count(),0);
+  for (const slug of ['maintenance-assessment','audit-readiness-assessment']) {
+    assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('<loc>'+origin+'/'+slug+'/</loc>'));
+    await page.goto(origin+'/'+slug+'/');
+    assert.equal(await page.locator('meta[name=robots][content*=noindex], #ma-unlock:disabled,script[src*="tracking"],script[src*="cookie-consent"]').count(),0);
+  }
+  const beforeAudit = submissions.length;
+  await page.evaluate(() => sessionStorage.setItem('smartspanner-assessment-print-unlocked-v1','yes'));
+  await page.reload();
+  for (const stage of await page.locator('.aa-stage').all()) {
+    for (const check of await stage.locator('.aa-check').all()) {
+      await check.locator('label').nth(2).click();
+    }
+    await page.click('#aa-next');
+  }
+  assert.equal(submissions.length,beforeAudit);
+  assert.equal(await page.locator('#aa-gaps li').count(),3);
+  assert.ok(await page.locator('#aa-summary').isVisible());
+  await page.emulateMedia({media:'print'});
+  assert.ok(await page.locator('#aa-action-list').isHidden());
+  await page.emulateMedia({media:'screen'});
+  await page.click('#ma-unlock');
+  await page.fill('#ma-print-name','Taylor');
+  await page.fill('#ma-print-email','taylor@example.invalid');
+  status = 400;
+  await page.click('#ma-print-submit');
+  await page.locator('#ma-print-error:not(:empty)').waitFor();
+  assert.ok(await page.locator('#ma-full-report').isHidden());
+  status = 200;
+  await page.click('#ma-print-submit');
+  await page.locator('#aa-action-list').waitFor();
+  assert.ok(await page.locator('#ma-print').isVisible());
+  assert.deepEqual(submissions.at(-1), {
+    fields:[{name:'firstname',value:'Taylor'},{name:'email',value:'taylor@example.invalid'},
+      {name:'lead_gen_name',value:'Audit Readiness Assessment: Full Report'}],
+    context:{pageUri:origin+'/audit-readiness-assessment/',pageName:'Smartspanner Audit Readiness Assessment'}
+  });
   for (const [from,to] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'redirects.json'))))) {
     await page.goto(origin+from+'?check=1#test', {waitUntil:'commit'});
     await page.waitForURL(to+'?check=1#test');

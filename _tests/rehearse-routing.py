@@ -83,7 +83,7 @@ assert not (root / 'docs').exists()
 assert not (root / '_tests').exists()
 live = {urlsplit(e.text).path for e in ElementTree.parse(root/'sitemap.xml').iterfind('.//{*}loc')}
 assert live - pages == set(planned), live-pages
-excluded = {'/404.html','/privacy-policy/','/terms-of-service/','/audit-readiness-assessment/'}
+excluded = {'/404.html','/privacy-policy/','/terms-of-service/'}
 (out/'proposed-sitemap.txt').write_text(''.join(origin+x+'\n' for x in sorted(pages-excluded)))
 print(len(register),'registered,',len(existing),'aliases,',len(planned),'proposed,',len(pages),'pages,',len(pages-excluded),'sitemap candidates')
 errors = set()

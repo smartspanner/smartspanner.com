@@ -6,7 +6,9 @@
   const form = $('ma-print-form');
   if (!dialog || !form) return;
   // Honour contact submissions already made through the original print gate.
-  const unlockKey = 'smartspanner-assessment-print-unlocked-v1';
+  const audit = document.getElementById('aa-report');
+  const result = audit || $('ma-result');
+  const unlockKey = audit ? 'smartspanner-audit-print-unlocked-v1' : 'smartspanner-assessment-print-unlocked-v1';
   let unlocked = false;
   let submitting = false;
   try {unlocked = sessionStorage.getItem(unlockKey) === 'yes';} catch (_) { /* In-memory fallback. */ }
@@ -16,7 +18,7 @@
   }
   function close() {
     dialog.close();
-    if (!$('ma-result').hidden) (unlocked ? $('ma-full-report-title') : $('ma-unlock')).focus({preventScroll:true});
+    if (!result.hidden) (unlocked ? $('ma-full-report-title') : $('ma-unlock')).focus({preventScroll:true});
   }
   function print() {if (dialog.open) dialog.close();window.print();}
   updateAccess();
@@ -52,9 +54,9 @@
       fields:[
         {name:'firstname',value:name.value},
         {name:'email',value:email.value},
-        {name:'lead_gen_name',value:'Maintenance Assessment: Full Report'}
+        {name:'lead_gen_name',value:audit ? 'Audit Readiness Assessment: Full Report' : 'Maintenance Assessment: Full Report'}
       ],
-      context:{pageUri:location.origin + location.pathname,pageName:'Smartspanner Maintenance Assessment'}
+      context:{pageUri:location.origin + location.pathname,pageName:audit ? 'Smartspanner Audit Readiness Assessment' : 'Smartspanner Maintenance Assessment'}
     };
     submitting = true;
     $('ma-print-error').textContent = '';
@@ -84,7 +86,7 @@
       form.reset();
       updateAccess();
       close();
-      if (!$('ma-result').hidden) $('ma-full-report-title').scrollIntoView({block:'start'});
+      if (!result.hidden) $('ma-full-report-title').scrollIntoView({block:'start'});
     } catch (failure) {
       let message = 'We couldn’t confirm your request. Please try again.';
       if ((failure.types || []).includes('INVALID_EMAIL')) message = 'HubSpot could not accept that email address. Please check it and try again.';
