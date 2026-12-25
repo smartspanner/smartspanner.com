@@ -1,459 +1,80 @@
 ---
-last_modified_at: 2026-10-22
-customer_testimonial: true
-assessment_cta: true
-video_analytics: true
-layout: default
-title: CMMS Software for Maintenance Management
-hero_image: /assets/img/features/dashboard-thumb.webp
-description: UK-built CMMS for maintenance teams. Live the same day. Plans from £18/user/month, with UK support and a 14-day free trial.
-keywords: cmms software, maintenance software, maintenance management software, facilities management software, asset management, preventive maintenance
-whatsapp_badge: true
+layout: newsite
+prototype_home: true
+walkthroughs: [work_order, asset, spares]
+social_title: Maintenance management, simplified.
+permalink: /
+sitemap: true
+title: Maintenance Management Software & UK CMMS
+description: Bring your assets, work orders and preventive maintenance together in one UK-built CMMS. From £18 per user per month, with UK support and a 14-day free trial.
+image: /screens/week.webp
+canonical_url: https://www.smartspanner.com/
 ---
-
-<!-- Hero Section -->
-<section id="hero-split" class="hero-split">
-  <div class="container">
-    <div class="hero-split-grid">
-      <div class="hero-split-text">
-        <h1>UK-built CMMS. Live the same day.</h1>
-        <p class="hero-split-sub">Bring assets, work orders and planned maintenance into one system. Start with your first site and core workflow, with support from our UK team.</p>
-        <div class="hero-split-ctas">
-          <a href="{{ site.signup_url }}" class="btn btn-primary hero-split-btn-primary">Start 14-Day Free Trial</a>
-          <a href="https://player.mediadelivery.net/play/770161/390b4c65-ee0e-4f56-953b-ebf54baa5929" data-video-src="https://player.mediadelivery.net/embed/770161/390b4c65-ee0e-4f56-953b-ebf54baa5929?autoplay=true&amp;loop=false&amp;muted=false" data-video-name="product_overview" data-video-version="2026-10-04" data-video-provider="bunny" data-video-placement="home-hero-overview" class="btn hero-split-btn-secondary hero-overview-trigger" aria-haspopup="dialog" aria-controls="hero-overview-dialog"><span aria-hidden="true">▶</span> Watch 4-minute overview</a>
-        </div>
-        <p class="hero-split-trust">No credit card required. Unlimited product support included. UK-hosted and UK-supported.</p>
-        {% include assessment-cta.html prompt="home" placement="home-hero" compact=true %}
+    <section class="hero" aria-labelledby="headline">
+      <h1 id="headline">Maintenance management, <span>simplified.</span></h1>
+      <p>Plan the week’s maintenance, fit in urgent repairs and see who’s doing what in one UK-built CMMS.</p>
+      {% include newsite/actions.html %}
+      <div class="trial-note">14-day free trial. No credit card required.</div>
+      <div id="product" role="group" aria-label="Product views" hidden>
+        <button data-view="schedule">Schedule</button>
+        <button data-view="asset">Assets</button>
+        <button data-view="work">Work order</button>
+        <button data-view="report">Reporting</button>
+        <button data-view="mobile">Mobile</button>
       </div>
-      <div class="hero-split-visual">
-        <div class="hero-preview hero-video-frame">
-          <a data-video-name="product_preview" data-video-version="2026-10-02" data-video-provider="vimeo" data-video-placement="home-hero-preview" class="hero-preview-play" href="https://vimeo.com/519444930" target="_blank" rel="noopener noreferrer" aria-label="Play the 47-second Smartspanner product preview" data-video-src="https://player.vimeo.com/video/519444930?autoplay=1&dnt=1&title=0&byline=0&portrait=0">
-            <img src="{{ '/assets/img/features/dashboard-thumb.webp' | relative_url }}" alt="Smartspanner CMMS dashboard" class="hero-preview-poster" width="960" height="600" srcset="{{ '/assets/img/features/dashboard-small.webp' | relative_url }} 480w, {{ '/assets/img/features/dashboard-thumb.webp' | relative_url }} 960w" sizes="(max-width: 991px) calc(100vw - 30px), 50vw" fetchpriority="high">
-            <span class="hero-preview-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 4v16l13-8z" fill="currentColor"/></svg></span>
-          </a>
-        </div>
+      <figure aria-live="polite">
+        <a class="screen" href="{{ site.baseurl }}/screens/week.webp" aria-label="Open full-size product image">
+          <picture>
+            <source media="(max-width: 760px)" srcset="{{ site.baseurl }}/screens/mobile-dashboard.webp" width="921" height="2000">
+            <img src="{{ site.baseurl }}/screens/week.webp" width="1658" height="998" alt="Weekly calendar with preventive work and breakdowns" fetchpriority="high">
+          </picture>
+        </a>
+        <figcaption><span>See where an urgent repair fits around planned work.</span> <a href="{{ site.baseurl }}/maintenance-scheduling-software/">Maintenance scheduling →</a></figcaption>
+      </figure>
+      <a class="overview" href="https://player.mediadelivery.net/play/770161/390b4c65-ee0e-4f56-953b-ebf54baa5929" aria-haspopup="dialog" aria-controls="overview">Watch the 4-minute product overview</a>
+    </section>
+    <section class="story split">
+      <div><small>AMES Goldsmith UK</small><h2>8–10 hours saved each week.</h2></div>
+      <div>
+        <p>That’s how much time Mike Gray estimates he saves across two manufacturing sites. He now plans work and prepares reports from the jobs engineers log in Smartspanner.</p>
+        <ul><li><b>1,100+</b> maintenance jobs logged</li><li><b>2</b> manufacturing sites</li></ul>
+        <a href="{{ '/case-studies/ames-goldsmith-uk/' | relative_url }}">Read the AMES case study →</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<dialog id="hero-overview-dialog" class="hero-overview-dialog" aria-labelledby="hero-overview-title">
-  <div class="hero-overview-heading">
-    <h2 id="hero-overview-title">Smartspanner overview</h2>
-    <button type="button" class="hero-overview-close" aria-label="Close overview video">&times;</button>
-  </div>
-  <div class="hero-video-frame hero-overview-player"></div>
-</dialog>
-
-<!-- Proof Bar -->
-<section class="proof-bar">
-  <div class="container">
-    <div class="proof-bar-items">
-      <span><i class="fa-solid fa-check" style="color: var(--color-primary); margin-right: 6px;"></i> Live the same day.</span>
-      <span><i class="fa-solid fa-check" style="color: var(--color-primary); margin-right: 6px;"></i> Pricing from £18/user/month</span>
-      <span><i class="fa-solid fa-check" style="color: var(--color-primary); margin-right: 6px;"></i> Founded in 2013 by a maintenance operator</span>
-    </div>
-  </div>
-</section>
-
-<main id="main">
-
-  <!-- Testimonials -->
-  <section id="customer-quotes" class="services">
-    <div class="container">
-      <div class="section-header">
-        <h2>What maintenance teams say</h2>
+    </section>
+    <section class="places" id="maintenance-in-practice" aria-labelledby="practice-title">
+      <h2 id="practice-title">Smartspanner on the shop floor</h2>
+      <div class="practice">
+        {% for key in page.walkthroughs %}
+        {% assign clip = site.data.walkthroughs[key] %}
+        <a href="{{ clip.url }}" data-walkthrough="{{ clip.title | escape }}" aria-haspopup="dialog" aria-controls="overview">
+          <img loading="lazy" src="{{ site.baseurl }}/{{ clip.poster }}" width="{{ clip.width }}" height="{{ clip.height }}" alt="">
+          <div>
+            <h3>{{ clip.title | escape }}</h3>
+            <p>{{ clip.description | escape }}</p>
+            <span>Watch video · {{ clip.duration }}</span>
+          </div>
+        </a>
+        {% endfor %}
       </div>
-
-      <div class="row gy-4">
-        <div class="col-lg-4">
-          <div class="service-item">
-            <p><em>"It means that we can access maintenance data instantly, rather than having to search through various Excel workbooks."</em></p>
-            <p style="color: #6c757d; margin-bottom: 8px;">Mike Gray · AMES Goldsmith UK</p>
-            <a href="{{ '/case-studies/ames-goldsmith-uk/' | relative_url }}" class="readmore">Read the AMES story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
-        </div>
-
-        <div class="col-lg-4">
-          <div class="service-item customer-feedback-card">
-            {% include customer-testimonial.html id="mark-resource-recovery" excerpt="maintenance" compact=true %}
-          </div>
-        </div>
-
-        <div class="col-lg-4">
-          <div class="service-item">
-            {% assign nadon_proof = site.data.case_studies | where: 'slug', 'nadon-thai' | first %}
-            <h3>Nadon Thai · {{ nadon_proof.locations }}</h3>
-            <p><em>“{{ nadon_proof.quote }}”</em></p>
-            <p style="color: #6c757d; margin-bottom: 8px;">{{ nadon_proof.quote_author }} · {{ nadon_proof.tenure }}</p>
-            <a href="{{ nadon_proof.url | relative_url }}" class="readmore">Read the Nadon Thai story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          </div>
-        </div>
+    </section>
+    <section class="switch">
+      <h2>Simple from the first job.</h2>
+      <div class="examples">
+        <div><h3>Plan recurring work</h3><p>Create <a href="{{ site.baseurl }}/maintenance-scheduling-software/">a service schedule</a> for each asset so you can see which <a href="{{ '/work-order-management-software/' | relative_url }}">work orders</a> are due next.</p></div>
+        <div><h3>Update jobs on the spot</h3><p>Scan a machine’s QR code in the <a href="{{ site.baseurl }}/mobile-cmms/">mobile app</a> to check its history and record the repair.</p></div>
+        <div><h3>Speak to our UK team</h3><p>Every plan includes direct support and <a href="{{ site.baseurl }}/support-and-training/">onboarding for one administrator</a>.</p></div>
       </div>
-      <div class="text-center mt-4">
-        <a href="{{ '/case-studies/' | relative_url }}" class="case-study-text-link">Read customer stories <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </section>
+    <section class="plans">
+      <h2>Simple pricing</h2>
+      <p>Per user, per month, ex VAT. 14-day free trial. Available in multiple currencies.</p>
+      <div class="examples">
+        <div><h3>Essential</h3><strong>{% assign plan = site.data.pricing.plans[0] %}{% include newsite/plan-prices.html plan=plan %}</strong>
+          <p>Manage work orders, schedule <a href="{{ site.baseurl }}/preventative-maintenance-software/">preventive maintenance</a> and keep <a href="{{ site.baseurl }}/asset-management-software/">asset records</a>.</p></div>
+        <div><h3>Professional</h3><strong>{% assign plan = site.data.pricing.plans[1] %}{% include newsite/plan-prices.html plan=plan %}</strong>
+          <p>Everything in Essential, plus procedures, checklists, subcontractors and failure codes.</p></div>
+        <div><h3>Advanced</h3><strong>{% assign plan = site.data.pricing.plans[2] %}{% include newsite/plan-prices.html plan=plan %}</strong>
+          <p>Everything in Professional, plus team assignment, equipment checks, permits to work and API access.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Problem Section -->
-  <section id="problem" class="section-bg">
-    <div class="container">
-      <div class="section-header">
-        <h2>Maintenance Shouldn't Take Months to Modernise</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <p>Maintenance teams often know they need to move beyond spreadsheets, paper forms, and disconnected systems. The blocker is usually implementation: too much setup, too much training, and too little adoption from the people doing the work.</p>
-          {% include assessment-cta.html prompt="home" placement="home-problem" %}
-          <ul>
-            <li><i class="fa-solid fa-xmark" style="color: #dc3545; margin-right: 10px;"></i> Spreadsheets that only one person understands</li>
-            <li><i class="fa-solid fa-xmark" style="color: #dc3545; margin-right: 10px;"></i> Work orders updated after the job, not while it happens</li>
-            <li><i class="fa-solid fa-xmark" style="color: #dc3545; margin-right: 10px;"></i> Poor visibility across assets, sites, parts, and costs</li>
-            <li><i class="fa-solid fa-xmark" style="color: #dc3545; margin-right: 10px;"></i> Systems that ask technicians to change how they work</li>
-            <li><i class="fa-solid fa-xmark" style="color: #dc3545; margin-right: 10px;"></i> Reporting that takes longer than the maintenance itself</li>
-          </ul>
-          <div style="margin-top: 25px;">
-            <a href="{{ '/book-a-demo' | relative_url }}" class="btn btn-primary" style="padding: 10px 30px; border-radius: 50px; font-size: 14px;">See the 45-Minute Setup</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Compliance Problem Section -->
-  <section id="compliance-proof" class="home-compliance-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>When the Audit Comes, Can You Prove It?</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <p>An inspector asks for maintenance records. An insurer wants proof your fire safety checks happened on schedule. If the answer lives in paper files or someone's memory, that's not a discipline problem — it's a systems problem.</p>
-          <p>Smartspanner logs every completed job, inspection, and permit as it happens — tied to the asset, the person, and the date. When you're asked for proof, you're not searching. You're pulling a report.</p>
-          <div class="home-compliance-actions">
-            <a href="{{ '/maintenance-compliance-software/' | relative_url }}" class="home-compliance-primary">See how compliance recordkeeping works <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="{{ '/lp/director/audit-ready-maintenance-checklist/' | relative_url }}" class="home-compliance-resource"><i class="fa-solid fa-file-arrow-down"></i> Get the free Audit-Ready Maintenance Checklist <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Solution Section -->
-  <section id="solution" class="alt-services">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 img-bg" style="background-image: url({{ '/assets/img/features/mobile-work-orders.webp' | relative_url }});"></div>
-        <div class="col-lg-5 d-flex flex-column">
-          <h3>Built for Technicians First, Managers Second</h3>
-          <p>Smartspanner is designed for the people actually doing maintenance. Technicians can scan an asset, update a job, add photos, record parts, and move on. Managers get the live view they need without chasing updates.</p>
-          <p>The result is a CMMS that can start small, prove value quickly, and scale across multiple sites without a long consulting project.</p>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-clipboard-list"></i>
-            <div>
-              <h4><a href="{{ '/work-order-management-software' | relative_url }}">Work Orders That Get Updated</a></h4>
-              <p>Create, assign and prioritise jobs as Critical, High, Medium or Low, with labour, parts, photos, and costs attached.</p>
-            </div>
-          </div>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-mobile-screen-button"></i>
-            <div>
-              <h4><a href="{{ '/mobile-cmms' | relative_url }}">Native Mobile Apps</a></h4>
-              <p>Technicians update jobs on iOS and Android while managers see progress instantly on desktop.</p>
-            </div>
-          </div>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-qrcode"></i>
-            <div>
-              <h4><a href="{{ '/asset-management-software' | relative_url }}">QR Code Asset Lookup</a></h4>
-              <p>Scan any asset to view service history, open jobs, spare parts, and linked documents.</p>
-            </div>
-          </div>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-phone-volume"></i>
-            <div>
-              <h4>Support Included</h4>
-              <p>Online and telephone support are included at no extra cost, from our UK-based team.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Core Capabilities -->
-  <section id="capabilities" class="services section-bg">
-    <div class="container">
-      <div class="section-header">
-        <h2>The Features You Need. Nothing You Don't.</h2>
-        <p>Smartspanner covers the core work maintenance teams need to manage every day.</p>
-      </div>
-
-      <div class="row gy-4">
-        <div class="col-lg-4 col-md-6">
-          <div class="service-item">
-            <div class="icon">
-              <i class="fa-solid fa-clipboard-list"></i>
-            </div>
-            <h3>Work Orders</h3>
-            <p>Create, assign and prioritise jobs as Critical, High, Medium or Low. Track labour, parts, photos, and costs against each one.</p>
-            <a href="{{ '/work-order-management-software' | relative_url }}" class="readmore">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6">
-          <div class="service-item">
-            <div class="icon">
-              <i class="fa-solid fa-clock-rotate-left"></i>
-            </div>
-            <h3>Preventive Maintenance</h3>
-            <p>Recurring schedules generate automatically when the previous job closes, so planned work keeps moving.</p>
-            <a href="{{ '/preventative-maintenance-software' | relative_url }}" class="readmore">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6">
-          <div class="service-item">
-            <div class="icon">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <h3>Mobile-First</h3>
-            <p>Native iOS and Android apps let technicians update work from the floor, field, or plant room.</p>
-            <a href="{{ '/mobile-cmms' | relative_url }}" class="readmore">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6">
-          <div class="service-item">
-            <div class="icon">
-              <i class="fa-solid fa-qrcode"></i>
-            </div>
-            <h3>QR Code Asset Lookup</h3>
-            <p>Scan assets to open service history, active jobs, spare parts, and documentation without searching.</p>
-            <a href="{{ '/asset-management-software' | relative_url }}" class="readmore">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6">
-          <div class="service-item">
-            <div class="icon">
-              <i class="fa-solid fa-box"></i>
-            </div>
-            <h3>Inventory &amp; Stock Control</h3>
-            <p>Control spares across sites with replenishment rules, intelligent cycle counting, inventory health and performance reporting.</p>
-            <a href="{{ '/spare-part-inventory-software' | relative_url }}" class="readmore">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-lg-4 col-md-6">
-          <div class="service-item">
-            <div class="icon">
-              <i class="fa-solid fa-wave-square"></i>
-            </div>
-            <h3>IoT Condition Monitoring</h3>
-            <p>Monitor vibration, temperature, and energy data with alerts and maintenance triggers in the same system.</p>
-            <a href="{{ '/iot-condition-monitoring' | relative_url }}" class="readmore">Learn more <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Industries Section -->
-  <section id="industries" class="constructions">
-    <div class="container">
-      <div class="section-header">
-        <h2>Built to Adapt. Proven Across Industries.</h2>
-        <p>Smartspanner was built by someone who ran maintenance across three countries. That shows in how it handles multi-site, multi-industry deployments without needing a lengthy implementation project.</p>
-      </div>
-
-      <div class="row gy-4">
-        <div class="col-lg-6">
-          <div class="card-item">
-            <div class="card-bg" data-lazy-background="{{ '/assets/img/home-manufacturing.webp' | relative_url }}"></div>
-            <div class="card-body">
-              <h4><a href="{{ '/cmms-for-manufacturing' | relative_url }}">Manufacturing</a></h4>
-              <p>Reduce downtime, manage planned work, and keep production assets visible across the site.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="card-item">
-            <div class="card-bg" data-lazy-background="{{ '/assets/img/home-production.webp' | relative_url }}"></div>
-            <div class="card-body">
-              <h4><a href="{{ '/cmms-for-injection-moulding' | relative_url }}">Injection Moulding</a></h4>
-              <p>Track moulds, cycle-based maintenance, tooling history, breakdowns, and spare parts.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="card-item">
-            <div class="card-bg" data-lazy-background="{{ '/assets/img/home-facilities.webp' | relative_url }}"></div>
-            <div class="card-body">
-              <h4><a href="{{ '/facility-management-software' | relative_url }}">Facilities Management</a></h4>
-              <p>Manage building maintenance, compliance routines, contractors, and multi-site operations.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="card-item">
-            <div class="card-bg" data-lazy-background="{{ '/assets/img/home-energy.webp' | relative_url }}"></div>
-            <div class="card-body">
-              <h4><a href="{{ '/energy-and-resources-maintenance' | relative_url }}">Energy & Utilities</a></h4>
-              <p>Maintain critical equipment across wind, biomass, water, mining, agriculture, and utilities.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mt-5">
-        <a href="{{ '/industries' | relative_url }}" class="btn btn-primary">See All Industries</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Differentiators -->
-  <section id="why-smartspanner" class="alt-services section-bg">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6 img-bg" style="background-image: url({{ '/assets/img/features/work-order-thumb.webp' | relative_url }});"></div>
-        <div class="col-lg-5 d-flex flex-column">
-          <h3>Why Teams Stay With Smartspanner</h3>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-stopwatch"></i>
-            <div>
-              <h4>Live the Same Day</h4>
-              <p>A 45-minute demo is enough to set up your account and get the first site running.</p>
-            </div>
-          </div>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-screwdriver-wrench"></i>
-            <div>
-              <h4>Built by an Operator</h4>
-              <p>Smartspanner was founded in 2013 by someone who needed practical maintenance software himself.</p>
-            </div>
-          </div>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-location-dot"></i>
-            <div>
-              <h4>Multi-Site Without the Drag</h4>
-              <p>Roll out site by site with shared controls, local views, and clear permissions.</p>
-            </div>
-          </div>
-
-          <div class="icon-box">
-            <i class="fa-solid fa-headset"></i>
-            <div>
-              <h4>Unlimited UK Support</h4>
-              <p>Ask as many product questions as you need. We also train one nominated administrator per customer. <a href="{{ '/support-and-training/' | relative_url }}">See what’s included</a>.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section id="how-it-works" class="section-bg">
-    <div class="container">
-      <div class="section-header">
-        <h2>How Smartspanner Gets Your Team Started</h2>
-      </div>
-
-      <div class="home-steps-layout">
-        <div class="home-steps-grid">
-          <div class="home-step-card">
-            <div class="home-step-number">1</div>
-            <h3>Set Up the First Site</h3>
-            <p>Start with assets, locations, users, and the work your team already understands.</p>
-          </div>
-
-          <div class="home-step-card">
-            <div class="home-step-number">2</div>
-            <h3>Create Work Orders</h3>
-            <p>Assign jobs, add schedules, and let recurring maintenance generate automatically.</p>
-          </div>
-
-          <div class="home-step-card">
-            <div class="home-step-number">3</div>
-            <h3>Use the Mobile App</h3>
-            <p>Technicians scan an asset, open the job, log what they did, and mark it complete — all from the shop floor, all in real time. No paperwork, no separate system to update later, no training required.</p>
-          </div>
-
-          <div class="home-step-card">
-            <div class="home-step-number">4</div>
-            <h3>Scale Across Sites</h3>
-            <p>Bring more sites online when the first workflow is working for the team.</p>
-          </div>
-        </div>
-
-        <div class="home-steps-visual">
-          <span class="home-steps-visual-label">Mobile work orders</span>
-          <img src="{{ '/assets/img/features/mobile-work-orders.webp' | relative_url }}" alt="Smartspanner mobile app showing a technician's work orders" width="420" height="909" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Comparison Section -->
-  <section id="compare">
-    <div class="container">
-      <div class="section-header">
-        <h2>Comparing CMMS Software?</h2>
-        <p>See how Smartspanner compares when your priorities are fast setup, practical workflows, and included support.</p>
-      </div>
-
-      <div class="row gy-4 justify-content-center">
-        <div class="col-lg-3 col-md-6">
-          <a href="{{ '/maintainx-alternative' | relative_url }}" style="display: block; background: #fff; padding: 25px; text-align: center; box-shadow: 0 0 20px rgba(0,0,0,0.06); transition: 0.3s; height: 100%;">
-            <h4 style="font-size: 16px; font-weight: 700; color: var(--color-secondary); margin-bottom: 8px;">Smartspanner vs MaintainX</h4>
-            <p style="font-size: 13px; color: #6c757d; margin: 0;">Compare features <i class="fa-solid fa-arrow-right" style="color: var(--color-primary);"></i></p>
-          </a>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <a href="{{ '/limble-alternative' | relative_url }}" style="display: block; background: #fff; padding: 25px; text-align: center; box-shadow: 0 0 20px rgba(0,0,0,0.06); transition: 0.3s; height: 100%;">
-            <h4 style="font-size: 16px; font-weight: 700; color: var(--color-secondary); margin-bottom: 8px;">Smartspanner vs Limble</h4>
-            <p style="font-size: 13px; color: #6c757d; margin: 0;">Compare features <i class="fa-solid fa-arrow-right" style="color: var(--color-primary);"></i></p>
-          </a>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <a href="{{ '/fiix-alternative' | relative_url }}" style="display: block; background: #fff; padding: 25px; text-align: center; box-shadow: 0 0 20px rgba(0,0,0,0.06); transition: 0.3s; height: 100%;">
-            <h4 style="font-size: 16px; font-weight: 700; color: var(--color-secondary); margin-bottom: 8px;">Smartspanner vs Fiix</h4>
-            <p style="font-size: 13px; color: #6c757d; margin: 0;">Compare features <i class="fa-solid fa-arrow-right" style="color: var(--color-primary);"></i></p>
-          </a>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <a href="{{ '/upkeep-alternative' | relative_url }}" style="display: block; background: #fff; padding: 25px; text-align: center; box-shadow: 0 0 20px rgba(0,0,0,0.06); transition: 0.3s; height: 100%;">
-            <h4 style="font-size: 16px; font-weight: 700; color: var(--color-secondary); margin-bottom: 8px;">Smartspanner vs UpKeep</h4>
-            <p style="font-size: 13px; color: #6c757d; margin: 0;">Compare features <i class="fa-solid fa-arrow-right" style="color: var(--color-primary);"></i></p>
-          </a>
-        </div>
-      </div>
-
-      <div class="text-center mt-5">
-        <a href="{{ '/best-cmms-software' | relative_url }}" class="btn btn-primary">See Full CMMS Comparison</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section id="cta" class="get-started section-bg">
-    <div class="container text-center">
-      <h3 style="font-size: 36px; color: var(--color-secondary); font-weight: 600; margin-bottom: 20px;">See It Running in 45 Minutes</h3>
-      <p style="font-size: 18px; max-width: 650px; margin: 0 auto 30px;">Our demo is enough time to set up your account and get your team started. No follow-up calls required unless you want them.</p>
-      <a href="{{ '/book-a-demo' | relative_url }}" class="btn btn-primary" style="margin: 10px; padding: 12px 40px; border-radius: 50px; font-size: 16px;">Book a Demo</a>
-      <a href="{{ site.signup_url }}" class="btn btn-secondary" style="margin: 10px; padding: 12px 40px; border-radius: 50px; font-size: 16px;">Start Free Trial</a>
-    </div>
-  </section>
-</main>
+      <p><a href="{{ '/pricing/' | relative_url }}">Compare plans and estimate your monthly cost →</a></p>
+    </section>

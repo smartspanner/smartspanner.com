@@ -1,6 +1,6 @@
 {% assign schema_origin = site.url %}
 {% assign schema_base = site.url | append: site.baseurl %}
-{% if page.url contains '/newsite/' %}
+{% if page.layout contains 'newsite' %}
   {% assign schema_origin = 'https://www.smartspanner.com' %}
   {% assign schema_base = schema_origin %}
   {% assign catalogue = site.pages | where: 'catalogue', true | first %}
@@ -12,9 +12,9 @@
 {% assign page_type = 'WebPage' %}
 {% if page.url == '/' and include.homepage != true %}
   {% assign page_type = 'WebSite' %}
-{% elsif page.url == '/newsite/blog/' %}
+{% elsif page.url == '/blog/' %}
   {% assign page_type = 'CollectionPage' %}
-{% elsif page.url == '/case-studies/' or page.url == '/newsite/case-studies/' %}
+{% elsif page.url == '/case-studies/' or page.url == '/case-studies/' %}
   {% assign page_type = 'CollectionPage' %}
 {% elsif page.layout == 'blog-article' or page.layout == 'case-study' or page.layout == 'newsite-case-study' or page.url contains '/blog/' %}
   {% assign page_type = 'Article' %}
@@ -107,7 +107,7 @@
         "API access and integrations"
       ],
       {% endif %}
-      "softwareHelp": "{% if page.url contains '/newsite/' %}https://www.smartspanner.com/support-and-training/{% else %}{{ site.support_url }}{% endif %}",
+      "softwareHelp": "{% if page.layout contains 'newsite' %}https://www.smartspanner.com/support-and-training/{% else %}{{ site.support_url }}{% endif %}",
       "downloadUrl": [
         "https://apps.apple.com/gb/app/smartspanner/id1195653428",
         "https://play.google.com/store/apps/details?id=com.smartspanner"
@@ -157,7 +157,7 @@
       "dateModified": "{{ page.date_modified | date_to_xmlschema }}"
       {% endif %}
       {% endif %}
-      {% if page_type == 'CollectionPage' and page.url != '/newsite/blog/' %},
+      {% if page_type == 'CollectionPage' and page.url != '/blog/' %},
       {% assign stories = page.stories | default: site.data.case_studies %}
       "mainEntity": {
         "@type": "ItemList",

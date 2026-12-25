@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.meta_title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
-  {% if page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
+  {% if site.preview_navigation %}<meta name="robots" content="noindex, nofollow">{% elsif page.robots %}<meta name="robots" content="{{ page.robots | escape }}">{% endif %}
   {% assign context_path = '' %}
-  {% if page.url contains '/newsite/' %}{% assign context_path = '/newsite' %}{% endif %}
+
   <link rel="canonical" href="{{ page.canonical_url | default: page.url | absolute_url }}">
   <link rel="alternate" type="text/plain" href="{{ context_path | append: '/llms.txt' | absolute_url }}" title="LLMs.txt">
   <link rel="alternate" type="text/plain" href="{{ context_path | append: '/llms-full.txt' | absolute_url }}" title="LLMs Full Context">
@@ -33,7 +33,7 @@
   {% else %}
   <noscript><style>#ma-load-status{display:none}</style></noscript>
   {% endif %}
-  {% if page.url contains "/newsite/" %}<style>.ma-outcomes li > span { color: #565e55 }</style>{% endif %}
+  <style>.ma-outcomes li > span { color: #565e55 }</style>
 </head>
 <body>
   <a class="ma-skip" href="#main">Skip to assessment</a>

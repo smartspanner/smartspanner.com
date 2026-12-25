@@ -15,12 +15,7 @@ for name in baseline release; do
     mkdir "$1/$2-source"
     cd "$1/$2-source"
     tar -xf -
-    config=_config.yml
-    if [ "$2" = release ]; then
-      printf "preview_navigation: true\nrelease_candidate: true\n" > "$1/overlay.yml"
-      config="_config.yml,$1/overlay.yml"
-    fi
-    JEKYLL_ENV=production bundle exec jekyll build --config "$config" --destination "$1/$2"
+    JEKYLL_ENV=production bundle exec jekyll build --destination "$1/$2"
   ' sh "$remote" "$name"
 done
 
@@ -28,8 +23,8 @@ docker cp "websites:$remote/release" "$work/input"
 docker cp "websites:$remote/baseline" "$work/baseline"
 git archive "$release" _tests docs/migration/register.csv | tar -xf - -C "$work"
 cd "$work"
-python3 _tests/rehearse-routing.py "$work/input" --candidate | tee build.log
-candidate=$(tail -1 build.log)
+candidate="$work/input"
+python3 _tests/rehearse-routing.py "$candidate" | tee build.log
 test -f "$candidate/index.html"
 docker cp "$candidate" "websites:$remote/candidate"
 docker cp docs/migration/register.csv "websites:$remote/register.csv"

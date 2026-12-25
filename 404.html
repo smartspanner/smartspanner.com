@@ -1,60 +1,18 @@
 ---
-layout: null
+layout: newsite
 permalink: /404.html
+canonical_url: https://www.smartspanner.com/404.html
+sitemap: false
+title: 404 — Page not found
+description: This page may have moved or no longer exists. Return to the Smartspanner homepage.
+image: /screens/assets.webp
+no_sales: true
 ---
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>404 - Page Not Found - {{ site.title }}</title>
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="{{ '/assets/img/icon.png' | relative_url }}">
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body style="margin: 0; font-family: 'Open Sans', sans-serif;">
-
-<section style="
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  text-align: center;
-  padding: 60px 20px;
-">
-  <div style="max-width: 520px;">
-    <i class="fa-solid fa-wrench" style="
-      font-size: 5rem;
-      color: #feb900;
-      transform: rotate(-20deg);
-      display: inline-block;
-      margin-bottom: 24px;
-    "></i>
-    <h1 style="
-      font-size: 2.5rem;
-      color: #364d59;
-      margin-bottom: 16px;
-    ">404 — Page Not Found</h1>
-    <p style="
-      font-size: 1.15rem;
-      color: #52565e;
-      margin-bottom: 32px;
-      line-height: 1.6;
-    ">Looks like this page needs a maintenance check. It may have been moved or no longer exists.</p>
-    <a href="{{ '/' | relative_url }}" class="btn-primary" style="
-      display: inline-block;
-      background-color: #feb900;
-      color: #fff;
-      padding: 12px 32px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-      transition: background-color 0.3s;
-    " onmouseover="this.style.backgroundColor='#e5a700'" onmouseout="this.style.backgroundColor='#feb900'">Back to Homepage</a>
-  </div>
+<section class="missing-page">
+  <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 5a6 6 0 0 1-7.7 7.7L5 21a2 2 0 0 1-2.8-2.8l8.3-8.3A6 6 0 0 1 18 2l-4 4 3 3z"/>
+  </svg>
+  <h1>404 — Page not found</h1>
+  <p>Looks like this page needs a maintenance check. It may have moved or no longer exists.</p>
+  <a class="ss-demo" href="{{ '/' | relative_url }}">Back to homepage</a>
 </section>
-
-</body>
-</html>

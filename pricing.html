@@ -1,240 +1,126 @@
 ---
-preview_navigation: true
-last_modified_at: 2026-12-08
-customer_testimonial: true
-assessment_cta: true
-layout: page
-title: CMMS Pricing Plans
-description: Affordable CMMS pricing from £18/user/month. All plans include unlimited support, mobile apps, and free 14-day trial. No credit card required.
-keywords: cmms pricing, maintenance software pricing, cmms cost, maintenance app pricing
-hero_image: /assets/img/compressed-air-maintenance.JPG
-whatsapp_badge: true
+layout: newsite
+pricing_preview: true
+feature_links:
+  Procedures: /maintenance-procedure-software/
+  Checklists: /compliance-software/
+  Subcontractors: /subcontractors/
+  Failure codes: /maintenance-failure-codes/
+  Asset labels: /asset-management-software/#asset-labels
+  Spare part labels: /spare-part-inventory-software/#spare-part-labels
+  Team assignment: /maintenance-team-management-software/
+  Equipment checks: /equipment-check-software/
+  Root cause analysis: /root-cause-analysis-software/
+  Condition monitoring: /condition-based-monitoring/
+  Statistics: /reporting/#which-figures-are-useful
+  Purchasing: /maintenance-purchase-orders/
+  Permits to work: /permit-to-work-software/
+  Asset lockout: /lockout-tagout/
+  API access: /integrations-api/
+  Fire risk assessments: /fire-risk-assessment-software/
+  Risk assessments: /risk-assessment-software/
+permalink: /pricing/
+canonical_url: https://www.smartspanner.com/pricing/
+sitemap: true
+title: CMMS pricing and team cost calculator
+description: Estimate monthly costs for your team in five currencies. Compare Essential, Professional and Advanced plans and try Smartspanner free for 14 days.
+image: /screens/assets.webp
 ---
-
-<!-- Pricing Section -->
-<section id="pricing" class="pricing">
-  <div class="container">
-    <div class="section-header text-center">
-      <p>Used by 100+ companies worldwide from fisheries, to theme parks to aerospace.</p>
+{% assign pricing = site.data.pricing %}
+<section class="plans pricing" aria-labelledby="price-title">
+  <div class="price-heading">
+    <div>
+      <h1 id="price-title">Simple pricing</h1>
+      <p>Per user, per month, ex VAT.</p>
+      <p class="price-note">14-day free trial. No credit card required.</p>
+      <p><a href="{{ '/all-features/' | relative_url }}">See all features by plan →</a></p>
     </div>
-
-    <!-- Currency Selector -->
-    <div class="text-center" style="margin-bottom: 30px;">
-      <div id="currency-selector" style="display: inline-flex; border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden;">
-        <button class="currency-btn active" data-currency="GBP" style="padding: 8px 18px; border: none; background: var(--color-primary); color: #000; font-weight: 600; font-size: 14px; cursor: pointer;">GBP</button>
-        <button class="currency-btn" data-currency="USD" style="padding: 8px 18px; border: none; background: #fff; color: var(--color-secondary); font-weight: 500; font-size: 14px; cursor: pointer; border-left: 1px solid #dee2e6;">USD</button>
-        <button class="currency-btn" data-currency="AUD" style="padding: 8px 18px; border: none; background: #fff; color: var(--color-secondary); font-weight: 500; font-size: 14px; cursor: pointer; border-left: 1px solid #dee2e6;">AUD</button>
-        <button class="currency-btn" data-currency="EUR" style="padding: 8px 18px; border: none; background: #fff; color: var(--color-secondary); font-weight: 500; font-size: 14px; cursor: pointer; border-left: 1px solid #dee2e6;">EUR</button>
-        <button class="currency-btn" data-currency="NZD" style="padding: 8px 18px; border: none; background: #fff; color: var(--color-secondary); font-weight: 500; font-size: 14px; cursor: pointer; border-left: 1px solid #dee2e6;">NZD</button>
+    <div class="currencies" role="group" aria-label="Display currency" hidden>
+      {% for market in site.data.markets %}
+      <button type="button" aria-pressed="{{ forloop.first }}" data-code="{{ market.code }}">{{ market.code }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <details class="estimate" id="team-cost" hidden>
+    <summary>Estimate your team’s monthly cost (ex VAT)</summary>
+    <div class="estimate-body">
+      <label>Number of users
+        <input type="text" inputmode="numeric" id="users" value="5" autocomplete="off">
+      </label>
+      <output for="users" aria-live="polite" aria-atomic="true"></output>
+    </div>
+  </details>
+  <div class="examples">
+    {% for plan in pricing.plans %}
+    <div>
+      <h2>{{ plan.name }}</h2>
+      <strong aria-live="polite" aria-atomic="true">
+        {% include newsite/plan-prices.html plan=plan %}
+      </strong>
+      <span class="price-unit">per user per month, ex VAT</span>
+      <a class="ss-demo" data-ss-form-type="trial_signup" href="{{ site.signup_url }}">Start free trial</a>
+      <div class="comparison">
+        {% if forloop.first %}
+        <p>Included in every plan</p>
+        {% else %}
+        {% assign previous = forloop.index0 | minus: 1 %}
+        <p>Everything in {{ pricing.plans[previous].name }}, plus</p>
+        {% endif %}
+        <ul>
+        {% if forloop.first %}
+        {% for feature in pricing.all_plans_include %}
+        {% assign label = feature.name | replace: 'Works order', 'Work order' | replace: 'Preventative', 'Preventive' | replace: 'Deployment', 'deployment' | replace: 'Apps', 'apps' %}
+        <li>{% if feature.url %}<a href="{{ feature.url | relative_url }}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</li>
+        {% if feature.url == '/asset-management-software/' %}<li><a href="{{ '/asset-management-software/' | relative_url }}#find-the-right-machine">Filter by asset criticality</a></li>{% endif %}
+        {% endfor %}
+        <li><a href="{{ '/security/' | relative_url }}">Multi-factor authentication (MFA)</a></li>
+        {% else %}
+        {% for feature in plan.differentiators %}
+        {% assign label = feature | downcase | capitalize | replace: 'Api access', 'API access' %}
+        {% assign destination = page.feature_links[label] %}
+        <li>{% if destination %}<a href="{{ destination | relative_url }}">{{ label | escape }}</a>{% else %}{{ label | escape }}{% endif %}</li>
+        {% endfor %}
+        {% endif %}
+        </ul>
+        <a class="plan-features" href="{{ '/all-features/' | relative_url }}?plan={{ plan.name | url_encode }}">See all {{ plan.name }} features →</a>
       </div>
     </div>
-
-    <div class="row">
-      <div class="col-lg-4">
-        <div class="box featured">
-          <h3>{{ site.data.pricing.plans[0].name }}</h3>
-          <p class="plan-description">{{ site.data.pricing.plans[0].description }}</p>
-          <h4><sup class="price-symbol">£</sup><span class="price-value" data-gbp="{{ site.data.pricing.plans[0].price }}" data-usd="{{ site.data.pricing.plans[0].price | times: site.data.pricing.exchange_rates.usd | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-eur="{{ site.data.pricing.plans[0].price | times: site.data.pricing.exchange_rates.eur | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-aud="{{ site.data.pricing.plans[0].price | times: site.data.pricing.exchange_rates.aud | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-nzd="{{ site.data.pricing.plans[0].price | times: site.data.pricing.exchange_rates.nzd | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}">{{ site.data.pricing.plans[0].price }}</span><span>per user/month</span></h4>
-          <ul>
-            {% for item in site.data.pricing.all_plans_include %}
-            <li><i class="fa-regular fa-circle-check"></i> <strong>{% if item.url %}<a href="{{ item.url | relative_url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</strong></li>
-            {% endfor %}
-          </ul>
-          <div class="text-center" style="margin-top: 20px;">
-            <a href="{{ site.signup_url }}" class="btn btn-primary" style="padding: 10px 30px; border-radius: 50px; font-size: 14px;">Start Free Trial</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-4">
-        <div class="box featured">
-          <h3>{{ site.data.pricing.plans[1].name }}</h3>
-          <p class="plan-description">{{ site.data.pricing.plans[1].description }}</p>
-          <h4><sup class="price-symbol">£</sup><span class="price-value" data-gbp="{{ site.data.pricing.plans[1].price }}" data-usd="{{ site.data.pricing.plans[1].price | times: site.data.pricing.exchange_rates.usd | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-eur="{{ site.data.pricing.plans[1].price | times: site.data.pricing.exchange_rates.eur | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-aud="{{ site.data.pricing.plans[1].price | times: site.data.pricing.exchange_rates.aud | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-nzd="{{ site.data.pricing.plans[1].price | times: site.data.pricing.exchange_rates.nzd | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}">{{ site.data.pricing.plans[1].price }}</span><span>per user/month</span></h4>
-          <ul>
-            <li><i class="fa-regular fa-circle-check"></i> <strong>All {{ site.data.pricing.plans[0].name }} features</strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/maintenance-procedure-software' | relative_url }}">Procedures</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/compliance-software' | relative_url }}">Checklists</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/subcontractors' | relative_url }}">Subcontractors</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/maintenance-failure-codes' | relative_url }}">Failure Codes</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/asset-management-software' | relative_url }}">Asset Labels</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/spare-part-inventory-software' | relative_url }}">Spare Part Labels</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong>Technician Leave</strong></li>
-          </ul>
-          <div class="text-center" style="margin-top: 20px;">
-            <a href="{{ site.signup_url }}" class="btn btn-primary" style="padding: 10px 30px; border-radius: 50px; font-size: 14px;">Start Free Trial</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-4">
-        <div class="box featured plan-most-popular">
-          <div class="popular-badge">Most Popular</div>
-          <h3>{{ site.data.pricing.plans[2].name }}</h3>
-          <p class="plan-description">{{ site.data.pricing.plans[2].description }}</p>
-          <h4><sup class="price-symbol">£</sup><span class="price-value" data-gbp="{{ site.data.pricing.plans[2].price }}" data-usd="{{ site.data.pricing.plans[2].price | times: site.data.pricing.exchange_rates.usd | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-eur="{{ site.data.pricing.plans[2].price | times: site.data.pricing.exchange_rates.eur | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-aud="{{ site.data.pricing.plans[2].price | times: site.data.pricing.exchange_rates.aud | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}" data-nzd="{{ site.data.pricing.plans[2].price | times: site.data.pricing.exchange_rates.nzd | divided_by: site.data.pricing.exchange_rates.gbp | ceil }}">{{ site.data.pricing.plans[2].price }}</span><span>per user/month</span></h4>
-          <ul>
-            <li><i class="fa-regular fa-circle-check"></i> <strong>All {{ site.data.pricing.plans[1].name }} features</strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ site.data.team_assignment.url | relative_url }}">Team Assignment</a>{% if site.data.team_assignment.coming_soon %} *coming soon{% endif %}</strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/equipment-check-software' | relative_url }}">Equipment Checks</a></strong></li>
-            <li data-feature="root-cause-analysis"><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ site.data.root_cause_analysis.url | relative_url }}">Root Cause Analysis (RCA)</a>{% if site.data.root_cause_analysis.coming_soon %} *coming soon{% endif %}</strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/condition-based-monitoring' | relative_url }}">Condition Monitoring</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/cmms-kpi-performance-indicators' | relative_url }}">Statistics</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/maintenance-purchase-orders' | relative_url }}">Purchasing</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/permit-to-work-software' | relative_url }}">Permits to Work</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/lockout-tagout' | relative_url }}">Asset Lockout</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/integrations-api' | relative_url }}">API Access</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong><a href="{{ '/fire-risk-assessment-software' | relative_url }}">Fire Risk Assessments</a></strong></li>
-            <li><i class="fa-regular fa-circle-check"></i> <strong>Work Order Risk Assessments</strong></li>
-          </ul>
-          <div class="text-center" style="margin-top: 20px;">
-            <a href="{{ site.signup_url }}" class="btn btn-primary popular-cta" style="padding: 10px 30px; border-radius: 50px; font-size: 14px;">Start Free Trial</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center mt-4">
-      <p>Prices shown are per user, per month and exclude applicable taxes. UK sales are subject to VAT.</p>
-    </div>
-
+    {% endfor %}
   </div>
 </section>
-
+<section class="split price-support">
+  <h2>Support on every plan</h2>
+  <div>
+    <p>Our UK team helps you get started and trains one administrator. Your team can access guides and videos in the app. See our <a href="{{ site.baseurl }}/support-and-training/">support and training policy</a>.</p>
+    <p>We agree a fee with you in advance for extra training sessions or tailored workshops.</p>
+  </div>
+</section>
 <script>
-document.querySelectorAll('.currency-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var currency = this.dataset.currency;
-    var symbols = { GBP: '£', USD: '$', EUR: '€', AUD: '$', NZD: '$' };
-
-    // Update active button
-    document.querySelectorAll('.currency-btn').forEach(function(b) {
-      b.style.background = '#fff';
-      b.style.color = '#52565e';
-      b.style.fontWeight = '500';
-      b.classList.remove('active');
-    });
-    this.style.background = '#feb900';
-    this.style.color = '#000';
-    this.style.fontWeight = '600';
-    this.classList.add('active');
-
-    // Update prices and symbols
-    document.querySelectorAll('.price-value').forEach(function(el) {
-      el.textContent = el.dataset[currency.toLowerCase()];
-    });
-    document.querySelectorAll('.price-symbol').forEach(function(el) {
-      el.textContent = symbols[currency];
-    });
-  });
-});
-</script>
-
-<!-- Pricing Support Section -->
-<section id="pricing-support" class="pricing-support section-bg">
-  <div class="container">
-    <div class="section-header">
-      <h2>Included With Every Plan</h2>
-      <p>Smartspanner pricing includes the practical services maintenance teams need after signup, not just the software licence.</p>
-    </div>
-
-    <div class="pricing-support-grid">
-      <div class="pricing-support-item">
-        <i class="fa-solid fa-headset"></i>
-        <h3>Unlimited Product Support</h3>
-        <p>Your whole team can ask for help online or by phone throughout your subscription. There’s no limit on support requests.</p>
-      </div>
-
-      <div class="pricing-support-item">
-        <i class="fa-solid fa-arrows-rotate"></i>
-        <h3>Automatic Updates and Backups</h3>
-        <p>Feature updates, maintenance releases, and daily backups are handled for you, so your team can stay focused on maintenance work.</p>
-      </div>
-
-      <div class="pricing-support-item">
-        <i class="fa-solid fa-lock"></i>
-        <h3>Secure Cloud Access</h3>
-        <p>Use Smartspanner through a secure browser connection, with native mobile access for technicians. Browser and app access require an internet connection.</p>
-      </div>
-
-      <div class="pricing-support-item">
-        <i class="fa-regular fa-credit-card"></i>
-        <h3>No Credit Card Required</h3>
-        <p>Start your trial without entering payment details, so you can test Smartspanner before making a buying decision.</p>
-      </div>
-    </div>
-
-    <div class="mt-5">
-      <h3 class="h5">Onboarding and administrator training</h3>
-      <p>Every plan includes onboarding, initial training for one nominated administrator per customer, and videos and guides for the whole team. Dedicated training for additional staff, repeat sessions and tailored workshops cost extra. We agree fees with you in advance.</p>
-      <p>Read our <a href="{{ '/support-and-training/' | relative_url }}">Support and Training Policy</a> for typical session lengths.</p>
-    </div>
-
-    <div class="pricing-demo-cta">
-      <div>
-        <h3>Not sure which plan fits your team?</h3>
-        <p>Book a demo and we will walk through your maintenance process, team size, and feature needs before you choose a package.</p>
-      </div>
-      <a href="{{ '/book-a-demo' | relative_url }}" class="btn btn-primary">Book a Demo</a>
-    </div>
-    {% include assessment-cta.html prompt="pricing" placement="pricing-unsure" compact=true %}
-  </div>
-</section>
-
-<section class="pricing-feedback" aria-label="Customer feedback">
-  <div class="container">
-    {% include customer-testimonial.html id="mark-resource-recovery" excerpt="package" label="What a long-term user says" %}
-  </div>
-</section>
-
-{% include faq.html %}
-
-<!-- FAQ Schema for SEO -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How do I access Smartspanner CMMS?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Smartspanner is a cloud-hosted application accessed through a current modern browser, including Microsoft Edge. Internet Explorer is not supported. Native iOS and Android apps are also available and require an internet connection. Initial signup and account setup are completed in a web browser."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Will Smartspanner work for my company?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Smartspanner supports small maintenance teams and multi-site organisations. Teams can begin with assets, work orders and preventive maintenance, then add deeper operational controls as required."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my data secure?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Connections to Smartspanner are protected using HTTPS. Customers should also protect account credentials and follow their own access-control policies. Further information is available in the Smartspanner Privacy Policy and Terms of Service."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "If I cancel my subscription, what happens to the data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Customers can end a subscription by giving the notice set out in the Terms of Service. In-app CSV and PDF exports remain available for 30 days following termination or expiry, except where Smartspanner terminates for cause. Stored data may be deleted after that period unless retention is required by law or the Privacy Policy."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What payment methods are available?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We accept credit cards for subscription payments. Account billing without a credit card can also be arranged in GBP, EUR, USD, NZD or AUD. Fees are billed in advance for the monthly or annual billing cycle and exclude applicable taxes."
-      }
+  const estimate = document.querySelector('.estimate');
+  const users = estimate.querySelector('input');
+  const totals = estimate.querySelector('output');
+  function updateEstimate() {
+    const count = users.value.trim();
+    if (!/^[0-9]+$/.test(count) || !Number.isSafeInteger(Number(count)) || Number(count) < 1) {
+      totals.textContent = 'Enter a whole number of users, starting at 1.';
+      return;
     }
-  ]
-}
+    const prices = document.querySelectorAll('[data-price]:not([hidden])');
+    totals.replaceChildren();
+    for (const price of prices) {
+      const row = document.createElement('span');
+      const cost = document.createElement('b');
+      const amount = BigInt(count) * BigInt(price.dataset.rate);
+      cost.textContent = price.querySelector('span').textContent + amount.toLocaleString('en-GB');
+      row.append(price.dataset.plan, cost);
+      totals.append(row);
+    }
+  }
+  users.addEventListener('input', updateEstimate);
+  estimate.addEventListener('toggle', updateEstimate);
+  estimate.hidden = false;
+  if (location.hash === '#team-cost') estimate.open = true;
+  document.addEventListener('smartspanner:currency', () => {
+    if (estimate.open) updateEstimate();
+  });
 </script>

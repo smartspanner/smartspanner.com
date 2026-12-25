@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% unless page.url == '/' %}<meta name="robots" content="noindex, nofollow">{% endunless %}
+  {% if page.sitemap == false or site.preview_navigation %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {% assign social_title = page.social_title | default: page.title %}
   <title>{{ page.title | escape }}{% unless page.title contains 'Smartspanner' %} | Smartspanner{% endunless %}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.canonical_url }}">
-  <link rel="alternate" type="text/plain" href="{{ '/newsite/llms.txt' | relative_url }}" title="Smartspanner product overview">
-  <link rel="alternate" type="text/plain" href="{{ '/newsite/llms-full.txt' | relative_url }}" title="Smartspanner features and plans">
+  <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | relative_url }}" title="Smartspanner product overview">
+  <link rel="alternate" type="text/plain" href="{{ '/llms-full.txt' | relative_url }}" title="Smartspanner features and plans">
   <meta property="og:site_name" content="Smartspanner">
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="{% if page.customer or page.parent_url == '/blog/' %}article{% else %}website{% endif %}">
@@ -20,19 +20,19 @@
   {% if page.alt %}<meta property="og:image:alt" content="{{ page.alt | escape }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
   {% include structured-data.html homepage=page.prototype_home %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/navigation.css?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ site.baseurl }}/assets/img/icon.png">
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/home.css?v={{ site.time | date: '%s' }}">
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/menu.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/home.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/menu.css?v={{ site.time | date: '%s' }}">
   {% include newsite/consent-head.html %}
   {% if page.prototype_home %}
-  <script defer src="{{ site.baseurl }}/newsite/home.js?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ site.baseurl }}/home.js?v={{ site.time | date: '%s' }}"></script>
   {% else %}
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/pages.css?v={{ site.time | date: '%s' }}">
-  {% if page.checklist_demo %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/checklist-demo.css?v={{ site.time | date: '%s' }}">{% endif %}
-  {% if page.catalogue %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/all-features.css?v={{ site.time | date: '%s' }}">{% endif %}
-  {% if page.pricing_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/pricing.css?v={{ site.time | date: '%s' }}">{% endif %}
-  {% if page.demo_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/newsite/demo.css?v={{ site.time | date: '%s' }}">{% endif %}
+  <link rel="stylesheet" href="{{ site.baseurl }}/pages.css?v={{ site.time | date: '%s' }}">
+  {% if page.checklist_demo %}<link rel="stylesheet" href="{{ site.baseurl }}/checklist-demo.css?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.catalogue %}<link rel="stylesheet" href="{{ site.baseurl }}/all-features.css?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.pricing_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/pricing.css?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.demo_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/demo.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% endif %}
 </head>
 <body>
@@ -48,7 +48,7 @@
         </form>
         <iframe title="Smartspanner product overview" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
       </dialog>
-      <script defer src="{{ site.baseurl }}/newsite/walkthrough.js?v={{ site.time | date: '%s' }}"></script>
+      <script defer src="{{ site.baseurl }}/walkthrough.js?v={{ site.time | date: '%s' }}"></script>
     {% endif %}
     {% unless page.demo_preview or page.no_sales %}
     <section class="split start">
@@ -72,7 +72,7 @@
     </div>
     <div class="viewer-image"></div>
   </dialog>
-  <script defer src="{{ site.baseurl }}/newsite/screenshot.js?v={{ site.time | date: '%s' }}"></script>
+  <script defer src="{{ site.baseurl }}/screenshot.js?v={{ site.time | date: '%s' }}"></script>
   {% endif %}
   {% include newsite/footer.html %}
   {% include newsite/consent.html %}

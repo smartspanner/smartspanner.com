@@ -12,7 +12,7 @@
           {% for market in site.data.markets %}
           <div>
             <button type="button" data-currency="{{ market.code }}" aria-pressed="{{ forloop.first }}">{{ market.name }} · {{ market.code }}</button>
-            {% if market.slug %}<a href="https://www.smartspanner.com/cmms-software-{{ market.slug }}/" aria-label="CMMS software for {{ market.name }}">→</a>{% endif %}
+            {% if market.slug %}<a href="{{ site.baseurl }}/cmms-software-{{ market.slug }}/" aria-label="CMMS software for {{ market.name }}">→</a>{% endif %}
           </div>
           {% endfor %}
         </div>
@@ -21,52 +21,52 @@
     <nav class="ss-directory" aria-label="Footer">
       <details open>
         <summary>Software</summary>
-        <a href="https://www.smartspanner.com/features/">Features</a>
-        <a href="https://www.smartspanner.com/all-features/">All features by plan</a>
-        <a href="https://www.smartspanner.com/work-order-management-software/">Work orders</a>
-        <a href="https://www.smartspanner.com/preventative-maintenance-software/">Preventive maintenance</a>
-        <a href="https://www.smartspanner.com/asset-management-software/">Asset management</a>
-        <a href="https://www.smartspanner.com/mobile-cmms/">Mobile app</a>
-        <a href="https://www.smartspanner.com/integrations-api/">Integrations and API</a>
-        <a href="https://www.smartspanner.com/pricing/">Pricing</a>
+        <a href="{{ site.baseurl }}/features/">Features</a>
+        <a href="{{ site.baseurl }}/all-features/">All features by plan</a>
+        <a href="{{ site.baseurl }}/work-order-management-software/">Work orders</a>
+        <a href="{{ site.baseurl }}/preventative-maintenance-software/">Preventive maintenance</a>
+        <a href="{{ site.baseurl }}/asset-management-software/">Asset management</a>
+        <a href="{{ site.baseurl }}/mobile-cmms/">Mobile app</a>
+        <a href="{{ site.baseurl }}/integrations-api/">Integrations and API</a>
+        <a href="{{ site.baseurl }}/pricing/">Pricing</a>
       </details>
       <details open>
         <summary>Industries</summary>
-        <a href="https://www.smartspanner.com/cmms-for-manufacturing/">Manufacturing</a>
-        <a href="https://www.smartspanner.com/facility-management-software/">Facilities management</a>
-        <a href="https://www.smartspanner.com/cmms-for-injection-moulding/">Injection moulding</a>
-        <a href="https://www.smartspanner.com/energy-and-resources-maintenance/">Energy and resources</a>
-        <a href="https://www.smartspanner.com/distribution-fleet-maintenance/">Distribution and fleet</a>
-        <a href="https://www.smartspanner.com/industries/">All industries</a>
+        <a href="{{ site.baseurl }}/cmms-for-manufacturing/">Manufacturing</a>
+        <a href="{{ site.baseurl }}/facility-management-software/">Facilities management</a>
+        <a href="{{ site.baseurl }}/cmms-for-injection-moulding/">Injection moulding</a>
+        <a href="{{ site.baseurl }}/energy-and-resources-maintenance/">Energy and resources</a>
+        <a href="{{ site.baseurl }}/distribution-fleet-maintenance/">Distribution and fleet</a>
+        <a href="{{ site.baseurl }}/industries/">All industries</a>
       </details>
       <details open>
         <summary>Resources</summary>
-        <a href="https://www.smartspanner.com/blog/">Maintenance guides</a>
-        <a href="https://www.smartspanner.com/maintenance-checklists/">Checklists</a>
-        <a href="https://www.smartspanner.com/maintenance-assessment/" data-assessment-placement="footer">Maintenance assessment</a>
-        <a href="https://www.smartspanner.com/best-cmms-software/">CMMS comparisons</a>
-        <a href="https://www.smartspanner.com/case-studies/">Case studies</a>
+        <a href="{{ site.baseurl }}/blog/">Maintenance guides</a>
+        <a href="{{ site.baseurl }}/maintenance-checklists/">Checklists</a>
+        <a href="{{ site.baseurl }}/maintenance-assessment/" data-assessment-placement="footer">Maintenance assessment</a>
+        <a href="{{ site.baseurl }}/best-cmms-software/">CMMS comparisons</a>
+        <a href="{{ site.baseurl }}/case-studies/">Case studies</a>
       </details>
       <details open>
         <summary>Company</summary>
-        <a href="https://www.smartspanner.com/about/">About</a>
-        <a href="https://www.smartspanner.com/contact/">Contact</a>
-        <a href="https://www.smartspanner.com/onboarding/">Getting started</a>
-        <a href="https://www.smartspanner.com/security/">Security and hosting</a>
-        <a href="https://www.smartspanner.com/support-and-training/">Support and training policy</a>
+        <a href="{{ site.baseurl }}/about/">About</a>
+        <a href="{{ site.baseurl }}/contact/">Contact</a>
+        <a href="{{ site.baseurl }}/onboarding/">Getting started</a>
+        <a href="{{ site.baseurl }}/security/">Security and hosting</a>
+        <a href="{{ site.baseurl }}/support-and-training/">Support and training policy</a>
         <a href="{{ site.linkedin }}">LinkedIn</a>
       </details>
     </nav>
   </div>
   <div class="ss-legal">
     <span>© {{ site.time | date: "%Y" }} {{ site.company.name }} Ltd · Company No. 08592005</span>
-    <a href="https://www.smartspanner.com/privacy-policy/">Privacy policy</a>
-    <a href="https://www.smartspanner.com/terms-of-service/">Terms of service</a>
-    <a href="https://www.smartspanner.com/cookie-policy/">Cookie policy</a>
+    <a href="{{ site.baseurl }}/privacy-policy/">Privacy policy</a>
+    <a href="{{ site.baseurl }}/terms-of-service/">Terms of service</a>
+    <a href="{{ site.baseurl }}/cookie-policy/">Cookie policy</a>
     <button type="button" class="cookie-settings-button" data-cookie-action="settings" aria-haspopup="dialog">Cookie settings</button>
   </div>
 </footer>
-<script src="{{ '/newsite/currency.js' | relative_url }}" defer></script>
+<script src="{{ '/currency.js' | relative_url }}" defer></script>
 <script>
   (() => {
     const mobile = matchMedia('(max-width: 540px)')

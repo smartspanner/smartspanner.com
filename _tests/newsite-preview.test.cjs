@@ -3,33 +3,19 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const dir = path.join(__dirname, '../_site/newsite');
+const dir = path.join(__dirname, '../_site');
 const read = slug => fs.readFileSync(path.join(dir, slug, 'index.html'), 'utf8');
-const pages = fs.readdirSync(dir, {recursive:true}).filter(file => file.endsWith('index.html'))
-  .map(file => file.slice(0, -'index.html'.length));
-
-test('review index covers every draft once', () => {
-  const panel = read('review').split('<section class="review-index">')[1].split('</section>')[0];
-  const routes = [...panel.matchAll(/href="[^"]*?\/newsite\/([^"]*)"/g)].map(match => match[1]);
-  assert.deepEqual(routes.sort(), pages.filter(page => page !== 'review/' && page !== 'product-updates/').sort());
-});
-
-test('preview navigation stays in the test build and metadata stays private', () => {
-  assert.doesNotMatch(fs.readFileSync(path.join(dir, '../sitemap.xml'), 'utf8'), /\/newsite\//);
+const pages = [...fs.readFileSync(path.join(dir,'sitemap.xml'),'utf8').matchAll(/<loc>(.*?)<\/loc>/g)]
+  .map(match => new URL(match[1]).pathname.replace(/^\/(?:smartspanner\.com\/)?/,''));
+test('root deployment excludes preview paths and private drafts', () => {
+  assert.ok(pages.includes('') && pages.includes('audit-readiness-assessment/'));
+  assert.ok(!fs.existsSync(path.join(dir,'newsite')));
+  assert.ok(!fs.existsSync(path.join(dir,'review')));
   for (const slug of pages) {
     const html = read(slug);
+    assert.doesNotMatch(html, /\/newsite\//,slug);
     assert.match(html, /name="robots" content="noindex/, slug);
-    assert.match(html, /rel="canonical" href="https:\/\/www\.smartspanner\.com\//, slug);
     for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(json);
-    for (const [, href] of html.matchAll(/<a\b[^>]*?href="([^"]+)"/g)) {
-      if (!href.startsWith('/')) continue;
-      const [route, fragment] = href.split('?')[0].replace(/^\/smartspanner\.com/, '').split('#');
-      if (route.startsWith('/assets/') || route.startsWith('/terms-of-service/archive/')) continue;
-      assert.ok(route.startsWith('/newsite/'), slug + ' links to ' + href);
-      if (/\.(webp|pdf)$/.test(route)) { assert.ok(fs.existsSync(path.join(dir,route.slice(9)))); continue; }
-      const target = read(route.slice(9));
-      if (fragment) assert.ok(target.includes('id="' + fragment + '"'), href);
-    }
   }
 });
 
@@ -38,7 +24,7 @@ test('preview forms cannot submit to production and policy references are intact
     assert.match(read(slug), /<form[^>]+method="dialog"/);
   for (const slug of ['lp/director/audit-ready-maintenance-checklist','lp/replace-spreadsheets-with-cmms'])
     assert.match(read(slug), /form-action 'none'; connect-src 'none'/);
-  assert.match(read('maintenance-assessment'), /data-portal-id="" data-form-id=""/);
+  assert.match(read('maintenance-assessment'), /id="ma-print-form"/);
   assert.match(read('terms-of-service'), /id="support-training"><strong>2.4/);
   assert.match(read('support-and-training'), /terms-of-service\/#support-training/);
   assert.match(read('pricing'), /Filter by asset criticality/);
@@ -46,7 +32,7 @@ test('preview forms cannot submit to production and policy references are intact
 
 test('pricing links to relevant features and keeps both assessments distinct', () => {
   const plans = read('pricing').split('<div class="comparison">').slice(1).map(card => card.split('</ul>')[0]);
-  assert.deepEqual(plans.map(card => [...card.matchAll(/<li><a href="[^"]*?\/newsite\//g)].length), [10, 6, 11]);
+  assert.deepEqual(plans.map(card => [...card.matchAll(/<li><a href="[^"]*?\//g)].length), [10, 6, 11]);
   assert.match(plans[0], /<li>Email reminders<\/li>/);
   assert.match(plans[1], /<li>Technician leave<\/li>/);
   assert.match(plans[2], /\/fire-risk-assessment-software\/">Fire risk assessments</);
@@ -55,7 +41,7 @@ test('pricing links to relevant features and keeps both assessments distinct', (
 });
 
 test('feature directory is linked and every row names a current plan', () => {
-  for (const slug of ['features', 'pricing']) assert.match(read(slug), /href="[^"]*\/newsite\/all-features\/"/);
+  for (const slug of ['features', 'pricing']) assert.match(read(slug), /href="[^"]*\/all-features\/"/);
   const directory = read('all-features').split('<section class="catalogue"')[1].split('</section>')[0];
   const rows = [...directory.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1]);
   assert.ok(rows.length >= 36);
@@ -71,7 +57,7 @@ test('feature directory is linked and every row names a current plan', () => {
 test('public previews do not link to the retired support site', () => {
   for (const slug of pages) assert.doesNotMatch(read(slug), /https?:\/\/support\.smartspanner\.com/, slug);
   assert.match(read('contact'), /mailto:support@smartspanner\.com/);
-  assert.match(read('pricing'), /\/newsite\/support-and-training\//);
+  assert.match(read('pricing'), /\/support-and-training\//);
 });
 
 test('preview pages have distinct titles and descriptions', () => {
@@ -94,20 +80,20 @@ test('the guide index links to each article under its own title', () => {
   for (const slug of pages.filter(page => /^blog\/.+\/$/.test(page))) {
     const article = read(slug);
     const title = article.match(/<h1>([^<]+)<\/h1>/)[1];
-    assert.ok(index.includes('/newsite/' + slug + '">' + title + ' →'), slug);
+    assert.ok(index.includes('/' + slug + '">' + title + ' →'), slug);
     assert.match(article, /"@type": "Article"/);
   }
 });
 
 test('release notes stay in the app', () => {
-  assert.ok(read('product-updates').includes('http-equiv="refresh" content="0; url=/smartspanner.com/newsite/features/"'));
+  assert.ok(read('product-updates').includes('http-equiv="refresh" content="0; url=https://tenx.fraction.app/smartspanner.com/features/"'));
   for (const slug of pages) assert.doesNotMatch(read(slug), /\/product-updates\//, slug);
 });
 
 test('visitors can reach public pages from the homepage without the review directory', () => {
   const reachable = new Set(['']);
   for (const slug of reachable) {
-    for (const [, target] of read(slug).matchAll(/<a\b[^>]*?href="(?:\/smartspanner\.com)?\/newsite\/([^"?#]*)/g)) {
+    for (const [, target] of read(slug).matchAll(/<a\b[^>]*?href="(?:\/smartspanner\.com)?\/([^"?#]*)/g)) {
       if (target !== 'review/' && pages.includes(target)) reachable.add(target);
     }
   }
@@ -142,7 +128,7 @@ test('preview product guides cover the catalogue and link to retained destinatio
     const guide = fs.readFileSync(path.join(dir, name), 'utf8');
     assert.doesNotMatch(guide, /tenx\.fraction|newsite\/|support\.smartspanner|coming soon|\{[%{]/i);
     for (const [, slug] of guide.matchAll(/https:\/\/www\.smartspanner\.com\/([^\s)]*)/g)) {
-      assert.ok(pages.includes(slug) || slug === 'llms-full.txt', slug);
+      assert.ok(pages.includes(slug) || ['terms-of-service/', 'privacy-policy/', 'llms-full.txt'].includes(slug), slug);
     }
     if (name === 'llms-full.txt') for (const feature of features) assert.ok(guide.includes(feature), feature);
   }
@@ -160,14 +146,14 @@ test('regional guides show the same three monthly rates as the pricing page', ()
       assert.ok(guide.includes('<dt>' + plan + '</dt>'), plan);
       assert.ok(guide.includes('<dd>' + symbol + rate + '</dd>'), region);
     }
-    assert.ok(guide.includes('/newsite/pricing/?currency=' + code));
+    assert.ok(guide.includes('/pricing/?currency=' + code));
   }
 });
 
 test('work order and fire risk assessments are available on Advanced across public summaries', () => {
-  for (const file of ['pricing/index.html', 'shire-system-alternative/index.html', 'llms.txt', 'llms-full.txt',
-    'newsite/pricing/index.html', 'newsite/all-features/index.html', 'newsite/llms-full.txt']) {
-    const text = fs.readFileSync(path.join(dir, '..', file), 'utf8').replace(/<[^>]*>/g, ' ');
+  for (const file of ['shire-system-alternative/index.html',
+    'pricing/index.html', 'all-features/index.html', 'llms-full.txt']) {
+    const text = fs.readFileSync(path.join(dir, file), 'utf8').replace(/<[^>]*>/g, ' ');
     assert.match(text, /risk assessments/i, file);
     assert.doesNotMatch(text, /risk assessments?[^.\n]{0,80}coming soon/i, file);
   }

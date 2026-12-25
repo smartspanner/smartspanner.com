@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
+  {% if site.preview_navigation %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {% unless site.release_candidate %}<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">{% endunless %}
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
   <link rel="canonical" href="{{ page.canonical_url }}">
   <link rel="stylesheet" href="{{ site.baseurl }}/style.min.css">
-  <link rel="stylesheet" href="{{ site.baseurl }}/newsite/navigation.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="{{ site.baseurl }}/navigation.css?v={{ site.time | date: '%s' }}">
   <style>
     body .btn.btn-primary, body .lp-guide-card-header h3 { background: #f5af00; color: #080805 }
     body .btn.btn-primary:hover, body .btn.btn-primary:focus { background: #ffc638; color: #080805 }
@@ -23,7 +23,7 @@
 <body>
   <header class="ss-header">{% include newsite/logo.html %}{% unless site.release_candidate %}<span>Preview · Forms disabled</span>{% endunless %}</header>
   {{ content }}
-  <footer class="ss-footer"><a href="{{ site.baseurl }}/newsite/privacy-policy/">Privacy</a> · <a href="{{ site.baseurl }}/newsite/terms-of-service/">Terms</a> · <button type="button" class="cookie-settings-button" data-cookie-action="settings" aria-haspopup="dialog">Cookie settings</button></footer>
+  <footer class="ss-footer"><a href="{{ site.baseurl }}/privacy-policy/">Privacy</a> · <a href="{{ site.baseurl }}/terms-of-service/">Terms</a> · <button type="button" class="cookie-settings-button" data-cookie-action="settings" aria-haspopup="dialog">Cookie settings</button></footer>
   {% include newsite/consent.html %}
 </body>
 </html>

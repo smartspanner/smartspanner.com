@@ -3,3 +3,5 @@ url: "https://tenx.fraction.app"
 baseurl: "/smartspanner.com"
 
 preview_navigation: true
+
+release_candidate: false

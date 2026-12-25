@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browser = await chromium.launch();
-const base = 'https://preview.invalid/smartspanner.com/newsite/';
+const base = 'https://preview.invalid/smartspanner.com/';
 try {
   const page = await browser.newPage();
   const errors = [];

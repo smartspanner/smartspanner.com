@@ -1,57 +1,57 @@
 ---
-layout: page
-title: CMMS for Industries
-description: Smartspanner CMMS serves manufacturing, facilities management, energy, and distribution industries.
-keywords: cmms industries, maintenance software industries
-hero_image: /assets/img/breadcrumbs-bg.jpg
+layout: newsite
+permalink: /industries/
+canonical_url: https://www.smartspanner.com/industries/
+sitemap: true
+title: Maintenance software by industry
+description: See how teams plan servicing and record repairs in manufacturing, facilities management, injection moulding, energy and distribution.
+image: /assets/img/manufacturing-maintenance.jpg
+sectors:
+  - title: Manufacturing
+    path: cmms-for-manufacturing
+    photo: manufacturing-maintenance.jpg
+    text: Plan servicing around production stops. When a machine breaks down, check what the last repair involved and which parts the engineer used.
+  - title: Facilities management
+    path: facility-management-software
+    photo: home-facilities.webp
+    text: See which building is due for an inspection, assign the visit to a contractor and keep the certificate with the completed job.
+  - title: Injection moulding
+    path: cmms-for-injection-moulding
+    photo: hero-carousel/plastic-moulding-tooling.jpg
+    text: Keep a service history for each mould, even when it moves between presses.
+  - title: Energy and resources
+    path: energy-and-resources-maintenance
+    photo: energy.jpeg
+    text: Schedule pump inspections across sites and follow up on faults found during a visit.
+  - title: Distribution and fleet
+    path: distribution-fleet-maintenance
+    photo: distribution.jpg
+    text: Track vehicle servicing and forklift checks across depots. See which repairs are still outstanding.
 ---
-
-<section id="constructions" class="constructions">
-  <div class="container">
-    <div class="section-header">
-      <p>Smartspanner is adaptable to many industries. Our clients include hotels, aerospace, fisheries, power generation and theme parks!</p>
-    </div>
-    
-    <div class="row gy-4">
-      <div class="col-lg-6">
-        <div class="card-item">
-          <div class="card-bg" style="background-image: url({{ '/assets/img/manufacturing-maintenance.jpg' | relative_url }});"></div>
-          <div class="card-body">
-            <h4><a href="{{ '/cmms-for-manufacturing' | relative_url }}">Manufacturing</a></h4>
-            <p>Asset availability and reliability is critical to manufacturing operations. Smartspanner features include statistics to monitor trends and reliability.</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-lg-6">
-        <div class="card-item">
-          <div class="card-bg" style="background-image: url({{ '/assets/img/apartments.jpg' | relative_url }});"></div>
-          <div class="card-body">
-            <h4><a href="{{ '/facility-management-software' | relative_url }}">Facilities Management</a></h4>
-            <p>Hotels, serviced apartments, restaurants and offices benefit from mobile CMMS applications and easy multi-site deployment.</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-lg-6">
-        <div class="card-item">
-          <div class="card-bg" style="background-image: url({{ '/assets/img/energy.jpeg' | relative_url }});"></div>
-          <div class="card-body">
-            <h4><a href="{{ '/energy-and-resources-maintenance' | relative_url }}">Energy and Resources</a></h4>
-            <p>Increasing number of micro power-generation, biomass and wind turbine sites benefit from CMMS software.</p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-lg-6">
-        <div class="card-item">
-          <div class="card-bg" style="background-image: url({{ '/assets/img/distribution.jpg' | relative_url }});"></div>
-          <div class="card-body">
-            <h4><a href="{{ '/distribution-fleet-maintenance' | relative_url }}">Distribution</a></h4>
-            <p>Multi-site depots, distribution and fleet management with software that stays simple for users as operations grow.</p>
-          </div>
-        </div>
-      </div>
-    </div>
+<section class="industry-directory" aria-labelledby="industries-heading">
+  <header>
+    <h1 id="industries-heading">Industries</h1>
+    <a href="{{ '/all-features/' | relative_url }}">Explore all features →</a>
+  </header>
+  <div class="industry-links">
+    {% for sector in page.sectors %}
+    {% assign preview_path = '/' | append: sector.path | append: '/' %}
+    {% assign preview = site.pages | where: 'url', preview_path | first %}
+    <article>
+      <img src="{{ site.baseurl }}/assets/img/{{ sector.photo }}" alt="" {% if forloop.index > 2 %}loading="lazy"{% endif %}>
+      <h2><a href="{% if preview %}{{ preview.url | relative_url }}{% else %}https://www.smartspanner.com/{{ sector.path }}/{% endif %}">{{ sector.title }} <span aria-hidden="true">→</span></a></h2>
+      <p>{{ sector.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="split industry-story">
+  <div>
+    <small>AMES Goldsmith UK</small>
+    <h2>Two plants, one maintenance record.</h2>
+  </div>
+  <div>
+    <p>Engineers in Liverpool and Dundee now record breakdowns, servicing and inspections in Smartspanner. Mike Gray estimates he saves 8–10 hours a week on admin across the two sites.</p>
+    <a href="{{ '/case-studies/ames-goldsmith-uk/' | relative_url }}">Read the AMES case study →</a>
   </div>
 </section>

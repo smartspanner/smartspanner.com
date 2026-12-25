@@ -30,6 +30,9 @@ whatsapp:
 twitter: https://twitter.com/smartspanner
 linkedin: https://www.linkedin.com/company/smartspanner
 
+# Production forms and consent configuration
+release_candidate: true
+
 # Build settings
 markdown: kramdown
 permalink: pretty
@@ -39,6 +42,11 @@ plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
   - jekyll-redirect-from
+
+whitelist:
+  - jekyll-redirect-from
+  - jekyll-sitemap
+  - jekyll-seo-tag
 
 # Sitemap defaults - exclude noindex pages
 defaults:

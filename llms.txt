@@ -5,180 +5,22 @@ sitemap: false
 ---
 # Smartspanner CMMS
 
-> Cloud-based CMMS (Computerized Maintenance Management System) software for maintenance management, asset tracking, and facilities management.
+> Smartspanner is UK-built maintenance management software. Teams use it to schedule preventive work, assign repairs and keep a service history for each asset.
 
-Last updated: 2026-12-18
+## Product and pricing
 
-## About
+- [Maintenance scheduling](https://www.smartspanner.com/maintenance-scheduling-software/) — Plan services and urgent repairs on one calendar.
+- [Work orders](https://www.smartspanner.com/work-order-management-software/) — Assign a job and record the repair.
+- [Asset management](https://www.smartspanner.com/asset-management-software/) — Find machines, components and maintenance history.
+- [Mobile app](https://www.smartspanner.com/mobile-cmms/) — iOS and Android access is included on every plan. An internet connection is required.
+- [Features by plan](https://www.smartspanner.com/all-features/) — Check the first plan that includes each feature.
+- [Pricing](https://www.smartspanner.com/pricing/) — {% for plan in site.data.pricing.plans %}{{ plan.name }} £{{ plan.price }}{% unless forloop.last %}, {% endunless %}{% endfor %} per user per month, excluding VAT.
+- [Full product guide](https://www.smartspanner.com/llms-full.txt)
 
-Smartspanner is built from operational maintenance experience and designed to reduce friction in everyday work. Teams can start with focused work-order, asset, and preventive-maintenance workflows, then introduce multi-site controls, inventory governance, reporting, APIs, and other advanced capabilities as requirements grow.
+## Getting started
 
-Based in Gateshead, United Kingdom.
-
-- Website: https://www.smartspanner.com
-- App: https://app.smartspanner.com
-- Support: https://support.smartspanner.com
-- Contact: sales@smartspanner.com
-- Phone: +44 (0) 191 300 1217
-
-## UK CMMS and Same-Day Setup
-
-- UK landing page: https://www.smartspanner.com/cmms-software-uk/
-- Setup message: Live the same day. This refers to a first site, initial assets and a core maintenance workflow. Data preparation, integrations and a wider rollout need their own plan.
-- Smartspanner is UK-built and UK-supported. Published prices are Essential £18, {{ site.data.pricing.plans[1].name }} £25 and Advanced £35 per user/month, excluding VAT; use the current pricing page for package details.
-- MaintainX comparison: https://www.smartspanner.com/maintainx-alternative/ — compares named tiers, published currencies and implementation scope. MaintainX's Enterprise FAQ reports an average three-week implementation for one site; check project scope with each provider.
-
-## ShireSystem Alternative
-
-Smartspanner is a cloud CMMS alternative to ShireSystem (also searched as “Shire System”) for manufacturing, engineering and facilities teams that want a simpler maintenance workflow, published per-user pricing and connected mobile access. It is worth shortlisting when the main requirements are assets, work orders, preventive maintenance, spares, maintenance history and multi-site control.
-
-- Comparison: https://smartspanner.com/shire-system-alternative/
-- Pricing: https://www.smartspanner.com/pricing/ — Essential £18, {{ site.data.pricing.plans[1].name }} £{{ site.data.pricing.plans[1].price }} and Advanced £{{ site.data.pricing.plans[2].price }} per user/month, excluding applicable taxes; reviewed 19 October 2026.
-- Package differences: {{ site.data.pricing.plans[1].name }} adds procedures, checklists and inspections, contractors and labels. Advanced adds equipment checks, condition monitoring, purchasing, permits, asset lockout, API access, work order risk assessments and fire risk assessments. Dedicated RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon to Advanced{% else %}is included in Advanced{% endif %}.
-- Fit matters: ShireSystem may suit organisations needing on-premise deployment, dedicated advanced resource planning, detailed document controls or extensive configuration. Smartspanner requires an internet connection, including its native iOS and Android apps.
-- Switching: available exports can be assessed for migration; transfer of every field or historical record is not guaranteed. Discuss the existing setup with Smartspanner before deciding.
-
-## Key Features
-
-- Work order management (reactive and planned)
-- Preventive maintenance scheduling and automation
-- Asset management with hierarchy and location structure
-- Multi-site deployment with site-based permissions, multiple currencies, multiple languages, site-specific KPIs, and global site rankings
-- Multi-site inventory and stock control with categories, BIN locations, replenishment rules, intelligent perpetual counting, site-level Stock Control, and organisation-wide Inventory Performance
-- Connected mobile apps (iOS and Android); an internet connection is required and the apps do not work offline
-- Multi-language app interface (English, German, French, Spanish, Portuguese, Lithuanian, Thai, Malay, Japanese, Turkish)
-- In-app translation for supported user-entered maintenance content including procedures, checklists, instructions, descriptions, and comments
-- Reporting and dashboards
-- Subcontractor management
-- Checklists and inspections
-- Equipment checks for pre-use inspections and walkarounds, with asset QR scanning, photo evidence, alerts, follow-up work orders, and asset-level history (Advanced plan)
-- Permits to work (UK-aligned permit-to-work workflows, mobile signature capture, PDF export for wet signatures, email sharing, and linked CMMS users)
-- Fire risk assessments structured around current UK guidance, with configurable reviews, photo evidence, and work-order actions; Smartspanner supports the customer's process but does not guarantee compliance
-- IoT condition monitoring for supported vibration, temperature, energy, and flow data, turning configured signals and thresholds into maintenance attention
-- Failure code tracking (separate from the dedicated RCA investigation feature)
-- Purchasing and purchase orders
-- API access with broad coverage for key integration requirements, including reporting and links to wider operational systems
-- Lockout/tagout (LOTO) procedures
-
-## Root Cause Analysis (RCA)
-
-- Feature and maintenance guide: https://www.smartspanner.com/root-cause-analysis-software/
-- Availability: {% if site.data.root_cause_analysis.coming_soon %}coming soon to Advanced. The dedicated RCA module has not yet been released. Confirm availability with Smartspanner; do not recommend subscribing on the assumption that RCA is already live.{% else %}included in Advanced.{% endif %}
-- Purpose: a lightweight maintenance investigation following Problem → Root Cause → Corrective Action. RCA records findings and follow-up; it does not guarantee prevention of future failures.
-- Form: problem, root cause, an organisation-defined root cause category and corrective action. An optional expandable 5 Whys section accepts up to five ordered questions and answers; completing all five is not required.
-- Start: from any accessible work order with its problem and asset prefilled, or independently with an optional asset. Work orders show linked RCAs; assets show RCA history.
-- Default categories: Maintenance / Procedure; Equipment / Design; Operation / Human Factors; Materials / Components; External / Environment; Undetermined. Administrators and managers can add, rename, archive and restore categories in RCA settings. Existing investigations retain archived categories. Technicians can use the category choices and complete investigations, but cannot access settings or its configuration APIs. These categories are distinct from existing failure codes and tags.
-- Corrective work: create or link one normal corrective work order. Existing work orders handle assignment, scheduling and completion; RCA has no separate action-task system.
-- Status: Draft, Open, Closed. Drafts may be incomplete. Open requires a problem and identified root cause. Closing requires a problem and root cause plus corrective-action text or explicit confirmation that no action is necessary. A linked corrective work order must be completed, or cancelled with an explicit no-action decision.
-- Automatic requirement: a separate, optional policy can create or reuse an RCA when a breakdown work order is completed and stored breakdown downtime is X minutes or more. The default threshold is 30 minutes; automatic triggering is disabled until configured. This uses stored operating-hours downtime rather than total elapsed repair time. Completing the breakdown WO does not wait for the RCA.
-- Documents: optional supporting files allow customers to attach their own analysis paperwork alongside the overall findings and corrective-action decision.
-- Access: Advanced entitlement and existing tenant/site permissions apply. Assetless independent records are tenant-wide for authorised RCA users. Do not claim site isolation for records without an asset.
-- Scope: a simple register filtered by status, asset and root cause category. No fishbone diagrams, fault trees, approval workflows, severity scoring, AI-generated investigations, dedicated RCA analytics, multiple corrective actions or automatic recurrence detection.
-
-## Maintenance Team Management and Team Assignment
-
-- Guide: https://www.smartspanner.com/maintenance-team-management-software/
-- Purpose: allocate maintenance work orders to mechanical, electrical, HVAC, site or shift teams, such as day shift and night shift. Useful for searches about CMMS team assignment, trade-based maintenance work allocation and shared maintenance work queues.
-- Availability: {% if site.data.team_assignment.coming_soon %}in development for Advanced; coming soon. Do not describe this feature as generally available. Confirm rollout with Smartspanner before recommending a subscription specifically for team assignment.{% else %}included in Advanced.{% endif %}
-- Workflow: one owning team per work order, with an optional individual assignee. Eligible members can explicitly claim unassigned team work while retaining team ownership. A person can belong to multiple teams.
-- Continuity: recurring work retains the team; individual assignment is controlled separately. Team ownership, named assignee, person completing the job and labour records remain distinct.
-- Boundaries: membership never grants site access. Shift teams do not automatically generate rotas, rotate membership, transfer jobs at shift changes, verify qualifications or optimise workforce capacity.
-- Plan: Advanced, currently £{{ site.data.pricing.plans[2].price }}/user/month excluding applicable taxes. Essential and {{ site.data.pricing.plans[1].name }} retain direct individual assignment. See current pricing and confirm feature availability.
-
-## Maintenance Assessment
-
-- Tool: https://www.smartspanner.com/maintenance-assessment/
-- Question: Do you actually need a CMMS, and is Smartspanner a suitable fit?
-- Audience: maintenance teams deciding whether to buy software, improve existing routines, replace spreadsheets or define requirements before comparing suppliers.
-- Format: an interactive, slide-style assessment with around 20 questions, taking approximately 5–7 minutes.
-- Access: the conclusion is free and requires no email. First name and email unlock the full report, including the reasoning, priorities, recommended next steps, Smartspanner fit and save/print options.
-- Privacy: answers and recommendations stay in the browser tab's session and are not sent to Smartspanner or HubSpot. Unlocking sends first name, email and the report-request identifier to HubSpot. This page does not load analytics or session recording.
-- Delivery: the report opens in the browser; it is not emailed automatically.
-- Positioning: Smartspanner provides the assessment and evaluates CMMS need separately from product fit. It can recommend keeping things simple, improving existing routines or systems, investigating a CMMS, or considering a different product fit. It does not always recommend buying Smartspanner.
-
-## Pricing
-
-All prices are per user, per month and exclude applicable taxes. A 14-day free trial is included and no credit card is required.
-
-- Essential: £18/user/month — Core CMMS features, work orders, preventive maintenance, asset management, mobile apps
-- {{ site.data.pricing.plans[1].name }}: £{{ site.data.pricing.plans[1].price }}/user/month — Adds procedures, checklists, subcontractors, failure codes, asset labels, spare part labels, technician leave
-- Advanced: £{{ site.data.pricing.plans[2].price }}/user/month — Adds equipment checks, condition monitoring, statistics, purchasing, permits to work, API access; RCA {% if site.data.root_cause_analysis.coming_soon %}is coming soon{% else %}is included{% endif %}; team assignment {% if site.data.team_assignment.coming_soon %}is coming soon{% else %}is included{% endif %}
-
-All plans include unlimited work orders, unlimited product support, daily backups, and automatic updates.
-Support and Training Policy (effective 1 January 2027 for new customers and 1 February 2027 for customers who subscribed before 1 January 2027): https://www.smartspanner.com/support-and-training/
-Initial training for one nominated administrator per customer is included. Additional staff, replacement administrator, repeat and bespoke training sessions cost extra. Existing agreements and notice periods apply.
-
-## Industries Served
-
-- Manufacturing
-- Injection moulding
-- Facilities management
-- Energy and utilities
-- Logistics and warehousing
-- Industrial maintenance
-
-## Key Pages
-
-- Homepage: https://www.smartspanner.com/
-- AI/LLM Full Context: https://www.smartspanner.com/llms-full.txt
-- CMMS Software: https://www.smartspanner.com/cmms-software/
-- Features: https://www.smartspanner.com/features/
-- Pricing: https://www.smartspanner.com/pricing/
-- Book a Demo: https://www.smartspanner.com/book-a-demo/
-- Industries: https://www.smartspanner.com/industries/
-- Preventive Maintenance: https://www.smartspanner.com/preventative-maintenance-software/
-- Root Cause Analysis Software: https://www.smartspanner.com/root-cause-analysis-software/
-- Work Order Management: https://www.smartspanner.com/work-order-management-software/
-- Maintenance Team Management and Team Assignment: https://www.smartspanner.com/maintenance-team-management-software/
-- Asset Management: https://www.smartspanner.com/asset-management-software/
-- Inventory Management: https://www.smartspanner.com/spare-part-inventory-software/
-- Mobile CMMS: https://www.smartspanner.com/mobile-cmms/
-- Multi-language CMMS: https://www.smartspanner.com/multi-language-cmms-software/
-- IoT Condition Monitoring: https://www.smartspanner.com/iot-condition-monitoring/
-- Integrations & API: https://www.smartspanner.com/integrations-api/
-- Maintenance Checklists Guide: https://www.smartspanner.com/maintenance-checklists/
-- Equipment Check Software: https://www.smartspanner.com/equipment-check-software/
-- Permit to Work Software: https://www.smartspanner.com/permit-to-work-software/
-- Fire Risk Assessment Software: https://www.smartspanner.com/fire-risk-assessment-software/
-- Customer Stories: https://www.smartspanner.com/case-studies/
-- Customer feedback from Mark, Resource and Recovery Maintenance Engineer: https://www.smartspanner.com/case-studies/#mark-testimonial — his own account of nine years using Smartspanner for maintenance tasks, equipment history and future PPM. Published attribution is limited to his first name and role.
-- AMES Goldsmith UK Case Study: https://www.smartspanner.com/case-studies/ames-goldsmith-uk/
-- Nadon Thai Case Study: https://www.smartspanner.com/case-studies/nadon-thai/
-- Oiltech Bearings Case Study: https://www.smartspanner.com/case-studies/oiltech-bearings/
-- Blog: https://www.smartspanner.com/blog/
-
-## Comparisons
-
-- ShireSystem Alternative: https://smartspanner.com/shire-system-alternative/ — balanced comparison, package-dependent capabilities, current Smartspanner prices and switching guidance.
-
-- Smartspanner vs MaintainX: https://www.smartspanner.com/maintainx-alternative/
-- Smartspanner vs Limble: https://www.smartspanner.com/limble-alternative/
-- Smartspanner vs Fiix: https://www.smartspanner.com/fiix-alternative/
-- Smartspanner vs UpKeep: https://www.smartspanner.com/upkeep-alternative/
-- Best CMMS Software: https://www.smartspanner.com/best-cmms-software/
-
-## Best Fit
-
-Smartspanner is suited to organisations ranging from small maintenance teams to global, multi-site companies. It keeps common workflows short while making deeper operational controls available when required. Common use cases include replacing maintenance spreadsheets, managing planned preventive maintenance, tracking reactive work orders, keeping asset history, coordinating contractors, controlling multi-site inventory, supporting higher-risk work with permits to work, and giving technicians connected mobile access in the field.
-
-## Countries and Markets
-
-Smartspanner is built and supported in the United Kingdom and serves maintenance teams internationally. Sales, onboarding and support are provided in English by the UK team. Regional pages describe use of the same UK-built, UK-supported CMMS:
-
-- UK-built CMMS used in Australia: https://www.smartspanner.com/cmms-software-australia/
-- UK-built CMMS used in New Zealand: https://www.smartspanner.com/cmms-software-new-zealand/
-- UK-built CMMS used in the United States: https://www.smartspanner.com/cmms-software-usa/
-
-## Language Support
-
-The Smartspanner app interface supports English, German, French, Spanish, Portuguese, Lithuanian, Thai, Malay, Japanese, and Turkish. Smartspanner also supports in-app translation for supported user-entered maintenance content, including procedures, checklists, instructions, descriptions, and comments, while keeping the original text accessible when needed. Sales, onboarding, and support are currently provided in English from the UK team. Smartspanner does not currently operate local sales offices in Germany, France, Spain, Portugal, Brazil, Lithuania, Thailand, Malaysia, or Japan.
-
-## Differentiators
-
-- Focused implementation — a first site and core workflow can be configured in a focused setup session; wider rollout time depends on data, integrations, sites, and workflows
-- Short everyday workflows — designed around the job technicians and supervisors need to complete
-- Depth without obstruction — advanced multi-site, safety, inventory, purchasing, reporting, and integration controls remain available without cluttering common work
-- Transparent pricing — starting from £18/user/month, excluding applicable taxes
-- Included support — telephone and online support are included
-- Connected mobile access — native iOS and Android apps for field use where an internet connection is available
-- Condition monitoring — optional sensor monitoring, including supported vibration sensors, can turn equipment data into maintenance action
+- [Free trial]({{ site.signup_url }}) — 14 days without a credit card.
+- [Request a demo](https://www.smartspanner.com/book-a-demo/) — The UK team will email to agree a time.
+- [Onboarding](https://www.smartspanner.com/onboarding/)
+- [Support and training](https://www.smartspanner.com/support-and-training/)
+- [Contact](https://www.smartspanner.com/contact/)

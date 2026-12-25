@@ -3,7 +3,7 @@ layout: newsite
 ---
 <section class="guide-head{% if page.photo or page.integration_example or page.currency or page.site_access_example %} guide-picture{% endif %}">
   <div>
-    {% if page.parent %}<a class="back" href="https://www.smartspanner.com{{ page.parent_url }}">← {{ page.parent }}</a>{% endif %}
+    {% if page.parent %}<a class="back" href="{{ site.baseurl }}{{ page.parent_url }}">← {{ page.parent }}</a>{% endif %}
     <h1>{{ page.heading | default: page.title | escape }}</h1>
     <p>{{ page.intro | default: page.description | escape }}</p>
     {% if page.product %}{% include newsite/actions.html %}{% endif %}
@@ -12,14 +12,14 @@ layout: newsite
   {% if page.site_access_example %}{% include newsite/site-access.html %}{% endif %}
   {% if page.integration_example %}{% include newsite/integration-example.html %}{% endif %}
   {% if page.photo %}
-    {% if page.photo contains '/newsite/screens/' %}<a class="job-preview" href="{{ page.photo | relative_url }}" aria-label="View full size — {{ page.alt | escape }}">{% endif %}
+    {% if page.photo contains '/screens/' %}<a class="job-preview" href="{{ page.photo | relative_url }}" aria-label="View full size — {{ page.alt | escape }}">{% endif %}
     {% assign size = site.data.guide_images[page.photo] %}
     <img src="{{ page.photo | relative_url }}" width="{{ size[0] }}" height="{{ size[1] }}" alt="{{ page.alt | escape }}" fetchpriority="high">
-    {% if page.photo contains '/newsite/screens/' %}</a>{% endif %}
+    {% if page.photo contains '/screens/' %}</a>{% endif %}
   {% endif %}
 </section>
 <section class="guide-body{% if page.full_width_guide %} checklist-guide{% endif %}">
-  <article class="guide-copy">{{ content }}</article>
+  <article class="guide-copy">{{ content | replace: '<a href="/book-a-demo/">', '<a data-ss-form-type="demo_request" href="/book-a-demo/">' }}</article>
   {% if content contains '<table' %}
   <script>
     // Make wide tables reachable by keyboard only while they need scrolling.
@@ -37,11 +37,11 @@ layout: newsite
   <aside>
     <h2>{{ page.aside | default: 'Explore further' }}</h2>
     {% for item in page.links %}
-    <a href="https://www.smartspanner.com{{ item.url }}">{{ item.title | escape }} →</a>
+    <a href="{{ site.baseurl }}{{ item.url }}">{{ item.title | escape }} →</a>
     {% endfor %}
     {% unless page.no_sales %}
-    <a href="{{ '/newsite/pricing/' | relative_url }}{% if page.currency %}?currency={{ page.currency }}{% endif %}">Compare plans →</a>
-    {% if page.product %}<a href="{{ '/newsite/all-features/' | relative_url }}">All features by plan →</a>{% endif %}
+    <a href="{{ '/pricing/' | relative_url }}{% if page.currency %}?currency={{ page.currency }}{% endif %}">Compare plans →</a>
+    {% if page.product %}<a href="{{ '/all-features/' | relative_url }}">All features by plan →</a>{% endif %}
     {% endunless %}
   </aside>
 </section>

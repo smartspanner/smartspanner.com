@@ -1,3 +1,7 @@
+# Production source after cutover
+
+The root Jekyll pages are now the release source. Build with `sh _tests/build-candidate.sh` and use the final output path as `SITE_OUTPUT`. Run the site output, candidate browser, consent browser and accessibility checks against that build. Use `TEST_NEWSITE=1` for the separate development consent check. The development site is at `https://tenx.fraction.app/smartspanner.com/`. Use `bash _tests/rehearse-release.sh origin/main` before publishing a homepage change. The earlier preview overlay and URL promotion steps below are historical. Both public assessments belong in the sitemap.
+
 # Rehearse the Smartspanner URL migration
 
 Run from the repository root. This checks paths in an isolated copy. Never serve or deploy the result. It deliberately keeps preview forms and noindex tags, retains the old sitemap and simulates proposed redirects with HTML. The proposed sitemap list is a separate review file.

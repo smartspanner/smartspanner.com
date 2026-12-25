@@ -4,7 +4,7 @@ layout: newsite
 <article class="customer-story">
   <section class="page-intro customer-intro">
     <div>
-      <a class="back" href="{% if page.url contains '/newsite/' %}{{ '/newsite/case-studies/' | relative_url }}{% else %}https://www.smartspanner.com/case-studies/{% endif %}">← Case studies</a>
+      <a class="back" href="{{ '/case-studies/' | relative_url }}">← Case studies</a>
       <small>{{ page.customer | escape }}</small>
       <h1>{{ page.hero_title | escape }}</h1>
       <p>{{ page.standfirst | escape }}</p>
@@ -29,7 +29,7 @@ layout: newsite
       <nav aria-label="Related features">
         <h2>Related features</h2>
         {% for solution in page.related_solutions %}
-        <a href="{% if solution.preview %}{{ solution.preview | relative_url }}{% else %}https://www.smartspanner.com{{ solution.url }}{% endif %}">{{ solution.title | escape }} →</a>
+        <a href="{% if solution.preview %}{{ solution.preview | relative_url }}{% else %}{{ site.baseurl }}{{ solution.url }}{% endif %}">{{ solution.title | escape }} →</a>
         {% endfor %}
       </nav>
       {% endif %}
