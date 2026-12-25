@@ -141,7 +141,11 @@ try {
       const poster = f.page.getByRole('link',{name:'Watch the recorded demo'});
       assert.ok(await poster.locator('img').evaluate(img=>img.naturalWidth>0));
       const before = await poster.boundingBox();
-      if (slug==='book-a-demo') assert.ok(before.y < (await f.page.locator('#demo-request').boundingBox()).y);
+      if (slug==='book-a-demo') {
+        const form = await f.page.locator('#demo-request').boundingBox();
+        assert.ok(width < 901 ? before.y+before.height <= form.y : before.x+before.width <= form.x);
+        assert.equal(await f.page.locator('main [data-ss-form-type="trial_signup"]').count(),0);
+      }
       await poster.click();
       await f.page.waitForLoadState('networkidle');
       const frame = f.page.locator('.recorded-player');

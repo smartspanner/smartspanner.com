@@ -4,7 +4,7 @@ demo_preview: true
 permalink: /book-a-demo/
 canonical_url: https://www.smartspanner.com/book-a-demo/
 sitemap: true
-title: Watch a CMMS demo or request a call
+title: Watch a CMMS demo or request a live demo or call
 description: Watch the recorded Smartspanner demo without signing up, or request a 45-minute live demo or a short discovery call with our UK team.
 image: /screens/assets.webp
 topics:
@@ -15,42 +15,16 @@ topics:
   - Spare parts
   - Reports
 ---
-<section class="demo-watch">
-  <div>
-    <h1>See Smartspanner in action.</h1>
-    <p>Watch a maintenance request go from the first report to a completed work order. No sign-up needed.</p>
-  </div>
-  {% include newsite/recorded-demo.html placement='booking-page' %}
-  <div class="demo-links">
-    <a href="#book">Request a live demo or call ↓</a>
-    <a href="{{ site.signup_url }}" data-ss-form-type="trial_signup">Start a free trial →</a>
-  </div>
-</section>
 <section class="demo-page">
-  <div class="demo-intro">
-    <h2>Talk to our UK team</h2>
-    <div class="demo-founder">
-      <img src="{{ site.baseurl }}/assets/img/team/patrick.webp" width="72" height="72" alt="">
-      <div><strong>Patrick Chester</strong>Founder, Smartspanner</div>
-    </div>
-    <p>Patrick started Smartspanner when urgent repairs kept pushing planned servicing off the list. His team at Oiltech Bearings still uses it in the workshop.</p>
-    <h2>Start with a short discovery call</h2>
-    <p>Tell us how you track maintenance today and where jobs get missed. We’ll talk through whether Smartspanner would suit your team.</p>
-    <h2>Go straight to a live demo</h2>
-    <p>In 45 minutes, we’ll follow a service from the weekly plan to an engineer’s phone and show you how the completed job appears in the machine’s history.</p>
-    <p>We’ll use our demo account and leave time for questions. You don’t need to prepare anything.</p>
-    <div class="demo-links">
-      <a href="{{ site.baseurl }}/pricing/">View pricing →</a>
-    </div>
-    <div class="demo-links">
-      <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>
-      <a href="tel:+441913001217">{{ site.company.phone }}</a>
-    </div>
+  <div class="demo-watch">
+    <h1>See Smartspanner in action.</h1>
+    <p>Follow a maintenance request from the first report to the completed work order. No sign-up needed.</p>
+    {% include newsite/recorded-demo.html placement='booking-page' %}
   </div>
   <div class="demo-panel" id="book">
     <form id="demo-request" {% if site.release_candidate %}class="js-hubspot-demo-form" data-hs-do-not-collect="true" data-lead-type="demo_request" data-hubspot-portal-id="9191859" data-hubspot-form-id="ed9fc0f7-5a44-4ab0-8247-5575594b188d" data-hubspot-redirect="/book-a-demo-thank-you/"{% endif %} method="dialog" data-ss-form-type="demo_request">
-      <h2>Request a call or demo</h2>
-      <p>We’ll email you to agree a time.</p>
+      <h2>Request a live demo or call</h2>
+      <p>Our UK team will email you to agree a time.</p>
       <fieldset>
         <legend>Which would you prefer?</legend>
         <div class="demo-topics">
