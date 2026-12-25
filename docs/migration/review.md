@@ -4,9 +4,27 @@
 
 The register covers the 21 December 2026 development build outside `/newsite/`. Paths are relative to https://www.smartspanner.com. It includes all 81 sitemap entries plus 43 other HTML, PDF, XML and text routes, including existing redirects. Media and application assets are outside this inventory. Build flags describe generated files, not Google indexing or HTTP status. A dash means no flag recorded.
 
-Work by batch, starting with pricing, demo and assets below. Follow with the remaining overview and conversion pages, then core features, stories, industries and regions, specialist features, comparisons, resources and company pages. Review linked confirmations and redirects alongside their parent page regardless of batch.
+## Proposed cutover waves
 
-**Keep** preserves useful content or behaviour. **Rewrite** means start from the visitor’s question. **Merge?** marks a possible overlap. Compare all named pages before selecting a destination. Record **Create** or **Retire** only with an identified gap or reason. No proposed consolidation has been approved. The existing redirect column records current behaviour only.
+Use the proposed wave for sequencing. Batch remains the original editorial grouping. The supplied GA4 session figures are directional. Their date range and attribution have not been verified. Keep sessions separate from Search Console clicks. The 81 sitemap URLs reconcile as 13 + 24 + 17 + 27. Two additional legal routes are in Wave 4. Check the other 41 non-sitemap routes with their parent journeys or redirect targets. The two new previews below sit outside the existing-route inventory. [Review the full development pass](https://tenx.fraction.app/smartspanner.com/newsite/review/).
+
+1. **Buyer journey.** Review the 13 existing pages first. The first development pass is ready, including Facilities Management, About, Contact, Oiltech and Nadon Thai. Verify all promoted feature destinations before cutover. Use AMES as lead evidence. Keep Nadon Thai in the directory.
+2. **Product and comparisons.** Retain 24 URLs. Reuse the work order prototype. Start with mobile, assets, preventive maintenance and the buying guide. Correct the ShireSystem www canonical at release. Check both forms of the proposed integrations alias against live routing and inbound links before adding a rule. Verify the status at the serving layer.
+3. **Consolidation.** Merge four of the 17 URLs and keep 13. See the register for destinations and the [search baseline](search.md) for evidence. Keep manual meter readings separate from connected sensors, and checklist capture separate from compliance reporting.
+4. **Continuity.** Preserve 27 sitemap pages and the privacy and terms pages. Include Support and Training. Prioritise navigation and link checks on both checklist pages, maintenance KPIs and the CMMS explainer. Preserve specialist assessment privacy, focused campaign layouts, form destinations and CS-17 copy. Check these before launch even if rewriting comes later.
+
+### New previews
+
+- **Getting started with Smartspanner** (`/onboarding/`) — Cover setup and switching together. The buyer needs to know what to prepare and what help is included. Use one page with two short starting points and a shared walkthrough.
+  - **Using spreadsheets?** Pick one site and list its assets, service dates and outstanding work. Link to the [spreadsheet guide](https://www.smartspanner.com/switching-from-spreadsheets-to-cmms/) for detailed preparation.
+  - **Replacing another CMMS?** Decide which records need to move, check available exports and agree what happens to historical records. Confirm migration options before promising imports, costs or timing.
+  - **First job** — Show how to add one asset, assign a work order and set the next service date. Explain training for one nominated administrator and link to the [support policy](https://www.smartspanner.com/support-and-training/) for scope and charges. Invite the buyer to bring a real example to the demo.
+- **/security/** — Answer buyer questions on hosting, access, backup and recovery using verified service documentation. Record a source and owner for each assertion before publishing. Avoid inferring hosting location from UK support.
+  - **Multi-factor authentication (MFA)** — Include under account access in the preview. Smartspanner expects rollout within days of 21 December 2026. Confirm availability before publication and verify supported methods, plan coverage and whether administrators can require MFA before describing those details.
+
+Wave 1 is the first editorial milestone. Before switching domains or templates, test all retained routes, forms, menus, redirects, privacy choices and metadata. A page may retain its current body while its rewrite is queued.
+
+**Keep** preserves useful content or behaviour. **Rewrite** means start from the visitor’s question. **Merge** records an agreed editorial destination. Existing redirects and planned destinations are separate columns. Check backlinks, update internal links and verify destinations before activating permanent redirects at cutover. No outright removals are planned.
 
 Move each row from Queued to Briefed, Preview, Approved and Verified. For each review, add a dated section here or link a separate brief in the review note. Record the evidence, proposed destination, preview link, unresolved questions and approval. Use Verified after checking the released URL.
 
@@ -40,7 +58,7 @@ For regional pages, establish a genuine local difference. For policies, archived
 
 ## First reviews · 21 December 2026
 
-These briefs use repository evidence. Search performance, backlinks and conversion data remain unknown. Keep all three existing paths.
+See the [six-month search baseline](search.md) for landing page performance and review priorities. Page-specific queries, backlinks and conversion data remain unknown. Keep all three existing paths.
 
 ### Pricing · /pricing/
 
