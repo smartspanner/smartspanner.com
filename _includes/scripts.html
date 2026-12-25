@@ -16,8 +16,9 @@
   document.querySelectorAll('iframe[data-click-video-src]').forEach(function(frame) {
     const play = document.createElement('button');
     play.type = 'button';
-    play.textContent = 'Play video — Vimeo';
-    play.setAttribute('aria-label', 'Play ' + (frame.title || 'product video') + ' on Vimeo');
+    const provider = new URL(frame.dataset.clickVideoSrc).hostname === 'player.vimeo.com' ? 'Vimeo' : 'Bunny Stream';
+    play.textContent = 'Play video — ' + provider;
+    play.setAttribute('aria-label', 'Play ' + (frame.title || 'product video') + ' on ' + provider);
     play.style.cssText = 'display:block;width:100%;min-height:180px;padding:24px;background:#252525;color:#fff;border:2px solid #feb900;border-radius:8px;font:inherit;cursor:pointer';
     frame.replaceWith(play);
     play.addEventListener('click', function() { frame.src = frame.dataset.clickVideoSrc; play.replaceWith(frame); });

@@ -7,7 +7,7 @@ work_order:
   description: "Take photos of the repair and close the job on your phone."
   duration: "0:57"
 asset:
-  url: "https://vimeo.com/1218697105"
+  url: "https://player.mediadelivery.net/play/770161/cda456ca-bad7-4717-825f-a7b3f1dafca2"
   poster: "asset-video.jpg"
   width: "640"
   height: "1138"
@@ -15,7 +15,7 @@ asset:
   description: "See how Oiltech Bearings added a new grit blaster and retired the old one."
   duration: "1:34"
 spares:
-  url: "https://vimeo.com/1212778543"
+  url: "https://player.mediadelivery.net/play/770161/e56bb993-a8f8-4956-8718-f57fe75ca95e"
   poster: "spares-video.jpg"
   width: "640"
   height: "1138"

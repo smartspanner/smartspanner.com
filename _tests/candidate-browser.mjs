@@ -69,10 +69,10 @@ try {
     await checkPlayerFit(568);
     await page.click('#overview button');
     await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
-    for (const id of ['1218697105','1212778543']) {
-      const link = page.locator('.practice a[href="https://vimeo.com/'+id+'"]');
+    for (const id of ['cda456ca-bad7-4717-825f-a7b3f1dafca2','e56bb993-a8f8-4956-8718-f57fe75ca95e']) {
+      const link = page.locator('.practice a[href="https://player.mediadelivery.net/play/770161/'+id+'"]');
       await link.click();
-      assert.equal(await player.getAttribute('src'),'https://player.vimeo.com/video/'+id+'?dnt=1&autoplay=1');
+      assert.equal(await player.getAttribute('src'),'https://player.mediadelivery.net/embed/770161/'+id+'?autoplay=true');
       assert.equal(await player.getAttribute('title'),await link.locator('h3').textContent());
       await page.keyboard.press('Escape');
       await page.waitForSelector('#overview:not([open]) iframe:not([src])',{state:'attached'});
@@ -159,8 +159,8 @@ try {
     assert.equal(await demo.locator('img').getAttribute('src'),null);
     for (const [slug,clip] of [
       ['work-order-management-software','bcce5eaf-8c19-48bd-a919-27106c2bbd50'],
-      ['asset-management-software','1218697105'],
-      ['spare-part-inventory-software','1212778543']
+      ['asset-management-software','cda456ca-bad7-4717-825f-a7b3f1dafca2'],
+      ['spare-part-inventory-software','e56bb993-a8f8-4956-8718-f57fe75ca95e']
     ]) {
       await page.goto(origin+'/'+slug+'/');
       assert.equal(await player.getAttribute('src'),null);
