@@ -27,6 +27,8 @@ Two pumps look identical. Scan the [asset label](/asset-management-software/#ass
 
 Record the time spent and the parts fitted. A photo can show the next shift exactly where you found the leak. If more work is needed, raise a follow-up job with a due date.
 
-## Which plan?
+## Download the app
 
 The iOS and Android apps are included on every plan. Set up your account in a browser first. You need an internet connection to use the app.
+
+{% include newsite/app-stores.html %}
