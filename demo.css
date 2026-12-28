@@ -58,3 +58,29 @@
   .demo-page { grid-template-columns: minmax(0, 1fr); gap: 32px }
   .demo-panel :is(input:not([type=checkbox],[type=radio],[type=hidden]), textarea, select) { font-size: 16px }
 }
+
+.rollout { align-items: center; grid-template-columns: minmax(0, 1fr) minmax(360px, 42%) }
+.rollout .demo-watch strong { display: block; color: var(--amber); margin-bottom: 18px; font-size: 15px }
+.rollout h1 { max-width: 20ch; font-size: clamp(32px, 4vw, 52px); text-wrap: balance }
+.rollout .demo-watch a { color: white }
+.rollout .demo-submit { margin-top: 20px; width: 100% }
+.rollout-plan ol {
+  list-style: none;
+  padding: 0;
+  margin: 36px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.rollout-plan li { border-top: 3px solid var(--amber); padding-top: 16px }
+.rollout-plan strong { font-size: 14px; color: var(--muted) }
+.rollout-plan h3 { margin: 10px 0; font-size: 20px }
+@media (max-width: 1050px) {
+  .rollout-plan ol { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 900px) {
+  .rollout { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 580px) {
+  .rollout-plan ol { grid-template-columns: 1fr }
+}

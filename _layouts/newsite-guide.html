@@ -6,6 +6,11 @@ layout: newsite
     {% if page.parent %}<a class="back" href="{{ site.baseurl }}{{ page.parent_url }}">← {{ page.parent }}</a>{% endif %}
     <h1>{{ page.heading | default: page.title | escape }}</h1>
     <p>{{ page.intro | default: page.description | escape }}</p>
+    {% if page.resource and page.confirmation %}
+    <div class="actions" data-lead-confirmation="{{ page.confirmation }}">
+      <a class="ss-demo" href="{{ page.resource | relative_url }}" download>Download {{ page.resource_name }} ({{ page.file_type }})</a>
+    </div>
+    {% endif %}
     {% if page.product %}{% include newsite/actions.html %}{% endif %}
   </div>
   {% if page.currency %}{% include newsite/regional-prices.html %}{% endif %}

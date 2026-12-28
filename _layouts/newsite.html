@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if page.sitemap == false or site.preview_navigation %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if page.rollout_guide and site.release_candidate != true %}<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'">{% endif %}
   {% assign social_title = page.social_title | default: page.title %}
   <title>{{ page.title | escape }}{% unless page.title contains 'Smartspanner' %} | Smartspanner{% endunless %}</title>
   <meta name="description" content="{{ page.description | escape }}">
@@ -32,7 +33,7 @@
   {% if page.checklist_demo %}<link rel="stylesheet" href="{{ site.baseurl }}/checklist-demo.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% if page.catalogue %}<link rel="stylesheet" href="{{ site.baseurl }}/all-features.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% if page.pricing_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/pricing.css?v={{ site.time | date: '%s' }}">{% endif %}
-  {% if page.demo_preview %}<link rel="stylesheet" href="{{ site.baseurl }}/demo.css?v={{ site.time | date: '%s' }}">{% endif %}
+  {% if page.demo_preview or page.rollout_guide %}<link rel="stylesheet" href="{{ site.baseurl }}/demo.css?v={{ site.time | date: '%s' }}">{% endif %}
   {% endif %}
 </head>
 <body>
