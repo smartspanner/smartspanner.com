@@ -32,8 +32,8 @@
 .ss-panel-links { grid-column: 1/-1; display: flex; gap: 12px 32px; flex-wrap: wrap; font-weight: 500 }
 .ss-panel-links a::after { content: ' →' }
 @media (min-width: 1151px) {
-  .ss-primary { padding-block: 14px }
-  .ss-primary a.ss-demo { font-size: 12px }
+  .ss-primary { padding-block: 14px; font-size: 14px }
+  .ss-primary a.ss-demo { font-size: inherit }
   .ss-primary #ss-navigation:not([hidden]) { margin-left: auto; gap: clamp(20px, 1.9vw, 30px) }
   .ss-panel {
     position: absolute;
