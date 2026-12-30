@@ -42,6 +42,10 @@
     }
 
     function buildDemoFields(form) {
+      const source = getValue(form, ['ss_hear_about_us']);
+      const other = source === 'other' ? getValue(form, ['ss_hear_about_us_other']) : '';
+      const message = getValue(form, ['Message']);
+
       return [
         { name: 'firstname', value: getValue(form, ['FirstName']) },
         { name: 'lastname', value: getValue(form, ['LastName']) },
@@ -51,7 +55,8 @@
         { name: 'expected_number_of_users', value: getValue(form, ['ExpectedUsers']) },
         { name: 'demo_reason', value: getCheckedValues(form, 'DemoReason') },
         { name: 'demo_reason_other', value: getValue(form, ['DemoReasonOther']) },
-        { name: 'message', value: getValue(form, ['Message']) }
+        { name: 'ss_hear_about_us', value: source },
+        { name: 'message', value: other ? [message, 'Heard about us (other): ' + other].filter(Boolean).join('\n') : message }
       ].filter(function(field) {
         return field.value;
       });

@@ -24,6 +24,7 @@
 .demo-panel p { margin-top: 10px }
 .demo-panel label, .demo-panel legend, .demo-panel summary { font-weight: 500; color: var(--ink) }
 .demo-panel label { display: block; margin-top: 22px }
+#ss-hear-about-us-other-wrap[hidden] { display: none }
 .demo-panel :is(input:not([type=checkbox],[type=radio],[type=hidden]), textarea, select) {
   display: block;
   background: white;

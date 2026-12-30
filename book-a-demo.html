@@ -34,6 +34,21 @@ topics:
       </fieldset>
       <label>First name<input name="FirstName" autocomplete="given-name" required pattern=".*\S.*" maxlength="80"></label>
       <label>Email address<input name="Email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>How did you hear about us?
+        <select id="ss_hear_about_us" name="ss_hear_about_us" required>
+          <option value="" selected disabled>Please choose</option>
+          <option value="google_search">Google search</option>
+          <option value="ai_assistant">AI assistant (ChatGPT, Perplexity, Gemini, Copilot etc)</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="recommendation">Recommendation / word of mouth</option>
+          <option value="review_site">Review site (G2/Capterra)</option>
+          <option value="event">Event</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label id="ss-hear-about-us-other-wrap" hidden>Where did you hear about us?
+        <input type="text" id="ss_hear_about_us_other" name="ss_hear_about_us_other" maxlength="100" placeholder="Optional">
+      </label>
       <details>
         <summary>Help us plan your session <small>Optional</small></summary>
         <p>Tell us what you’d like to cover and we’ll start there.</p>
@@ -85,4 +100,4 @@ topics:
     </div>{% endunless %}
   </div>
 </section>
-<script src="{{ site.baseurl }}/demo.js" defer></script>
+<script src="{{ site.baseurl }}/demo.js?v={{ site.time | date: '%s' }}" defer></script>

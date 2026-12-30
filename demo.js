@@ -4,6 +4,20 @@
   const result = document.querySelector('#demo-result');
   const list = result?.querySelector('dl');
 
+  const source = form.elements.ss_hear_about_us;
+  const other = form.elements.ss_hear_about_us_other;
+  const otherWrap = document.getElementById('ss-hear-about-us-other-wrap');
+
+  function updateSource() {
+    source.setCustomValidity(source.value ? '' : 'Please tell us how you heard about us');
+    otherWrap.hidden = source.value !== 'other';
+    if (otherWrap.hidden) other.value = '';
+  }
+
+  source.addEventListener('change', updateSource);
+  window.addEventListener('pageshow', updateSource);
+  updateSource();
+
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(form);
