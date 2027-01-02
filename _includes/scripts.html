@@ -417,7 +417,7 @@
       });
     }
 
-    const demoForm = document.querySelector('.js-hubspot-demo-form');
+    const demoForm = document.querySelector('.js-markt-demo-form');
 
     if (demoForm) {
       let formViewRecorded = false;
@@ -455,5 +455,5 @@
 
   })();
 
-{% include hubspot-forms.js %}
 </script>
+{% if content contains "data-markt-form" or content contains "data-lead-confirmation" %}{% include markt-script.html %}{% endif %}

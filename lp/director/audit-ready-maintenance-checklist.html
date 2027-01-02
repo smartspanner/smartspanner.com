@@ -309,15 +309,20 @@ permalink: /lp/director/audit-ready-maintenance-checklist/
           <div class="director-form-panel">
             <h3>Download the checklist</h3>
             <p style="font-size: 15px; margin-bottom: 18px;">Get the manufacturer compliance checklist by email and download it immediately.</p>
-            <form class="js-hubspot-lead-form" data-hs-do-not-collect="true" data-lead-type="checklist_download" data-hubspot-portal-id="9191859" data-hubspot-form-id="97d7900e-1887-4f57-8ff8-0307aa2e9b25" data-hubspot-region="na1" data-hubspot-redirect="{{ '/lp/director/audit-ready-maintenance-checklist/thank-you/' | absolute_url }}" data-lead-gen-name="Audit-Ready Maintenance Checklist for Manufacturers">
+            <form method="dialog" class="js-markt-lead-form" data-hs-do-not-collect="true" data-markt-form="maintenance_workflow" data-lead-type="checklist_download" data-analytics-form-id="97d7900e-1887-4f57-8ff8-0307aa2e9b25" data-redirect="{{ '/lp/director/audit-ready-maintenance-checklist/thank-you/' | absolute_url }}" data-lead-gen-name="Audit-Ready Maintenance Checklist for Manufacturers">
               <div class="form-group">
                 <label for="first-name">First Name *</label>
-                <input type="text" id="first-name" name="FirstName" required>
+                <input type="text" id="first-name" name="FirstName" autocomplete="given-name" maxlength="160" required>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name (optional)</label>
+                <input type="text" id="last-name" name="LastName" autocomplete="family-name" maxlength="160">
               </div>
               <div class="form-group">
                 <label for="work-email">Work Email *</label>
                 <input type="email" id="work-email" name="WorkEmail" required>
               </div>
+              {% include marketing-opt-in.html %}
               <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; border-radius: 50px; font-size: 16px;">Download the Checklist</button>
               <p class="director-micro">No spam. By requesting this resource you accept our <a href="{{ '/privacy-policy/' | relative_url }}">privacy policy</a>.</p>
             </form>

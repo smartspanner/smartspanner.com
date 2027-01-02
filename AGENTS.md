@@ -86,3 +86,11 @@ curl -I https://tenx.fraction.app/smartspanner.com/
 - Emit lead events only after a successful submission and its matching thank-you page. Trial-link clicks and direct thank-you visits are not conversions.
 - Keep personal contact details and form answers out of analytics event parameters.
 - After consent or form-tracking changes, rebuild and run `_tests/consent-browser.mjs` with `PLAYWRIGHT_MODULE` pointing to an installed Playwright module. This test stubs vendors and form submissions; do not create real CRM leads during validation.
+
+## Markt account
+
+Always use the **SmartSpanner** Markt workspace for this site, including forms,
+leads, alerts, PDF replies and HubSpot exports. Never use the Fraction ERP
+account, credentials, database or intake endpoint. Fraction code is a read-only
+reference. Send lead alerts and direct replies from resource recipients to patrick.chester@smartspanner.com.
+Only an explicit email opt-in permits exporting the email address to HubSpot.

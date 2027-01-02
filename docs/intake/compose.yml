@@ -1,0 +1,16 @@
+services:
+  intake:
+    build: .
+    restart: unless-stopped
+    env_file: ${HOME}/.config/smartspanner-intake.env
+    environment:
+      MARKT_WORKSPACE: smartspanner
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports: ["127.0.0.1:8012:8011"]
+    networks: [default, markt]
+networks:
+  markt:
+    external: true
+    name: markt_smartspanner-storage

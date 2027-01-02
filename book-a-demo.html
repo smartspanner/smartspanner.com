@@ -22,7 +22,7 @@ topics:
     {% include newsite/recorded-demo.html placement='booking-page' %}
   </div>
   <div class="demo-panel" id="book">
-    <form id="demo-request" {% if site.release_candidate %}class="js-hubspot-demo-form" data-hs-do-not-collect="true" data-lead-type="demo_request" data-hubspot-portal-id="9191859" data-hubspot-form-id="ed9fc0f7-5a44-4ab0-8247-5575594b188d" data-hubspot-redirect="/book-a-demo-thank-you/"{% endif %} method="dialog" data-ss-form-type="demo_request">
+    <form id="demo-request" {% if site.release_candidate %}class="js-markt-demo-form" data-hs-do-not-collect="true" data-markt-form="demo_request" data-lead-type="demo_request" data-analytics-form-id="ed9fc0f7-5a44-4ab0-8247-5575594b188d" data-redirect="/book-a-demo-thank-you/"{% endif %} method="dialog" data-ss-form-type="demo_request">
       <h2>Request a live demo or call</h2>
       <p>Our UK team will email you to agree a time.</p>
       <fieldset>
@@ -89,6 +89,7 @@ topics:
       </details>
       <input type="hidden" name="Message">
       <p class="demo-privacy"><a href="{{ '/privacy-policy/' | relative_url }}">How we use your details</a></p>
+      {% include marketing-opt-in.html %}
       <button class="demo-submit" type="submit" disabled>Send request</button>
       <noscript>Enable JavaScript to try the form.</noscript>
     </form>

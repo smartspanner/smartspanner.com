@@ -16,9 +16,9 @@ try {
   await context.route('**/*', route => {
     const req = route.request();
     const url = new URL(req.url());
-    if (url.hostname === 'api.hsforms.com' && req.method() === 'POST') {
+    if (url.href === 'https://tenx.fraction.app/smartspanner-forms/api/website/forms' && req.method() === 'POST') {
       submissions.push(req.postDataJSON());
-      return route.fulfill({status, json:{}});
+      return route.fulfill({status, json:{accepted:true,pdf_version:'11111111-1111-4111-8111-111111111111'}});
     }
     if (url.origin !== origin || req.method() !== 'GET') return route.abort();
     const file = path.join(root, url.pathname, url.pathname.endsWith('/') ? 'index.html' : '');
@@ -190,22 +190,34 @@ try {
     await page.goto(origin+'/'+slug+'/');
     const form = page.locator('form[data-lead-type]');
     await form.locator('[name=FirstName],[name=Name]').fill('Tester');
+    const consent = form.getByRole('checkbox', {name:/Email me SmartSpanner updates/});
+    assert.ok(await consent.isVisible());
+    assert.equal(await consent.isChecked(),false);
+    assert.equal(await consent.evaluate(input=>input.required),false);
+    if (type !== 'demo_request') await form.locator('[name=LastName]').fill('Example');
+    if (slug === 'free-guide-choosing-your-cmms-vendors') await consent.check();
     await form.locator('[type=email]').fill('tester@example.invalid');
     if (type === 'demo_request') {
+      await form.locator('#ss_hear_about_us').selectOption('linkedin');
       await form.locator('summary').click();
       await form.locator('[name=Scenario]').fill('Example request');
     }
     const before = submissions.length;
     status = 400;
     await form.locator('[type=submit]').click();
-    await form.locator('.hubspot-form-error').waitFor();
+    await form.locator('.markt-form-error').waitFor();
     assert.deepEqual(await events(), []);
-    status = 200;
+    status = 202;
     await form.locator('[type=submit]').click();
-    await page.waitForURL(origin+'/'+target+'/');
+    await page.waitForURL(url=>url.pathname==='/'+target+'/');
+    if(type!=='demo_request') assert.ok((await page.locator('a[download]').first().getAttribute('href')).endsWith('/pdf/11111111-1111-4111-8111-111111111111'));
     assert.equal(submissions.length, before+2);
-    const fields = Object.fromEntries(submissions.at(-1).fields.map(x=>[x.name,x.value]));
+    assert.equal(submissions.at(-1).id,submissions.at(-2).id);
+    const fields = submissions.at(-1).fields;
     assert.equal(fields.email,'tester@example.invalid');
+    assert.equal(fields.firstname,'Tester');
+    if (type !== 'demo_request') assert.equal(fields.lastname,'Example');
+    assert.equal(submissions.at(-1).marketing,slug==='free-guide-choosing-your-cmms-vendors');
     if (type === 'demo_request') assert.match(fields.message,/Example request/);
     assert.deepEqual(await events(), [type]);
     await page.reload();
@@ -215,6 +227,10 @@ try {
   for (const slug of ['maintenance-assessment','audit-readiness-assessment']) {
     assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes('<loc>'+origin+'/'+slug+'/</loc>'));
     await page.goto(origin+'/'+slug+'/');
+    const consent = page.locator('#ma-print-form input[name=marketing]');
+    assert.equal(await consent.count(),1);
+    assert.equal(await consent.evaluate(input=>input.required || input.checked || input.disabled),false);
+    assert.match(await page.locator('#ma-print-form [data-marketing-notice]').innerText(),/Email me SmartSpanner updates/);
     assert.equal(await page.locator('meta[name=robots][content*=noindex], #ma-unlock:disabled,script[src*="tracking"],script[src*="cookie-consent"]').count(),0);
   }
   const beforeAudit = submissions.length;
@@ -239,14 +255,14 @@ try {
   await page.click('#ma-print-submit');
   await page.locator('#ma-print-error:not(:empty)').waitFor();
   assert.ok(await page.locator('#ma-full-report').isHidden());
-  status = 200;
+  status = 202;
   await page.click('#ma-print-submit');
   await page.locator('#aa-action-list').waitFor();
   assert.ok(await page.locator('#ma-print').isVisible());
   assert.deepEqual(submissions.at(-1), {
-    fields:[{name:'firstname',value:'Taylor'},{name:'email',value:'taylor@example.invalid'},
-      {name:'lead_gen_name',value:'Audit Readiness Assessment: Full Report'}],
-    context:{pageUri:origin+'/audit-readiness-assessment/',pageName:'Smartspanner Audit Readiness Assessment'}
+    id:submissions.at(-2).id, form:'cmms_assessment', marketing:false, notice:'',
+    fields:{firstname:'Taylor',email:'taylor@example.invalid',lead_source_detail:'Audit Readiness Assessment: Full Report'},
+    page:origin+'/audit-readiness-assessment/'
   });
   for (const [from,to] of Object.entries(JSON.parse(fs.readFileSync(path.join(root,'redirects.json'))))) {
     await page.goto(origin+from+'?check=1#test', {waitUntil:'commit'});

@@ -13,16 +13,16 @@ try {
   let mode='error';
   let release;
   page.on('pageerror',err=>errors.push(err.message));
-  // All HubSpot submissions are intercepted; no test leads are sent.
-  await page.route('https://api.hsforms.com/**',async route=>{
+  // All Markt submissions are intercepted; no test leads are sent.
+  await page.route('https://tenx.fraction.app/smartspanner-forms/api/website/forms',async route=>{
     submissions.push(route.request().postDataJSON());
-    assert.equal(route.request().url(),'https://api.hsforms.com/submissions/v3/integration/submit/9191859/977dfaef-f796-432e-a5c0-b614ff58d21d');
+    assert.equal(route.request().url(),'https://tenx.fraction.app/smartspanner-forms/api/website/forms');
     assert.equal(route.request().method(),'POST');
     assert.equal(route.request().headers().cookie,undefined);
     assert.equal(route.request().headers().referer,undefined);
     if(mode==='pending') await new Promise(resolve=>{release=resolve;});
     if(mode==='network') {await route.abort();return;}
-    await route.fulfill({status:mode==='error'?400:200,contentType:'application/json',body:mode==='error'?'{}':'{"inlineMessage":"Success"}'});
+    await route.fulfill({status:mode==='error'?400:202,contentType:'application/json',body:mode==='error'?'{}':'{"accepted":true}'});
   });
   await page.addInitScript(()=>{window.printCount=0;window.print=()=>{window.printCount++;};});
   await page.goto(url+'?utm_source=private-test#private-value');
@@ -84,9 +84,10 @@ try {
   assert.equal(await page.evaluate(()=>window.printCount),0,'Unlock reveals the report without opening print');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'ma-full-report-title');
   await page.screenshot({path:artifacts+'/desktop-unlocked.png',fullPage:true});
-  assert.deepEqual(submissions.at(-1),{
-    fields:[{name:'firstname',value:'Taylor'},{name:'email',value:'taylor@example.invalid'},{name:'lead_gen_name',value:'Maintenance Assessment: Full Report'}],
-    context:{pageUri:url,pageName:'Smartspanner Maintenance Assessment'}
+  assert.deepEqual(submissions.at(-1), {
+    id:submissions.at(-2).id, form:'cmms_assessment', marketing:false, notice:'',
+    fields:{firstname:'Taylor',email:'taylor@example.invalid',lead_source_detail:'Maintenance Assessment: Full Report'},
+    page:url
   });
   const saved=await page.evaluate(()=>JSON.stringify({...sessionStorage}));
   assert.ok(!saved.includes('Taylor') && !saved.includes('taylor@example.invalid'),'Contact details must not be persisted');
@@ -109,7 +110,7 @@ try {
 
   for(const width of [390,320]) {
     const mobile=await browser.newPage({viewport:{width,height:844}});
-    await mobile.route('https://api.hsforms.com/**',route=>route.abort());
+    await mobile.route('https://tenx.fraction.app/smartspanner-forms/api/website/forms',route=>route.abort());
     await mobile.goto(url);
     await mobile.evaluate(answers=>sessionStorage.setItem('smartspanner-maintenance-assessment',JSON.stringify({version:'1.0.0',answers,cursor:'access',finished:true})),simple);
     await mobile.reload();
@@ -123,5 +124,5 @@ try {
     assert.equal(await mobile.locator('#ma-print-dialog').evaluate(el=>el.open),false);
     await mobile.close();
   }
-  console.log('Passed report gate: validation, cancel, errors, retry, duplicate prevention, success-only unlock, private payload, tab persistence and mobile layout. No real HubSpot submissions.');
+  console.log('Passed report gate: validation, cancel, errors, retry, duplicate prevention, success-only unlock, private payload, tab persistence and mobile layout. No real Markt submissions.');
 } finally {await browser.close();}

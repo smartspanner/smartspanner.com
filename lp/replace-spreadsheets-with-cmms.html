@@ -18,12 +18,14 @@ description: Get a free 30-day plan and checklist for moving your asset register
   <div class="demo-panel" id="download">
     <h2>Get the guide and checklist</h2>
     <p>Download both in one file on the next page.</p>
-    <form method="dialog" {% if site.release_candidate %}class="js-hubspot-lead-form" data-hs-do-not-collect="true" data-lead-type="guide_download"
-      data-hubspot-portal-id="9191859" data-hubspot-form-id="97d7900e-1887-4f57-8ff8-0307aa2e9b25" data-hubspot-region="na1"
-      data-hubspot-redirect="{{ '/lp/replace-spreadsheets-with-cmms/thank-you/' | absolute_url }}" data-lead-gen-name="30-Day Spreadsheets to CMMS Guide"{% endif %}>
-      <label>First name<input name="FirstName" autocomplete="given-name" required pattern=".*\S.*"></label>
+    <form method="dialog" {% if site.release_candidate %}class="js-markt-lead-form" data-hs-do-not-collect="true" data-markt-form="maintenance_guide" data-lead-type="guide_download"
+      data-analytics-form-id="97d7900e-1887-4f57-8ff8-0307aa2e9b25"
+      data-redirect="{{ '/lp/replace-spreadsheets-with-cmms/thank-you/' | absolute_url }}" data-lead-gen-name="30-Day Spreadsheets to CMMS Guide"{% endif %}>
+      <label>First name<input name="FirstName" autocomplete="given-name" maxlength="160" required pattern=".*\S.*"></label>
+      <label>Last name (optional)<input name="LastName" autocomplete="family-name" maxlength="160"></label>
       <label>Work email<input type="email" name="WorkEmail" autocomplete="email" required></label>
       <p><a href="{{ '/privacy-policy/' | relative_url }}">How we use your details</a></p>
+      {% include marketing-opt-in.html %}
       <button class="demo-submit" type="submit" {% unless site.release_candidate %}disabled{% endunless %}>Get the free guide</button>
       {% unless site.release_candidate %}<p>Preview only · <a href="{{ '/lp/replace-spreadsheets-with-cmms/thank-you/' | relative_url }}">View the download page</a></p>{% endunless %}
     </form>

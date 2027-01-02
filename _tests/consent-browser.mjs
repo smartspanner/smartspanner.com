@@ -167,39 +167,42 @@ try {
     for(const [slug,type] of formPages) {
       const f=await fixture({analytics:true,marketing:true});let payload;
       await f.context.addCookies([{name:'hubspotutk',value:'test-visitor',url:new URL(base).origin+'/'}]);
-      await f.context.route('https://api.hsforms.com/**',route=>{payload=route.request().postDataJSON();return route.fulfill({status:200,contentType:'application/json',body:'{}'});});
+      await f.context.route('https://tenx.fraction.app/smartspanner-forms/api/website/forms',route=>{payload=route.request().postDataJSON();return route.fulfill({status:202,json:{accepted:true,pdf_version:'11111111-1111-4111-8111-111111111111'}});});
       await f.page.goto(base+'/'+slug+'/?utm_source=test&utm_campaign=consent-test&gclid=test-click');
       assert.ok(!f.requests.some(url=>url.includes('contentsquare')),'Replay disabled on every form page');
       const form=f.page.locator('form[data-lead-type="'+type+'"]').first();
       assert.equal(await form.locator('input[name="utm_source"]').inputValue(),'test');
       await form.locator('input[name="FirstName"],input[name="Name"]').fill('Browser test');
       await form.locator('input[type="email"]').fill('consent-test@example.invalid');
-      const target=await form.getAttribute('data-hubspot-redirect');
+      if(type==='demo_request') await form.locator('#ss_hear_about_us').selectOption('linkedin');
+      const target=await form.getAttribute('data-redirect');
       await Promise.all([f.page.waitForURL(url=>url.pathname.replace(/\/$/,'')===new URL(target,base).pathname.replace(/\/$/,'')),form.locator('[type="submit"]').click()]);
       const recorded=(await events(f.page)).filter(event=>leadNames.includes(event.name));
       assert.deepEqual(recorded.map(event=>event.name),[type]);
       assert.ok(!JSON.stringify(recorded).includes('consent-test@example.invalid'));
-      assert.ok(!payload.context.pageUri.includes('?'));
-      assert.equal(payload.context.hutk,"test-visitor");
+      assert.equal(new URL(payload.page).searchParams.get('utm_source'),'test');
+      assert.equal(payload.marketing,false);assert.equal(payload.notice,'');assert.ok(!JSON.stringify(payload).includes('test-visitor'));
       if (type === 'demo_request') {
-        assert.equal(payload.fields.find(field=>field.name==='message').value, 'Session: Live demo');
+        assert.equal(payload.fields.message.split('\n')[0], 'Session: Live demo');
       }
-      assert.ok(!payload.fields.some(field=>field.name==='utm_source'),'Unconfigured HubSpot properties are not submitted');
+      assert.ok(!('utm_source' in payload.fields));
       await f.page.reload();assert.equal((await events(f.page)).filter(event=>leadNames.includes(event.name)).length,0,'No duplicate on refresh');
       assert.deepEqual(f.errors,[]);await f.context.close();
     }
     {
       const f=await fixture({analytics:false,marketing:false});let payload;
-      await f.context.route('https://api.hsforms.com/**',route=>{payload=route.request().postDataJSON();return route.fulfill({status:200,contentType:'application/json',body:'{}'});});
+      await f.context.route('https://tenx.fraction.app/smartspanner-forms/api/website/forms',route=>{payload=route.request().postDataJSON();return route.fulfill({status:202,json:{accepted:true,pdf_version:'11111111-1111-4111-8111-111111111111'}});});
       await f.page.goto(base+'/book-a-demo/?utm_source=rejected&fbclid=rejected');
       const form=f.page.locator('form[data-lead-type="demo_request"]');
       assert.equal(await form.locator('input[name="utm_source"]').inputValue(),'');
       await form.getByLabel('Short discovery call').check();
+      await form.locator('[name=marketing]').check();
+      await form.locator('#ss_hear_about_us').selectOption('linkedin');
       await form.locator('input[name="FirstName"]').fill('Browser test');await form.locator('input[type="email"]').fill('consent-test@example.invalid');
       await Promise.all([f.page.waitForURL(url=>url.pathname.replace(/\/$/,'').endsWith('/book-a-demo-thank-you')),form.locator('[type="submit"]').click()]);
-      assert.equal(f.requests.length,0);assert.ok(payload.fields.some(field=>field.name==='email'));
-      assert.equal(payload.fields.find(field=>field.name==='message').value, 'Session: Discovery call');
-      assert.equal(payload.context.hutk,undefined);assert.equal((await events(f.page)).length,0);
+      assert.equal(f.requests.length,0);assert.ok(payload.fields.email);
+      assert.equal(payload.fields.message.split('\n')[0], 'Session: Discovery call');
+      assert.equal(payload.marketing,true);assert.match(payload.notice,/Email me SmartSpanner updates/);assert.equal((await events(f.page)).length,0);
       await f.context.close();
     }
     for(const slug of ['book-a-demo-thank-you','guide-download','lp/replace-spreadsheets-with-cmms/thank-you','lp/director/audit-ready-maintenance-checklist/thank-you','maintenance-compliance-software/thank-you']) {
@@ -217,31 +220,33 @@ try {
       await f.context.addCookies([{name:'hubspotutk',value:'test-visitor',url:new URL(base).origin+'/'}]);
       await f.context.route('**/book-a-demo/**',async route=>{
         const body=await readFile(path.join(root,'book-a-demo/index.html'),'utf8');
-        await route.fulfill({contentType:"text/html",body:body.replace('"attributionFields": false','"attributionFields": true').replace('"ads": ""','"ads": "AW-111111"').replace('"adsDemo": ""','"adsDemo": "demo-test"').replace('"meta": ""','"meta": "111111"').replace('"linkedin": ""','"linkedin": "111111"')});
+        await route.fulfill({contentType:"text/html",body:body.replace('"ads": ""','"ads": "AW-111111"').replace('"adsDemo": ""','"adsDemo": "demo-test"').replace('"meta": ""','"meta": "111111"').replace('"linkedin": ""','"linkedin": "111111"')});
       });
-      await f.context.route('https://api.hsforms.com/**',route=>{payload=route.request().postDataJSON();return route.fulfill({status:200,contentType:'application/json',body:'{}'});});
+      await f.context.route('https://tenx.fraction.app/smartspanner-forms/api/website/forms',route=>{payload=route.request().postDataJSON();return route.fulfill({status:202,json:{accepted:true,pdf_version:'11111111-1111-4111-8111-111111111111'}});});
       await f.page.goto(base+'/book-a-demo/?utm_source=test&utm_medium=paid&utm_campaign=audit&utm_term=cmms&utm_content=demo&gclid=google-test&li_fat_id=linkedin-test&fbclid=meta-test');
       const form=f.page.locator('form[data-lead-type="demo_request"]');
+      await form.locator('#ss_hear_about_us').selectOption('linkedin');
       await form.locator('input[name="FirstName"]').fill('Browser test');await form.locator('input[type="email"]').fill('consent-test@example.invalid');
-      // Record while the test configuration is active; actual HubSpot still uses the mocked endpoint.
+      // Record while the test configuration is active; Markt submissions remain mocked.
       await f.page.evaluate(()=>window.SmartspannerConsent.advertisingConversion('guide_download','not-a-sale'));
       assert.equal((await events(f.page)).filter(event=>event.name==='conversion').length,0);
       assert.equal(f.requests.filter(url=>url.includes('/gtag/js')).length,1,'One Google library for GA4 and Ads');
       await Promise.all([f.page.waitForURL(url=>url.pathname.replace(/\/$/,'').endsWith('/book-a-demo-thank-you')),form.locator('[type="submit"]').click()]);
-      for(const name of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','li_fat_id','fbclid']) assert.ok(payload.fields.some(field=>field.name===name&&field.value));
+      for(const name of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid']) assert.ok(new URL(payload.page).searchParams.has(name));
       await f.context.close();
     }
     {
       const f=await fixture({analytics:true,marketing:false});
-      await f.context.route('https://api.hsforms.com/**',route=>route.fulfill({status:400,contentType:'application/json',body:'{}'}));
+      await f.context.route('https://tenx.fraction.app/smartspanner-forms/api/website/forms',route=>route.fulfill({status:400,contentType:'application/json',body:'{}'}));
       await f.page.goto(base+'/book-a-demo/');
       const form=f.page.locator('form[data-lead-type="demo_request"]');
+      await form.locator('#ss_hear_about_us').selectOption('linkedin');
       await form.locator('input[name="FirstName"]').fill('Browser test');await form.locator('input[type="email"]').fill('consent-test@example.invalid');
-      await form.locator('[type="submit"]').click();await form.locator('.hubspot-form-error').waitFor();
+      await form.locator('[type="submit"]').click();await form.locator('.markt-form-error').waitFor();
       assert.equal(await f.page.evaluate(()=>sessionStorage.getItem('smartspanner_lead_submission')),null);
       assert.equal((await events(f.page)).filter(event=>leadNames.includes(event.name)).length,0);
       assert.ok(await form.locator('[type="submit"]').isEnabled());await f.context.close();
     }
-    console.log('PASS: consent default/reject/granular acceptance/withdrawal, assessment privacy, five mocked form flows, correct single lead events, no PII in events, safe unconfigured attribution fields and direct-visit deduplication.');
+    console.log('PASS: consent default/reject/granular acceptance/withdrawal, assessment privacy, five mocked form flows, correct single lead events, no PII in events, consent-gated attribution and direct-visit deduplication.');
   }
 } finally {await browser.close();}

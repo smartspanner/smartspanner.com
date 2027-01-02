@@ -5,7 +5,7 @@
   const campaignKey = 'smartspanner_campaign';
   const submissionKey = 'smartspanner_lead_submission';
   const maxAge = 30 * 60 * 1000;
-  const parameterNames = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'li_fat_id', 'fbclid'];
+  const parameterNames = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
   const leadTypes = ['demo_request', 'trial_signup', 'guide_download', 'checklist_download', 'contact_form'];
   function read(key) { try { return JSON.parse(sessionStorage.getItem(key)); } catch (_) { return null; } }
   function write(key, value) { try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (_) {} }
@@ -23,7 +23,7 @@
   }
   function populateFields() {
     const values = campaign();
-    document.querySelectorAll('.js-hubspot-lead-form, .js-hubspot-demo-form').forEach(form => {
+    document.querySelectorAll('.js-markt-lead-form, .js-markt-demo-form').forEach(form => {
       parameterNames.forEach(name => {
         let input = form.querySelector('input[name="' + name + '"]');
         if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = name; form.appendChild(input); }
@@ -34,15 +34,15 @@
   function record(form) {
     if (!consent.allowed('analytics') && !consent.allowed('marketing')) return;
     const leadType = form.dataset.leadType;
-    if (!leadTypes.includes(leadType) || !form.dataset.hubspotRedirect) return;
-    const target = new URL(form.dataset.hubspotRedirect, location.href);
+    if (!leadTypes.includes(leadType) || !form.dataset.redirect) return;
+    const target = new URL(form.dataset.redirect, location.href);
     if (target.origin !== location.origin) return;
     let origin = null;
     if (consent.allowed('analytics')) {
       const saved = read('smartspanner_case_study_origin');
       if (saved && Date.now() - saved.timestamp < maxAge) origin = saved;
     }
-    write(submissionKey, { leadType, formId: form.dataset.hubspotFormId, target: target.pathname.replace(/\/$/, ''), timestamp: Date.now(), eventId: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2), origin });
+    write(submissionKey, { leadType, formId: form.dataset.analyticsFormId, target: target.pathname.replace(/\/$/, ''), timestamp: Date.now(), eventId: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2), origin });
   }
   function confirm() {
     const confirmation = document.querySelector('[data-lead-confirmation]');

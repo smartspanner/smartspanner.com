@@ -1,16 +1,18 @@
 {% if site.release_candidate %}
-<form method="dialog" class="resource-preview js-hubspot-lead-form" data-hs-do-not-collect="true"
-  data-hubspot-portal-id="9191859" data-hubspot-form-id="97d7900e-1887-4f57-8ff8-0307aa2e9b25"
+<form method="dialog" class="resource-preview js-markt-lead-form" data-hs-do-not-collect="true"
+  data-analytics-form-id="97d7900e-1887-4f57-8ff8-0307aa2e9b25"
   {% if include.file contains 'CMMS-Vendor-Selection' %}
-  data-lead-type="guide_download" data-hubspot-redirect="/guide-download/" data-lead-gen-name="CMMS Vendor Selection Guide"
+  data-markt-form="cmms_selection" data-lead-type="guide_download" data-redirect="/guide-download/" data-lead-gen-name="CMMS Vendor Selection Guide"
   {% else %}
-  data-lead-type="checklist_download" data-hubspot-redirect="/maintenance-compliance-software/thank-you/" data-lead-gen-name="Audit-Ready Maintenance Checklist"
+  data-markt-form="maintenance_checklist" data-lead-type="checklist_download" data-redirect="/maintenance-compliance-software/thank-you/" data-lead-gen-name="Audit-Ready Maintenance Checklist"
   {% endif %}>
 {% else %}
 <form method="dialog" class="resource-preview">
 {% endif %}
-  <label>First name<input name="Name" autocomplete="given-name" required></label>
+  <label>First name<input name="FirstName" autocomplete="given-name" maxlength="160" required></label>
+  <label>Last name (optional)<input name="LastName" autocomplete="family-name" maxlength="160"></label>
   <label>Email address<input name="Email" type="email" autocomplete="email" required></label>
+  {% include marketing-opt-in.html %}
   <button type="submit" {% unless site.release_candidate %}disabled{% endunless %}>{{ include.label }}</button>
   {% unless site.release_candidate %}<p>Test form · Nothing is sent or saved.</p>{% endunless %}
 </form>

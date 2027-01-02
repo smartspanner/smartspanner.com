@@ -1,4 +1,4 @@
-{% if site.release_candidate and content contains "js-hubspot-" %}<script>{% include hubspot-forms.js %}</script>{% endif %}
+{% if content contains "data-markt-form" or page.resource %}{% include markt-script.html %}{% endif %}
 <aside id="cookie-banner" class="ss-choices" aria-label="Cookie choices" hidden>
   <div>
     <strong>Your cookie choices</strong>
